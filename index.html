@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=modernui2" />
+  <link rel="stylesheet" href="styles.css?v=askislam1" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>" />
 </head>
 <body class="lang-en">
@@ -37,7 +37,8 @@
         <button class="btn btn-leaf btn-xl" id="btn-start" type="button">
           <span class="en">Start</span>
         </button>
-        <p class="splash-note"><span dir="ltr">Create an account to save progress</span></p>
+        <button class="btn btn-sun btn-xl splash-ask" id="btn-ask-splash" type="button">Ask Islam</button>
+        <p class="splash-note"><span dir="ltr">Ask Islam is for everyone. Start is the kids game.</span></p>
       </div>
     </section>
 
@@ -82,6 +83,11 @@
           <button class="btn btn-leaf" type="button" data-admission="class5">Class 5 Admission</button>
         </div>
       </section>
+      <section class="admission-pick ask-pick" id="ask-pick">
+        <h3>Ask Islam</h3>
+        <p>For everyone, not only children. Ask any Islamic question and see ayat, hadith, and fatwa.</p>
+        <button class="btn btn-leaf" id="btn-ask-class" type="button">Open Ask Islam</button>
+      </section>
     </section>
 
     <!-- HOME -->
@@ -107,8 +113,28 @@
 
       <div class="daily-card" id="daily-card"></div>
       <div id="admission-banner"></div>
+      <div id="ask-banner"></div>
       <p class="home-hello" id="home-hello"><span dir="ltr">What shall we learn today?</span></p>
       <div id="game-sections"></div>
+    </section>
+
+    <!-- ASK ISLAM -->
+    <section class="screen" id="screen-ask" data-screen="ask" hidden>
+      <header class="topbar">
+        <button class="back-btn" id="btn-ask-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
+        <h2>Ask Islam</h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="ask-hero">
+        <h3>Islamic answers for everyone</h3>
+        <p>This section is not a kids quiz. Ask any question, like Google, and the floating chat will search ayat, hadith, and fatwa.</p>
+        <form class="ask-page-form" id="ask-page-form">
+          <input id="ask-page-input" type="search" maxlength="240" placeholder="Ask anything, for example: What is the nisab for zakat?" />
+          <button class="btn btn-leaf" type="submit">Ask</button>
+        </form>
+      </div>
+      <div class="ask-levels" id="ask-levels"></div>
+      <p class="ask-disclaimer">Answers show published sources. Personal cases such as marriage, divorce, or inheritance need a qualified scholar.</p>
     </section>
 
     <!-- ADMISSION TEST PREP -->
@@ -172,8 +198,25 @@
 
   <div class="toast" id="toast" hidden></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
-  <script src="poems-audio.js?v=modernui2"></script>
-  <script src="admission.js?v=modernui2"></script>
-  <script src="game.js?v=modernui2"></script>
+  <button class="ask-fab" id="ask-fab" type="button" hidden aria-expanded="false" aria-controls="ask-chat">Ask</button>
+  <aside class="ask-chat" id="ask-chat" aria-label="Ask Islam chat">
+    <header class="ask-chat-head">
+      <div>
+        <strong>Ask Islam</strong>
+        <p>Ayat · Hadith · Fatwa</p>
+      </div>
+      <button class="icon-btn" id="ask-close" type="button" aria-label="Close chat">✕</button>
+    </header>
+    <div class="ask-log" id="ask-log"></div>
+    <form class="ask-form" id="ask-form">
+      <input id="ask-input" type="search" maxlength="240" placeholder="Ask any Islamic question" />
+      <button class="btn btn-leaf" type="submit">Send</button>
+    </form>
+  </aside>
+  <script src="poems-audio.js?v=askislam1"></script>
+  <script src="admission.js?v=askislam1"></script>
+  <script src="fatwas.js?v=askislam2"></script>
+  <script src="ask-islam.js?v=askislam5"></script>
+  <script src="game.js?v=askislam1"></script>
 </body>
 </html>

@@ -1899,6 +1899,7 @@
   let classPickFrom = "splash";
   let admissionClassId = "class2";
   let classPickedThisOpen = false;
+  let askFrom = "splash";
 
   const $ = (id) => document.getElementById(id);
 
@@ -2074,6 +2075,12 @@
     show("admission");
   }
 
+  function openAskIslam(from) {
+    askFrom = from || "splash";
+    window.NanheAskIslam?.open(askFrom);
+    show("ask");
+  }
+
   function allAdmissionGames() {
     return admissionData().GAMES || [];
   }
@@ -2152,6 +2159,7 @@
       el.hidden = !on;
     });
     if (name !== "game" && name !== "result") document.body.classList.remove("urdu-module");
+    window.NanheAskIslam?.showChrome(name === "ask");
     window.scrollTo(0, 0);
   }
 
@@ -4518,6 +4526,19 @@
         });
       });
     }
+    const askBanner = $("ask-banner");
+    if (askBanner) {
+      askBanner.innerHTML = `
+        <div class="admission-banner ask-banner">
+          <h3>Ask Islam</h3>
+          <p>For everyone. Ask any Islamic question and see ayat, hadith, and fatwa in the floating chat.</p>
+          <button class="btn btn-leaf" id="btn-ask-home" type="button">Open Ask Islam</button>
+        </div>`;
+      $("btn-ask-home")?.addEventListener("click", () => {
+        beep("tap");
+        openAskIslam("home");
+      });
+    }
     $("game-sections").innerHTML = GAME_GROUPS.map((group) => {
       const games = GAMES.filter((g) => g.min <= idx && g.group === group.id);
       if (!games.length) return "";
@@ -5059,6 +5080,28 @@
     $("btn-start").addEventListener("click", () => {
       beep("tap");
       continueFromSplash();
+    });
+    $("btn-ask-splash")?.addEventListener("click", () => {
+      beep("tap");
+      openAskIslam("splash");
+    });
+    $("btn-ask-class")?.addEventListener("click", () => {
+      beep("tap");
+      openAskIslam("class");
+    });
+    $("btn-ask-back")?.addEventListener("click", () => {
+      beep("tap");
+      if (askFrom === "home") {
+        renderHome();
+        show("home");
+        return;
+      }
+      if (askFrom === "class") {
+        renderClassGrid();
+        show("class");
+        return;
+      }
+      show("splash");
     });
     $("btn-back-splash").addEventListener("click", () => {
       if (classPickMode === "new-child") {
