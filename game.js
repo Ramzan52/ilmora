@@ -11,22 +11,49 @@
   ];
 
   const GAMES = [
-    { id: "colors", ur: "رنگ", en: "Colors", emoji: "🎨", min: 0, tint: "#ffe0ea" },
-    { id: "shapes", ur: "شکلیں", en: "Shapes", emoji: "⭐", min: 0, tint: "#fff1c9" },
-    { id: "count", ur: "گنتی", en: "Counting", emoji: "🔢", min: 0, tint: "#d9f3ff" },
-    { id: "animals", ur: "جانور", en: "Animals", emoji: "🐐", min: 0, tint: "#e4f8d8" },
-    { id: "body", ur: "جسم", en: "My Body", emoji: "👀", min: 0, tint: "#ffe8d6" },
-    { id: "match", ur: "جوڑی ملاؤ", en: "Match", emoji: "🃏", min: 0, tint: "#efe4ff" },
-    { id: "fruits", ur: "پھل", en: "Fruits", emoji: "🥭", min: 1, tint: "#ffe3c4" },
-    { id: "abc", ur: "اے بی سی", en: "ABC", emoji: "🔤", min: 1, tint: "#dcecff" },
-    { id: "urdu", ur: "حروف تہجی", en: "Urdu Letters", emoji: "ا", min: 1, tint: "#e7f8ea" },
-    { id: "pakistan", ur: "میرا پاکستان", en: "My Pakistan", emoji: "🇵🇰", min: 2, tint: "#d8f5e3" },
-    { id: "math", ur: "آسان جمع", en: "Easy Add", emoji: "➕", min: 2, tint: "#fff0c2" },
-    { id: "words", ur: "آسان الفاظ", en: "Easy Words", emoji: "📖", min: 3, tint: "#fde2ef" },
-    { id: "islam", ur: "اسلامیات", en: "Islamiat", emoji: "🕌", min: 0, tint: "#d9f5ea" },
-    { id: "dua", ur: "دعائیں", en: "Duas", emoji: "🤲", min: 0, tint: "#fff4d6" },
-    { id: "stories", ur: "اسلامی کہانیاں", en: "Islamic Stories", emoji: "📚", min: 0, tint: "#e4f0ff" },
-    { id: "poems", ur: "نظمیں", en: "Poems", emoji: "🎵", min: 0, tint: "#fde8f3" },
+    { id: "colors", ur: "رنگ", en: "Colors", emoji: "🎨", min: 0, tint: "#ffe0ea", group: "first" },
+    { id: "shapes", ur: "شکلیں", en: "Shapes", emoji: "⭐", min: 0, tint: "#fff1c9", group: "first" },
+    { id: "count", ur: "گنتی", en: "Counting", emoji: "🔢", min: 0, tint: "#d9f3ff", group: "math" },
+    { id: "animals", ur: "جانور", en: "Animals", emoji: "🐐", min: 0, tint: "#e4f8d8", group: "first" },
+    { id: "body", ur: "جسم", en: "My Body", emoji: "👀", min: 0, tint: "#ffe8d6", group: "first" },
+    { id: "weather", ur: "موسم", en: "Weather", emoji: "⛅", min: 0, tint: "#d9f0ff", group: "first" },
+    { id: "family", ur: "میرا خاندان", en: "My Family", emoji: "👨‍👩‍👧", min: 0, tint: "#ffe8f2", group: "first" },
+    { id: "habits", ur: "اچھی عادتیں", en: "Good Habits", emoji: "🪥", min: 0, tint: "#e8f8ef", group: "first" },
+    { id: "feelings", ur: "جذبات", en: "Feelings", emoji: "😊", min: 0, tint: "#fff0d6", group: "first" },
+    { id: "clothes", ur: "کپڑے", en: "Clothes", emoji: "👕", min: 0, tint: "#e4f0ff", group: "first" },
+    { id: "opposites", ur: "الٹ الفاظ", en: "Opposites", emoji: "🔄", min: 0, tint: "#f3e8ff", group: "lang" },
+    { id: "match", ur: "جوڑی ملاؤ", en: "Match", emoji: "🃏", min: 0, tint: "#efe4ff", group: "play" },
+    { id: "fruits", ur: "پھل", en: "Fruits", emoji: "🥭", min: 1, tint: "#ffe3c4", group: "first" },
+    { id: "veggies", ur: "سبزیاں", en: "Vegetables", emoji: "🥕", min: 1, tint: "#e7f8d8", group: "first" },
+    { id: "vehicles", ur: "سواریاں", en: "Vehicles", emoji: "🚌", min: 1, tint: "#d9f3ff", group: "first" },
+    { id: "helpers", ur: "مددگار", en: "Helpers", emoji: "👩‍⚕️", min: 1, tint: "#ffe8f2", group: "first" },
+    { id: "meals", ur: "کھانا", en: "Meals", emoji: "🍽️", min: 1, tint: "#ffe3c4", group: "first" },
+    { id: "abc", ur: "اے بی سی", en: "ABC", emoji: "🔤", min: 1, tint: "#dcecff", group: "lang" },
+    { id: "urdu", ur: "حروف تہجی", en: "Urdu Letters", emoji: "ا", min: 1, tint: "#e7f8ea", group: "lang" },
+    { id: "urdunum", ur: "اردو گنتی", en: "Urdu Numbers", emoji: "۱۲۳", min: 1, tint: "#fff4d6", group: "math" },
+    { id: "days", ur: "دن", en: "Days", emoji: "📅", min: 2, tint: "#efe4ff", group: "lang" },
+    { id: "months", ur: "مہینے", en: "Months", emoji: "🗓️", min: 2, tint: "#e4f0ff", group: "lang" },
+    { id: "seasons", ur: "موسم کے حصے", en: "Seasons", emoji: "🍂", min: 2, tint: "#fff1c9", group: "lang" },
+    { id: "daytime", ur: "دن کے اوقات", en: "Time of Day", emoji: "🌅", min: 2, tint: "#ffe8d6", group: "lang" },
+    { id: "pakistan", ur: "میرا پاکستان", en: "My Pakistan", emoji: "🇵🇰", min: 2, tint: "#d8f5e3", group: "lang" },
+    { id: "math", ur: "آسان جمع", en: "Easy Add", emoji: "➕", min: 2, tint: "#fff0c2", group: "math" },
+    { id: "moreless", ur: "زیادہ یا کم", en: "More or Less", emoji: "⚖️", min: 2, tint: "#d9f3ff", group: "math" },
+    { id: "subtract", ur: "آسان تفریق", en: "Easy Subtract", emoji: "➖", min: 3, tint: "#ffe8d6", group: "math" },
+    { id: "clock", ur: "گھڑی", en: "Clock", emoji: "🕒", min: 3, tint: "#fff4d6", group: "math" },
+    { id: "words", ur: "آسان الفاظ", en: "Easy Words", emoji: "📖", min: 3, tint: "#fde2ef", group: "lang" },
+    { id: "islam", ur: "اسلامیات", en: "Islamiat", emoji: "🕌", min: 0, tint: "#d9f5ea", group: "islam" },
+    { id: "dua", ur: "دعائیں", en: "Duas", emoji: "🤲", min: 0, tint: "#fff4d6", group: "islam" },
+    { id: "stories", ur: "اسلامی کہانیاں", en: "Islamic Stories", emoji: "📚", min: 0, tint: "#e4f0ff", group: "islam" },
+    { id: "poems", ur: "نظمیں", en: "Poems", emoji: "🎵", min: 0, tint: "#fde8f3", group: "songs" },
+  ];
+
+  const GAME_GROUPS = [
+    { id: "first", ur: "پہلا قدم", en: "First steps" },
+    { id: "lang", ur: "زبان", en: "Language" },
+    { id: "math", ur: "حساب", en: "Math" },
+    { id: "islam", ur: "اسلامیات", en: "Islamic" },
+    { id: "songs", ur: "نظمیں اور گیت", en: "Poems and songs" },
+    { id: "play", ur: "کھیل", en: "Play" },
   ];
 
   const COLORS = [
@@ -162,6 +189,56 @@
     { ur: "چاند", en: "Moon", emoji: "🌙" },
     { ur: "پھول", en: "Flower", emoji: "🌸" },
     { ur: "روٹی", en: "Bread", emoji: "🫓" },
+  ];
+
+  const WEATHER = [
+    { id: "sunny", ur: "دھوپ", en: "Sunny", emoji: "☀️" },
+    { id: "rainy", ur: "بارش", en: "Rainy", emoji: "🌧️" },
+    { id: "cloudy", ur: "بادل", en: "Cloudy", emoji: "☁️" },
+    { id: "windy", ur: "ہوا", en: "Windy", emoji: "💨" },
+    { id: "cold", ur: "سردی", en: "Cold", emoji: "❄️" },
+    { id: "hot", ur: "گرمی", en: "Hot", emoji: "🥵" },
+  ];
+
+  const FAMILY = [
+    { id: "ammi", ur: "امی", en: "Mother", emoji: "👩" },
+    { id: "abbu", ur: "ابو", en: "Father", emoji: "👨" },
+    { id: "bhai", ur: "بھائی", en: "Brother", emoji: "👦" },
+    { id: "behan", ur: "بہن", en: "Sister", emoji: "👧" },
+    { id: "dada", ur: "دادا", en: "Grandfather", emoji: "👴" },
+    { id: "dadi", ur: "دادی", en: "Grandmother", emoji: "👵" },
+    { id: "baby", ur: "ننھا بچہ", en: "Baby", emoji: "👶" },
+  ];
+
+  const HABITS = [
+    { id: "hands", ur: "ہاتھ دھونا", en: "Wash hands", emoji: "🧼" },
+    { id: "teeth", ur: "دانت صاف کرنا", en: "Brush teeth", emoji: "🪥" },
+    { id: "sleep", ur: "جلدی سونا", en: "Sleep early", emoji: "😴" },
+    { id: "please", ur: "شکریہ کہنا", en: "Say thank you", emoji: "🙏" },
+    { id: "share", ur: "بانٹ کر کھیلنا", en: "Share toys", emoji: "🧸" },
+    { id: "water", ur: "پانی پینا", en: "Drink water", emoji: "💧" },
+    { id: "clean", ur: "کھلونے سمیٹنا", en: "Tidy toys", emoji: "🧹" },
+  ];
+
+  const VEGGIES = [
+    { id: "carrot", ur: "گاجر", en: "Carrot", emoji: "🥕" },
+    { id: "potato", ur: "آلو", en: "Potato", emoji: "🥔" },
+    { id: "tomato", ur: "ٹماٹر", en: "Tomato", emoji: "🍅" },
+    { id: "onion", ur: "پیاز", en: "Onion", emoji: "🧅" },
+    { id: "corn", ur: "مکئی", en: "Corn", emoji: "🌽" },
+    { id: "peas", ur: "مٹر", en: "Peas", emoji: "🟢" },
+    { id: "cucumber", ur: "کھیرا", en: "Cucumber", emoji: "🥒" },
+    { id: "chili", ur: "مرچ", en: "Chili", emoji: "🌶️" },
+  ];
+
+  const DAYS = [
+    { id: "mon", ur: "پیر", en: "Monday", emoji: "1️⃣" },
+    { id: "tue", ur: "منگل", en: "Tuesday", emoji: "2️⃣" },
+    { id: "wed", ur: "بدھ", en: "Wednesday", emoji: "3️⃣" },
+    { id: "thu", ur: "جمعرات", en: "Thursday", emoji: "4️⃣" },
+    { id: "fri", ur: "جمعہ", en: "Friday", emoji: "🕌" },
+    { id: "sat", ur: "ہفتہ", en: "Saturday", emoji: "6️⃣" },
+    { id: "sun", ur: "اتوار", en: "Sunday", emoji: "7️⃣" },
   ];
 
   const PAKISTAN = [
@@ -753,6 +830,10 @@
     plays: {},
     best: {},
     childName: "",
+    dailyDate: "",
+    dailyStars: 0,
+    streak: 0,
+    lastPlayDate: "",
   });
 
   let state = defaultState();
@@ -820,6 +901,10 @@
       plays: child.plays || {},
       best: child.best || {},
       childName: child.name || "",
+      dailyDate: child.dailyDate || "",
+      dailyStars: child.dailyStars || 0,
+      streak: child.streak || 0,
+      lastPlayDate: child.lastPlayDate || "",
     };
   }
 
@@ -831,6 +916,10 @@
     child.plays = state.plays;
     child.best = state.best;
     child.name = state.childName || child.name;
+    child.dailyDate = state.dailyDate;
+    child.dailyStars = state.dailyStars;
+    child.streak = state.streak;
+    child.lastPlayDate = state.lastPlayDate;
   }
 
   function load() {
@@ -905,6 +994,57 @@
 
   function currentClass() {
     return CLASSES[classIndex()] || CLASSES[0];
+  }
+
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function yesterdayKey() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function refreshDaily() {
+    const today = todayKey();
+    let changed = false;
+    if (state.dailyDate !== today) {
+      state.dailyDate = today;
+      state.dailyStars = 0;
+      changed = true;
+    }
+    if (state.lastPlayDate && state.lastPlayDate !== today && state.lastPlayDate !== yesterdayKey() && state.streak) {
+      state.streak = 0;
+      changed = true;
+    }
+    return changed;
+  }
+
+  function unlockedGames() {
+    return GAMES.filter((g) => g.min <= classIndex());
+  }
+
+  function recommendedGame() {
+    const games = unlockedGames();
+    return games.slice().sort((a, b) => {
+      const playDiff = (state.plays[a.id] || 0) - (state.plays[b.id] || 0);
+      if (playDiff) return playDiff;
+      return (state.best[a.id] || 0) - (state.best[b.id] || 0);
+    })[0];
+  }
+
+  function recordPlay(stars) {
+    refreshDaily();
+    const today = todayKey();
+    if (state.lastPlayDate !== today) {
+      state.streak = state.lastPlayDate === yesterdayKey() ? (state.streak || 0) + 1 : 1;
+      state.lastPlayDate = today;
+    }
+    const before = state.dailyStars || 0;
+    state.dailyStars = before + stars;
+    if (before < 9 && state.dailyStars >= 9) toast("آج کا ہدف پورا! Today's goal complete!");
   }
 
   function show(name) {
@@ -1265,6 +1405,59 @@
       });
     }
 
+    const pictureGames = {
+      weather: { pool: WEATHER, promptUr: "یہ کون سا موسم ہے؟", promptEn: "What weather is this?" },
+      family: { pool: FAMILY, promptUr: "یہ کون ہے؟", promptEn: "Who is this?" },
+      habits: { pool: HABITS, promptUr: "یہ کون سی اچھی عادت ہے؟", promptEn: "Which good habit is this?" },
+      veggies: { pool: VEGGIES, promptUr: "یہ کون سی سبزی ہے؟", promptEn: "Which vegetable is this?" },
+      days: { pool: DAYS, promptUr: "یہ کون سا دن ہے؟", promptEn: "Which day is this?" },
+    };
+    if (pictureGames[gameId]) {
+      const { pool, promptUr, promptEn } = pictureGames[gameId];
+      uniqueItems(pool, Math.min(rounds, pool.length)).forEach((item) => {
+        qs.push(
+          makeChoiceQuestion({
+            promptUr,
+            promptEn,
+            visual: gameId === "days"
+              ? { type: "word", ur: item.ur, en: item.en }
+              : { type: "emoji", value: item.emoji },
+            answer: item,
+            pool,
+          })
+        );
+      });
+    }
+
+    if (gameId === "urdunum") {
+      const max = classIndex() >= 3 ? 20 : 10;
+      uniqueItems(
+        Array.from({ length: max }, (_, i) => ({ id: i + 1 })),
+        Math.min(rounds, max)
+      ).forEach(({ id: n }) => {
+        const nums = [n];
+        const used = new Set([n]);
+        while (nums.length < optionCount()) {
+          const x = 1 + Math.floor(Math.random() * max);
+          if (!used.has(x)) {
+            used.add(x);
+            nums.push(x);
+          }
+        }
+        qs.push({
+          promptUr: "یہ اردو عدد کون سا ہے؟",
+          promptEn: "Which number is this?",
+          visual: { type: "letter", value: toUrduNum(n) },
+          answerId: String(n),
+          options: shuffle(nums).map((num) => ({
+            id: String(num),
+            ur: toUrduNum(num),
+            en: String(num),
+          })),
+        });
+      });
+    }
+
     if (gameId === "body") {
       const pool = classIndex() === 0 ? BODY.slice(0, 6) : BODY;
       uniqueItems(pool, Math.min(rounds, pool.length)).forEach((part) => {
@@ -1409,6 +1602,35 @@
       });
     }
 
+    if (gameId === "subtract") {
+      const max = 10;
+      const pairs = [];
+      for (let a = 2; a <= max; a++) {
+        for (let b = 1; b < a; b++) pairs.push({ id: a + "-" + b, a, b });
+      }
+      uniqueItems(pairs, Math.min(rounds, pairs.length)).forEach(({ a, b }) => {
+        const diff = a - b;
+        const opts = new Set([diff]);
+        let guard = 0;
+        while (opts.size < optionCount() && guard < 20) {
+          const delta = Math.floor(Math.random() * 5) - 2;
+          opts.add(Math.max(0, diff + (delta === 0 ? 1 : delta)));
+          guard += 1;
+        }
+        qs.push({
+          promptUr: "تفریق کریں۔ کتنے بچے؟",
+          promptEn: "Subtract. How many are left?",
+          visual: { type: "math", a, b, emoji: "⭐", op: "minus" },
+          answerId: String(diff),
+          options: shuffle([...opts]).map((num) => ({
+            id: String(num),
+            ur: toUrduNum(num),
+            en: String(num),
+          })),
+        });
+      });
+    }
+
     if (gameId === "pakistan") {
       shuffle(PAKISTAN)
         .slice(0, Math.min(rounds, PAKISTAN.length))
@@ -1529,6 +1751,9 @@
       }</div>`;
     }
     if (visual.type === "letter") return `<div class="big-letter">${visual.value}</div>`;
+    if (visual.type === "word") {
+      return `<div class="big-word"><div class="q-ur">${visual.ur}</div><div class="q-en">${visual.en}</div></div>`;
+    }
     if (visual.type === "urdu") {
       return `<div><div class="big-letter ur">${visual.value}</div><div class="q-ur">${visual.name}</div></div>`;
     }
@@ -1547,9 +1772,10 @@
     if (visual.type === "math") {
       const left = Array.from({ length: visual.a }, () => `<span>${visual.emoji}</span>`).join("");
       const right = Array.from({ length: visual.b }, () => `<span>${visual.emoji}</span>`).join("");
+      const op = visual.op === "minus" ? "➖" : "➕";
       return `<div class="math-board">
         <div class="math-group">${left}</div>
-        <span class="math-op">➕</span>
+        <span class="math-op">${op}</span>
         <div class="math-group">${right}</div>
         <span class="math-op">🟰</span>
         <span class="math-op">❓</span>
@@ -1874,18 +2100,22 @@
     } else {
       btn.classList.add("wrong");
       beep("bad");
-      speakPair("کوئی بات نہیں، اگلا سوال۔", "Try the next one.");
+      const correct = q.options.find((o) => o.id === q.answerId);
+      const ur = correct ? `درست جواب ہے ${correct.ur}` : "کوئی بات نہیں، اگلا سوال۔";
+      const en = correct ? `The answer is ${correct.en}` : "Try the next one.";
+      speakPair(ur, en);
     }
     setTimeout(() => {
       session.index += 1;
       if (session.index >= session.questions.length) finishGame();
       else renderQuestion();
-    }, 900);
+    }, ok ? 900 : 1600);
   }
 
   function startMatch(game) {
     const pairCount = classIndex() === 0 ? 3 : classIndex() === 1 ? 4 : 6;
-    const source = shuffle(ANIMALS).slice(0, pairCount);
+    const pool = classIndex() >= 2 ? [...ANIMALS, ...FRUITS, ...VEGGIES] : classIndex() === 1 ? [...ANIMALS, ...FRUITS] : ANIMALS;
+    const source = shuffle(pool).slice(0, pairCount);
     const cards = shuffle([...source, ...source].map((item, i) => ({ ...item, key: item.id + "-" + i })));
     session = { game, match: { cards, open: [], done: 0, pairCount, lock: false, moves: 0 }, score: 0 };
     $("game-title").textContent = state.lang === "en" ? game.en : game.ur;
@@ -1962,9 +2192,18 @@
     const ratio = score / total;
     const stars = ratio === 1 ? 3 : ratio >= 0.6 ? 2 : 1;
     state.stars += stars;
+    recordPlay(stars);
     state.plays[session.game.id] = (state.plays[session.game.id] || 0) + 1;
     state.best[session.game.id] = Math.max(state.best[session.game.id] || 0, score);
     save();
+    const next = recommendedGame();
+    const nextBtn = $("btn-next-game");
+    if (nextBtn && next) {
+      nextBtn.hidden = false;
+      nextBtn.dataset.game = next.id;
+      nextBtn.querySelector("span[dir='rtl']").textContent = `اگلا سبق: ${next.ur}`;
+      nextBtn.querySelector("span[dir='ltr']").textContent = `Next: ${next.en}`;
+    }
     $("star-count").textContent = state.stars;
     $("result-title").textContent = ratio === 1 ? "زبردست!" : "شاباش!";
     $("result-sub").innerHTML =
@@ -2049,17 +2288,57 @@
       state.lang === "en" ? `${cls.en} · ${cls.age}` : `${cls.ur} · ${cls.age}`;
     $("star-count").textContent = state.stars;
     $("btn-sound").textContent = state.sound ? "🔊" : "🔇";
+    if (refreshDaily()) save();
+    const goal = 9;
+    const daily = Math.min(goal, state.dailyStars || 0);
+    const lesson = recommendedGame();
+    $("daily-card").innerHTML = `
+      <div class="daily-top">
+        <div>
+          <div class="q-ur">آج کا ہدف</div>
+          <div class="q-en">Today's goal</div>
+        </div>
+        <div class="daily-streak">🔥 ${state.streak || 0}</div>
+      </div>
+      <div class="daily-bar"><i style="width:${(daily / goal) * 100}%"></i></div>
+      <p class="daily-meta"><span dir="rtl">${toUrduNum(daily)} / ${toUrduNum(goal)} ستارے آج</span><span dir="ltr">${daily} / ${goal} stars today</span></p>
+      ${
+        lesson
+          ? `<button class="btn btn-sun" id="btn-today-lesson" type="button" data-game="${lesson.id}">
+              <span class="ur">آج کا سبق: ${lesson.ur}</span>
+              <span class="en">Today's lesson: ${lesson.en}</span>
+            </button>`
+          : ""
+      }
+    `;
+    $("btn-today-lesson")?.addEventListener("click", () => {
+      beep("tap");
+      startGame(lesson.id);
+    });
     const idx = classIndex();
-    $("game-grid").innerHTML = GAMES.filter((g) => g.min <= idx)
-      .map(
-        (g) => `<button class="game-card" type="button" data-game="${g.id}" style="background:${g.tint}">
-          <span class="emoji">${g.emoji}</span>
-          <h3>${g.ur}</h3>
-          <p>${g.en}</p>
-        </button>`
-      )
-      .join("");
-    $("game-grid").querySelectorAll("[data-game]").forEach((btn) => {
+    $("game-sections").innerHTML = GAME_GROUPS.map((group) => {
+      const games = GAMES.filter((g) => g.min <= idx && g.group === group.id);
+      if (!games.length) return "";
+      return `<section class="game-section">
+        <h3 class="section-title"><span dir="rtl">${group.ur}</span><span dir="ltr">${group.en}</span></h3>
+        <div class="game-grid">
+          ${games
+            .map((g) => {
+              const best = state.best[g.id] || 0;
+              const plays = state.plays[g.id] || 0;
+              const badge = plays ? `<span class="badge">⭐ ${best}</span>` : "";
+              return `<button class="game-card" type="button" data-game="${g.id}" style="background:${g.tint}">
+                ${badge}
+                <span class="emoji">${g.emoji}</span>
+                <h3>${g.ur}</h3>
+                <p>${g.en}</p>
+              </button>`;
+            })
+            .join("")}
+        </div>
+      </section>`;
+    }).join("");
+    $("game-sections").querySelectorAll("[data-game]").forEach((btn) => {
       btn.addEventListener("click", () => {
         beep("tap");
         startGame(btn.dataset.game);
@@ -2069,6 +2348,7 @@
   }
 
   function renderParent() {
+    if (refreshDaily()) save();
     const cls = currentClass();
     const rows = GAMES.filter((g) => g.min <= classIndex())
       .map((g) => {
@@ -2086,6 +2366,8 @@
       <div class="stat-row">
         <div class="stat"><b>${state.stars}</b><span>کل ستارے</span></div>
         <div class="stat"><b>${cls.ur}</b><span>${cls.en}</span></div>
+        <div class="stat"><b>${state.dailyStars || 0}</b><span>آج کے ستارے</span></div>
+        <div class="stat"><b>${state.streak || 0}</b><span>دن کی لڑی</span></div>
       </div>
       <h3>اکاؤنٹ اور پیش رفت</h3>
       ${accountLine}
@@ -2094,6 +2376,15 @@
       <p>ننھے ستارے پلے گروپ سے جماعت اول کے پاکستانی بچوں کے لیے ہے۔ ہر جماعت کے مطابق سوال آسان یا تھوڑے مشکل ہوتے ہیں۔ آواز والے بٹن سے بچہ سوال سن سکتا ہے۔</p>
       <h3>پیش رفت</h3>
       <ul>${rows}</ul>
+      <h3>مشق کی ضرورت</h3>
+      <p>${
+        unlockedGames()
+          .slice()
+          .sort((a, b) => (state.plays[a.id] || 0) - (state.plays[b.id] || 0) || (state.best[a.id] || 0) - (state.best[b.id] || 0))
+          .slice(0, 3)
+          .map((g) => `${g.ur} · ${g.en}`)
+          .join(" ، ")
+      }</p>
       <div class="auth-actions">
         ${
           sess?.mode === "user"
@@ -2344,6 +2635,10 @@
       stars: importGuest ? guest.stars || 0 : 0,
       plays: importGuest ? guest.plays || {} : {},
       best: importGuest ? guest.best || {} : {},
+      dailyDate: importGuest ? guest.dailyDate || "" : "",
+      dailyStars: importGuest ? guest.dailyStars || 0 : 0,
+      streak: importGuest ? guest.streak || 0 : 0,
+      lastPlayDate: importGuest ? guest.lastPlayDate || "" : "",
     };
     user.children = user.children || [];
     user.children.push(child);
@@ -2549,6 +2844,19 @@
     });
     $("btn-again").addEventListener("click", () => startGame(session.game.id));
     $("btn-home").addEventListener("click", goHome);
+    $("btn-next-game").addEventListener("click", () => {
+      const id = $("btn-next-game").dataset.game;
+      if (id) startGame(id);
+      else goHome();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (!$("screen-game") || $("screen-game").hidden) return;
+      if (!session || session.learn || session.match || session.locked) return;
+      const n = Number(event.key);
+      if (!n || n < 1 || n > 4) return;
+      const btn = $("game-stage")?.querySelectorAll(".opt")[n - 1];
+      btn?.click();
+    });
     $("btn-sound").addEventListener("click", () => {
       state.sound = !state.sound;
       save();
@@ -2581,6 +2889,7 @@
     mascot("mascot-result");
     addSparkles();
     state = load();
+    if (refreshDaily()) save();
     renderClassGrid();
     renderHome();
     bind();

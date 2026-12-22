@@ -329,6 +329,50 @@ button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
 }
 .class-grid { grid-template-columns: 1fr 1fr; }
 .game-grid { grid-template-columns: 1fr 1fr; }
+.game-section { margin-bottom: 18px; }
+.section-title {
+  font-family: var(--font-ur);
+  color: var(--leaf-deep);
+  text-align: center;
+  margin: 8px 0 10px;
+  line-height: 1.7;
+}
+.section-title span[dir="ltr"] {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.daily-card {
+  background: rgba(255, 248, 236, 0.95);
+  border: 3px solid #fff;
+  border-radius: 24px;
+  padding: 14px;
+  margin-bottom: 12px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.daily-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.daily-streak { font-weight: 800; font-size: 1.2rem; }
+.daily-bar {
+  height: 14px;
+  background: #d8f3e2;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+.daily-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffe08a, #ffd166); }
+.daily-meta {
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.daily-card .btn { margin: 0 auto; flex-direction: column; gap: 0; }
+.daily-card .q-ur { font-family: var(--font-ur); font-size: 1.2rem; color: var(--leaf-deep); line-height: 1.7; }
+.daily-card .q-en { color: var(--muted); }
 
 .class-card, .game-card {
   background: var(--card);
@@ -504,6 +548,18 @@ button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
   line-height: 1;
 }
 .visual .big-letter.ur { font-family: var(--font-ur); }
+.visual .big-word { text-align: center; }
+.visual .big-word .q-ur {
+  font-family: var(--font-ur);
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.8;
+  color: var(--leaf-deep);
+}
+.visual .big-word .q-en {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--muted);
+}
 .color-blob {
   width: min(180px, 46vw);
   height: min(180px, 46vw);
@@ -720,6 +776,8 @@ button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
 
 body.lang-en .q-ur,
 body.lang-en .o-ur,
+body.lang-en .section-title span[dir="rtl"],
+body.lang-en .daily-meta span[dir="rtl"],
 body.lang-en .home-hello span[dir="rtl"],
 body.lang-en .text-btn span[dir="rtl"],
 body.lang-en .splash-note span[dir="rtl"],
@@ -727,6 +785,8 @@ body.lang-en .auth-lead span[dir="rtl"],
 body.lang-en .back-label span[dir="rtl"] { display: none; }
 body.lang-ur .q-en,
 body.lang-ur .o-en,
+body.lang-ur .section-title span[dir="ltr"],
+body.lang-ur .daily-meta span[dir="ltr"],
 body.lang-ur .home-hello span[dir="ltr"],
 body.lang-ur .text-btn span[dir="ltr"],
 body.lang-ur .splash-note span[dir="ltr"],
@@ -739,7 +799,7 @@ body.lang-ur .back-label span[dir="ltr"] { display: none; }
   .game-grid { grid-template-columns: repeat(3, 1fr); }
   .options { grid-template-columns: repeat(4, 1fr); }
   .memory-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-  .result-actions { flex-direction: row; justify-content: center; }
+  .result-actions { flex-direction: row; justify-content: center; flex-wrap: wrap; }
   .splash-card { padding: 36px; }
 }
 
