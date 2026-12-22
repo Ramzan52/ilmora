@@ -8,6 +8,10 @@
     { id: "nursery", ur: "نرسری", en: "Nursery", age: "4–5 سال", emoji: "🌱", rounds: 6 },
     { id: "kg", ur: "کے جی", en: "KG", age: "5–6 سال", emoji: "🌼", rounds: 7 },
     { id: "class1", ur: "جماعت اول", en: "Class 1", age: "6–7 سال", emoji: "📘", rounds: 8 },
+    { id: "class2", ur: "جماعت دوم", en: "Class 2", age: "7–8 سال", emoji: "📗", rounds: 8 },
+    { id: "class3", ur: "جماعت سوم", en: "Class 3", age: "8–9 سال", emoji: "📙", rounds: 9 },
+    { id: "class4", ur: "جماعت چہارم", en: "Class 4", age: "9–10 سال", emoji: "📕", rounds: 10 },
+    { id: "class5", ur: "جماعت پنجم", en: "Class 5", age: "10–11 سال", emoji: "📓", rounds: 10 },
   ];
 
   const GAMES = [
@@ -45,12 +49,44 @@
     { id: "dua", ur: "دعائیں", en: "Duas", emoji: "🤲", min: 0, tint: "#fff4d6", group: "islam" },
     { id: "stories", ur: "اسلامی کہانیاں", en: "Islamic Stories", emoji: "📚", min: 0, tint: "#e4f0ff", group: "islam" },
     { id: "poems", ur: "نظمیں", en: "Poems", emoji: "🎵", min: 0, tint: "#fde8f3", group: "songs" },
+    { id: "hijri", ur: "اسلامی مہینے", en: "Islamic Months", emoji: "🌙", min: 2, tint: "#e4f0ff", group: "islam" },
+    { id: "roza", ur: "روزے کی دعا", en: "Roza Duas", emoji: "🌙", min: 2, tint: "#fff4d6", group: "islam" },
+    { id: "namaz", ur: "نماز سیکھیں", en: "Learn Namaz", emoji: "🕌", min: 2, tint: "#d9f5ea", group: "islam" },
+    { id: "place", ur: "مقامی قیمت", en: "Place Value", emoji: "🔟", min: 4, tint: "#fff0c2", group: "math" },
+    { id: "multiply", ur: "ضرب", en: "Multiply", emoji: "✖️", min: 4, tint: "#ffe8d6", group: "math" },
+    { id: "money", ur: "روپے پیسے", en: "Money", emoji: "💵", min: 4, tint: "#e8f8ef", group: "math" },
+    { id: "nouns", ur: "Nouns", en: "Nouns", emoji: "🏷️", min: 4, tint: "#dcecff", group: "english" },
+    { id: "verbs", ur: "Verbs", en: "Verbs", emoji: "🏃", min: 4, tint: "#e4f0ff", group: "english" },
+    { id: "plural", ur: "One and Many", en: "Singular Plural", emoji: "🍎", min: 4, tint: "#ffe3c4", group: "english" },
+    { id: "gender", ur: "مذکر مونث", en: "Gender", emoji: "👦", min: 4, tint: "#e7f8ea", group: "urdu" },
+    { id: "jama", ur: "واحد جمع", en: "Singular Plural", emoji: "📚", min: 4, tint: "#e7f8ea", group: "urdu" },
+    { id: "living", ur: "جاندار بے جان", en: "Living Things", emoji: "🌱", min: 4, tint: "#e4f8d8", group: "gk" },
+    { id: "plants", ur: "پودے", en: "Plants", emoji: "🌿", min: 4, tint: "#d8f5e3", group: "gk" },
+    { id: "safety", ur: "حفاظت", en: "Safety", emoji: "🚦", min: 4, tint: "#ffe0ea", group: "gk" },
+    { id: "divide", ur: "تقسیم", en: "Divide", emoji: "➗", min: 5, tint: "#d9f3ff", group: "math" },
+    { id: "fractions", ur: "کسر", en: "Fractions", emoji: "🍕", min: 5, tint: "#fff1c9", group: "math" },
+    { id: "adjectives", ur: "Adjectives", en: "Adjectives", emoji: "✨", min: 5, tint: "#f3e8ff", group: "english" },
+    { id: "tenses", ur: "Tenses", en: "Tenses", emoji: "⏳", min: 5, tint: "#dcecff", group: "english" },
+    { id: "urduverbs", ur: "اسم فعل صفت", en: "Urdu Grammar", emoji: "✍️", min: 5, tint: "#e7f8ea", group: "urdu" },
+    { id: "matter", ur: "مادہ", en: "Matter", emoji: "💧", min: 5, tint: "#d9f0ff", group: "gk" },
+    { id: "earth", ur: "زمین اور خلا", en: "Earth and Space", emoji: "🌍", min: 5, tint: "#e4f0ff", group: "gk" },
+    { id: "decimals", ur: "اعشاریہ", en: "Decimals", emoji: "۰.۵", min: 6, tint: "#fff0c2", group: "math" },
+    { id: "geometry", ur: "جیومیٹری", en: "Geometry", emoji: "📐", min: 6, tint: "#efe4ff", group: "math" },
+    { id: "science", ur: "سائنس", en: "Science", emoji: "🔬", min: 6, tint: "#d9f5ea", group: "science" },
+    { id: "social", ur: "معاشرتی علوم", en: "Social Studies", emoji: "🗺️", min: 6, tint: "#d8f5e3", group: "social" },
+    { id: "percent", ur: "فیصد", en: "Percentages", emoji: "%", min: 7, tint: "#ffe8d6", group: "math" },
+    { id: "factors", ur: "عاد اور اضعاف", en: "Factors", emoji: "🔢", min: 7, tint: "#fff4d6", group: "math" },
   ];
 
   const GAME_GROUPS = [
     { id: "first", ur: "پہلا قدم", en: "First steps" },
     { id: "lang", ur: "زبان", en: "Language" },
+    { id: "english", ur: "انگریزی", en: "English" },
+    { id: "urdu", ur: "اردو", en: "Urdu" },
     { id: "math", ur: "حساب", en: "Math" },
+    { id: "gk", ur: "معلومات عامہ", en: "General Knowledge" },
+    { id: "science", ur: "سائنس", en: "Science" },
+    { id: "social", ur: "معاشرتی علوم", en: "Social Studies" },
     { id: "islam", ur: "اسلامیات", en: "Islamic" },
     { id: "songs", ur: "نظمیں اور گیت", en: "Poems and songs" },
     { id: "play", ur: "کھیل", en: "Play" },
@@ -356,6 +392,223 @@
     { id: "12", ur: "بارہ بجے", en: "12 o'clock", emoji: "🕛" },
   ];
 
+  const HIJRI = [
+    { id: "muh", ur: "محرم", en: "Muharram" },
+    { id: "saf", ur: "صفر", en: "Safar" },
+    { id: "rab1", ur: "ربیع الاول", en: "Rabi al-Awwal" },
+    { id: "rab2", ur: "ربیع الثانی", en: "Rabi al-Thani" },
+    { id: "jum1", ur: "جمادی الاول", en: "Jumada al-Awwal" },
+    { id: "jum2", ur: "جمادی الثانی", en: "Jumada al-Thani" },
+    { id: "raj", ur: "رجب", en: "Rajab" },
+    { id: "sha", ur: "شعبان", en: "Shaban" },
+    { id: "ram", ur: "رمضان", en: "Ramadan" },
+    { id: "shaw", ur: "شوال", en: "Shawwal" },
+    { id: "qad", ur: "ذوالقعدہ", en: "Dhul Qadah" },
+    { id: "hij", ur: "ذوالحجہ", en: "Dhul Hijjah" },
+  ];
+
+  const ROZA = [
+    { min: 2, id: "sehri", occasionUr: "سحری کی نیت", occasionEn: "Intention for fasting", arabic: "وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ", ur: "وبصوم غد نویت من شہر رمضان", en: "Wa bisawmi ghadin nawaitu min shahri Ramadan", meaningUr: "میں نے رمضان کے کل کے روزے کی نیت کی", meaningEn: "I intend to keep the fast of tomorrow in Ramadan", emoji: "🌌" },
+    { min: 2, id: "iftar", occasionUr: "افطار کی دعا", occasionEn: "Dua at iftar", arabic: "اَللّٰھُمَّ اِنِّیْ لَکَ صُمْتُ وَبِکَ اٰمَنْتُ وَعَلَیْکَ تَوَکَّلْتُ وَعَلٰی رِزْقِکَ اَفْطَرْتُ", ur: "اللھم انی لک صمت وبک آمنت وعلیک توکلت وعلی رزقک افطرت", en: "Allahumma inni laka sumtu wa bika aamantu wa alaika tawakkaltu wa ala rizqika aftartu", meaningUr: "اے اللہ! میں نے تیرے لیے روزہ رکھا، تجھ پر ایمان لایا، تجھ پر بھروسہ کیا اور تیرے رزق سے افطار کیا", meaningEn: "O Allah, I fasted for You, believed in You, trusted You, and broke my fast with Your provision", emoji: "🌴" },
+    { min: 2, id: "iftar2", occasionUr: "افطار کے بعد", occasionEn: "After iftar", arabic: "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰہُ", ur: "ذہب الظما وابتلت العروق وثبت الاجر ان شاء اللہ", en: "Dhahaba az-zama'u wabtallatil urooqu wa thabatal ajru in sha Allah", meaningUr: "پیاس چلی گئی، رگیں تر ہو گئیں اور اجر ثابت ہو گیا اگر اللہ نے چاہا", meaningEn: "The thirst has gone, the veins are moistened, and the reward is confirmed, if Allah wills", emoji: "💧" },
+  ];
+
+  const NAMAZ = [
+    { min: 2, id: "fajr", occasionUr: "فجر", occasionEn: "Fajr", arabic: "فجر کی نماز صبح صادق کے بعد", ur: "فجر · ۲ فرض", en: "Fajr · 2 fard", meaningUr: "صبح کی نماز، دو فرض رکعتیں", meaningEn: "The dawn prayer has 2 fard rakats", emoji: "🌅" },
+    { min: 2, id: "zuhr", occasionUr: "ظہر", occasionEn: "Zuhr", arabic: "ظہر کی نماز دوپہر کے بعد", ur: "ظہر · ۴ فرض", en: "Zuhr · 4 fard", meaningUr: "دوپہر کی نماز، چار فرض رکعتیں", meaningEn: "The noon prayer has 4 fard rakats", emoji: "🌞" },
+    { min: 2, id: "asr", occasionUr: "عصر", occasionEn: "Asr", arabic: "عصر کی نماز سہ پہر", ur: "عصر · ۴ فرض", en: "Asr · 4 fard", meaningUr: "سہ پہر کی نماز، چار فرض رکعتیں", meaningEn: "The afternoon prayer has 4 fard rakats", emoji: "🌤️" },
+    { min: 2, id: "maghrib", occasionUr: "مغرب", occasionEn: "Maghrib", arabic: "مغرب کی نماز سورج ڈوبنے کے بعد", ur: "مغرب · ۳ فرض", en: "Maghrib · 3 fard", meaningUr: "شام کی نماز، تین فرض رکعتیں", meaningEn: "The sunset prayer has 3 fard rakats", emoji: "🌇" },
+    { min: 2, id: "isha", occasionUr: "عشاء", occasionEn: "Isha", arabic: "عشاء کی نماز رات میں", ur: "عشاء · ۴ فرض", en: "Isha · 4 fard", meaningUr: "رات کی نماز، چار فرض رکعتیں", meaningEn: "The night prayer has 4 fard rakats", emoji: "🌙" },
+    { min: 2, id: "niyyah", occasionUr: "نیت", occasionEn: "Niyyah", arabic: "دل میں نماز کی نیت", ur: "نیت", en: "Niyyah", meaningUr: "نماز شروع کرنے سے پہلے دل میں نیت کرتے ہیں", meaningEn: "We make the intention in the heart before Salah", emoji: "🤍" },
+    { min: 2, id: "takbeer", occasionUr: "تکبیر تحریمہ", occasionEn: "Takbeer", arabic: "اَللّٰہُ أَكْبَرُ", ur: "اللہ اکبر", en: "Allahu Akbar", meaningUr: "ہاتھ اٹھا کر اللہ اکبر کہتے ہیں اور نماز شروع ہوتی ہے", meaningEn: "We raise the hands and say Allahu Akbar to begin Salah", emoji: "🙌" },
+    { min: 2, id: "qiyam", occasionUr: "قیام", occasionEn: "Qiyam", arabic: "سیدھے کھڑے ہو کر پڑھنا", ur: "قیام", en: "Standing", meaningUr: "نماز میں سیدھے کھڑے ہو کر قرأت کرتے ہیں", meaningEn: "We stand straight and recite in Salah", emoji: "🧍" },
+    { min: 2, id: "ruku", occasionUr: "رکوع", occasionEn: "Ruku", arabic: "سُبْحَانَ رَبِّيَ الْعَظِيْمِ", ur: "سبحان ربی العظیم", en: "Subhana Rabbiyal Azeem", meaningUr: "رکوع میں جھک کر یہ تسبیح پڑھتے ہیں", meaningEn: "In bowing we say: Glory to my Lord, the Most Great", emoji: "🙇" },
+    { min: 2, id: "sajdah", occasionUr: "سجدہ", occasionEn: "Sajdah", arabic: "سُبْحَانَ رَبِّيَ الْأَعْلٰی", ur: "سبحان ربی الاعلی", en: "Subhana Rabbiyal A'la", meaningUr: "سجدے میں پیشانی زمین پر رکھ کر یہ تسبیح پڑھتے ہیں", meaningEn: "In prostration we say: Glory to my Lord, the Most High", emoji: "🧎" },
+    { min: 2, id: "tashahhud", occasionUr: "تشہد", occasionEn: "Tashahhud", arabic: "اَلتَّحِيَّاتُ لِلّٰہِ", ur: "التحیات للہ", en: "At-tahiyyatu lillah", meaningUr: "آخری قعدے میں التحیات پڑھتے ہیں", meaningEn: "In the sitting we recite At-tahiyyat", emoji: "🧎‍♂️" },
+    { min: 2, id: "salamnamaz", occasionUr: "سلام", occasionEn: "Salam", arabic: "اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰہِ", ur: "السلام علیکم ورحمۃ اللہ", en: "Assalamu alaikum wa rahmatullah", meaningUr: "دائیں اور بائیں سلام پھیر کر نماز ختم کرتے ہیں", meaningEn: "We turn right and left with Salam to finish Salah", emoji: "🤲" },
+  ];
+
+  function qItem(min, promptUr, promptEn, emoji, answer, options) {
+    return { min, promptUr, promptEn, emoji, answer, options };
+  }
+
+  const BANKS = {
+    nouns: [
+      qItem(4, "کون سا لفظ Noun ہے؟", "Which word is a noun?", "🏷️", "school", [{ id: "school", ur: "school", en: "school" }, { id: "run", ur: "run", en: "run" }, { id: "quickly", ur: "quickly", en: "quickly" }, { id: "and", ur: "and", en: "and" }]),
+      qItem(4, "کون سا لفظ کسی چیز کا نام ہے؟", "Which word names a thing?", "📘", "book", [{ id: "book", ur: "book", en: "book" }, { id: "jump", ur: "jump", en: "jump" }, { id: "happy", ur: "happy", en: "happy" }, { id: "very", ur: "very", en: "very" }]),
+      qItem(4, "Ali ایک ___ ہے۔", "Ali is a ___.", "👦", "boy", [{ id: "boy", ur: "boy", en: "boy" }, { id: "run", ur: "run", en: "run" }, { id: "blue", ur: "blue", en: "blue" }, { id: "fast", ur: "fast", en: "fast" }]),
+      qItem(4, "کون سا لفظ جگہ کا نام ہے؟", "Which word is a place?", "🕌", "mosque", [{ id: "mosque", ur: "mosque", en: "mosque" }, { id: "eat", ur: "eat", en: "eat" }, { id: "slowly", ur: "slowly", en: "slowly" }, { id: "the", ur: "the", en: "the" }]),
+      qItem(4, "کون سا لفظ جانور کا نام ہے؟", "Which word names an animal?", "🐐", "goat", [{ id: "goat", ur: "goat", en: "goat" }, { id: "play", ur: "play", en: "play" }, { id: "small", ur: "small", en: "small" }, { id: "on", ur: "on", en: "on" }]),
+      qItem(4, "Lahore ایک ___ ہے۔", "Lahore is a ___.", "🏙️", "city", [{ id: "city", ur: "city", en: "city" }, { id: "verb", ur: "verb", en: "verb" }, { id: "colour", ur: "colour", en: "colour" }, { id: "action", ur: "action", en: "action" }]),
+      qItem(4, "کون سا لفظ شخص کا نام ہے؟", "Which word names a person?", "👩‍🏫", "teacher", [{ id: "teacher", ur: "teacher", en: "teacher" }, { id: "write", ur: "write", en: "write" }, { id: "kind", ur: "kind", en: "kind" }, { id: "under", ur: "under", en: "under" }]),
+      qItem(4, "A noun is the name of a ___.", "A noun is the name of a ___.", "🏷️", "person", [{ id: "person", ur: "person, place or thing", en: "person, place or thing" }, { id: "action", ur: "action only", en: "action only" }, { id: "feeling", ur: "feeling only", en: "feeling only" }, { id: "sound", ur: "sound only", en: "sound only" }]),
+    ],
+    verbs: [
+      qItem(4, "کون سا لفظ Verb ہے؟", "Which word is a verb?", "🏃", "run", [{ id: "run", ur: "run", en: "run" }, { id: "book", ur: "book", en: "book" }, { id: "red", ur: "red", en: "red" }, { id: "school", ur: "school", en: "school" }]),
+      qItem(4, "Verb کیا بتاتا ہے؟", "What does a verb show?", "✍️", "action", [{ id: "action", ur: "کام", en: "An action" }, { id: "name", ur: "نام", en: "A name" }, { id: "colour", ur: "رنگ", en: "A colour" }, { id: "place", ur: "جگہ", en: "A place" }]),
+      qItem(4, "Birds ___.", "Birds ___.", "🐦", "fly", [{ id: "fly", ur: "fly", en: "fly" }, { id: "nest", ur: "nest", en: "nest" }, { id: "blue", ur: "blue", en: "blue" }, { id: "tree", ur: "tree", en: "tree" }]),
+      qItem(4, "کون سا لفظ کام بتاتا ہے؟", "Which word is an action?", "📖", "read", [{ id: "read", ur: "read", en: "read" }, { id: "apple", ur: "apple", en: "apple" }, { id: "happy", ur: "happy", en: "happy" }, { id: "table", ur: "table", en: "table" }]),
+      qItem(4, "We ___ water.", "We ___ water.", "💧", "drink", [{ id: "drink", ur: "drink", en: "drink" }, { id: "glass", ur: "glass", en: "glass" }, { id: "cold", ur: "cold", en: "cold" }, { id: "river", ur: "river", en: "river" }]),
+      qItem(4, "کون سا Verb ہے؟", "Which word is a verb?", "⚽", "play", [{ id: "play", ur: "play", en: "play" }, { id: "ball", ur: "ball", en: "ball" }, { id: "green", ur: "green", en: "green" }, { id: "park", ur: "park", en: "park" }]),
+      qItem(4, "The child ___ to school.", "The child ___ to school.", "🏫", "goes", [{ id: "goes", ur: "goes", en: "goes" }, { id: "bag", ur: "bag", en: "bag" }, { id: "big", ur: "big", en: "big" }, { id: "road", ur: "road", en: "road" }]),
+      qItem(4, "کون سا لفظ Verb ہے؟", "Which word is a verb?", "😴", "sleep", [{ id: "sleep", ur: "sleep", en: "sleep" }, { id: "bed", ur: "bed", en: "bed" }, { id: "night", ur: "night", en: "night" }, { id: "soft", ur: "soft", en: "soft" }]),
+    ],
+    plural: [
+      qItem(4, "One book, two ___.", "One book, two ___.", "📘", "books", [{ id: "books", ur: "books", en: "books" }, { id: "book", ur: "book", en: "book" }, { id: "bookes", ur: "bookes", en: "bookes" }, { id: "booking", ur: "booking", en: "booking" }]),
+      qItem(4, "One child, many ___.", "One child, many ___.", "🧒", "children", [{ id: "children", ur: "children", en: "children" }, { id: "childs", ur: "childs", en: "childs" }, { id: "child", ur: "child", en: "child" }, { id: "childes", ur: "childes", en: "childes" }]),
+      qItem(4, "One box, two ___.", "One box, two ___.", "📦", "boxes", [{ id: "boxes", ur: "boxes", en: "boxes" }, { id: "boxs", ur: "boxs", en: "boxs" }, { id: "box", ur: "box", en: "box" }, { id: "boxies", ur: "boxies", en: "boxies" }]),
+      qItem(4, "One mango, three ___.", "One mango, three ___.", "🥭", "mangoes", [{ id: "mangoes", ur: "mangoes", en: "mangoes" }, { id: "mangos", ur: "mangos", en: "mangos" }, { id: "mango", ur: "mango", en: "mango" }, { id: "mangoesed", ur: "mangoed", en: "mangoed" }]),
+      qItem(4, "One foot, two ___.", "One foot, two ___.", "🦶", "feet", [{ id: "feet", ur: "feet", en: "feet" }, { id: "foots", ur: "foots", en: "foots" }, { id: "feets", ur: "feets", en: "feets" }, { id: "foot", ur: "foot", en: "foot" }]),
+      qItem(4, "One mouse, two ___.", "One mouse, two ___.", "🐭", "mice", [{ id: "mice", ur: "mice", en: "mice" }, { id: "mouses", ur: "mouses", en: "mouses" }, { id: "mouse", ur: "mouse", en: "mouse" }, { id: "mices", ur: "mices", en: "mices" }]),
+      qItem(4, "One city, many ___.", "One city, many ___.", "🏙️", "cities", [{ id: "cities", ur: "cities", en: "cities" }, { id: "citys", ur: "citys", en: "citys" }, { id: "city", ur: "city", en: "city" }, { id: "cityes", ur: "cityes", en: "cityes" }]),
+      qItem(4, "One leaf, many ___.", "One leaf, many ___.", "🍃", "leaves", [{ id: "leaves", ur: "leaves", en: "leaves" }, { id: "leafs", ur: "leafs", en: "leafs" }, { id: "leaf", ur: "leaf", en: "leaf" }, { id: "leafes", ur: "leafes", en: "leafes" }]),
+    ],
+    gender: [
+      qItem(4, "لڑکا کا مونث کیا ہے؟", "What is the feminine of لڑکا?", "👦", "larki", [{ id: "larki", ur: "لڑکی", en: "لڑکی" }, { id: "larka", ur: "لڑکا", en: "لڑکا" }, { id: "bacha", ur: "بچہ", en: "بچہ" }, { id: "beta", ur: "بیٹا", en: "بیٹا" }]),
+      qItem(4, "استاد کا مونث کیا ہے؟", "What is the feminine of استاد?", "👩‍🏫", "ustani", [{ id: "ustani", ur: "استانی", en: "استانی" }, { id: "ustad", ur: "استاد", en: "استاد" }, { id: "talib", ur: "طالب", en: "طالب" }, { id: "doctor", ur: "ڈاکٹر", en: "ڈاکٹر" }]),
+      qItem(4, "بیٹا کا مونث کیا ہے؟", "What is the feminine of بیٹا?", "🧒", "beti", [{ id: "beti", ur: "بیٹی", en: "بیٹی" }, { id: "beta", ur: "بیٹا", en: "بیٹا" }, { id: "bhai", ur: "بھائی", en: "بھائی" }, { id: "abbu", ur: "ابو", en: "ابو" }]),
+      qItem(4, "مرغا کا مونث کیا ہے؟", "What is the feminine of مرغا?", "🐔", "murghi", [{ id: "murghi", ur: "مرغی", en: "مرغی" }, { id: "murga", ur: "مرغا", en: "مرغا" }, { id: "bakri", ur: "بکری", en: "بکری" }, { id: "gai", ur: "گائے", en: "گائے" }]),
+      qItem(4, "بادشاہ کا مونث کیا ہے؟", "What is the feminine of بادشاہ?", "👑", "malika", [{ id: "malika", ur: "ملکہ", en: "ملکہ" }, { id: "badshah", ur: "بادشاہ", en: "بادشاہ" }, { id: "shahzada", ur: "شہزادہ", en: "شہزادہ" }, { id: "wazir", ur: "وزیر", en: "وزیر" }]),
+      qItem(4, "والد کا مونث کیا ہے؟", "What is the feminine of والد?", "👨", "walida", [{ id: "walida", ur: "والدہ", en: "والدہ" }, { id: "walid", ur: "والد", en: "والد" }, { id: "dada", ur: "دادا", en: "دادا" }, { id: "chacha", ur: "چاچا", en: "چاچا" }]),
+      qItem(4, "شیر کا مونث کیا ہے؟", "What is the feminine of شیر?", "🦁", "sherni", [{ id: "sherni", ur: "شیرنی", en: "شیرنی" }, { id: "sher", ur: "شیر", en: "شیر" }, { id: "hathi", ur: "ہاتھی", en: "ہاتھی" }, { id: "bakra", ur: "بکرا", en: "بکرا" }]),
+      qItem(4, "دادا کا مونث کیا ہے؟", "What is the feminine of دادا?", "👵", "dadi", [{ id: "dadi", ur: "دادی", en: "دادی" }, { id: "dada", ur: "دادا", en: "دادا" }, { id: "nana", ur: "نانا", en: "نانا" }, { id: "mama", ur: "ماما", en: "ماما" }]),
+    ],
+    jama: [
+      qItem(4, "کتاب کی جمع کیا ہے؟", "What is the plural of کتاب?", "📘", "kitaben", [{ id: "kitaben", ur: "کتابیں", en: "کتابیں" }, { id: "kitab", ur: "کتاب", en: "کتاب" }, { id: "kitaba", ur: "کتابا", en: "کتابا" }, { id: "kitabon", ur: "کتابوں", en: "کتابوں" }]),
+      qItem(4, "لڑکا کی جمع کیا ہے؟", "What is the plural of لڑکا?", "👦", "larke", [{ id: "larke", ur: "لڑکے", en: "لڑکے" }, { id: "larka", ur: "لڑکا", en: "لڑکا" }, { id: "larkiyan", ur: "لڑکیاں", en: "لڑکیاں" }, { id: "larki", ur: "لڑکی", en: "لڑکی" }]),
+      qItem(4, "درخت کی جمع کیا ہے؟", "What is the plural of درخت?", "🌳", "darakht", [{ id: "darakht", ur: "درخت", en: "درخت" }, { id: "darakhton", ur: "درختا", en: "درختا" }, { id: "patta", ur: "پتا", en: "پتا" }, { id: "phool", ur: "پھول", en: "پھول" }]),
+      qItem(4, "بچہ کی جمع کیا ہے؟", "What is the plural of بچہ?", "🧒", "bachay", [{ id: "bachay", ur: "بچے", en: "بچے" }, { id: "bacha", ur: "بچہ", en: "بچہ" }, { id: "bachi", ur: "بچی", en: "بچی" }, { id: "bachon", ur: "بچوں", en: "بچوں" }]),
+      qItem(4, "پھول کی جمع کیا ہے؟", "What is the plural of پھول?", "🌸", "phool", [{ id: "phool", ur: "پھول", en: "پھول" }, { id: "phoola", ur: "پھولا", en: "پھولا" }, { id: "kali", ur: "کلی", en: "کلی" }, { id: "patta", ur: "پتا", en: "پتا" }]),
+      qItem(4, "عورت کی جمع کیا ہے؟", "What is the plural of عورت?", "👩", "auraten", [{ id: "auraten", ur: "عورتیں", en: "عورتیں" }, { id: "aurat", ur: "عورت", en: "عورت" }, { id: "mard", ur: "مرد", en: "مرد" }, { id: "larki", ur: "لڑکی", en: "لڑکی" }]),
+      qItem(4, "کہانی کی جمع کیا ہے؟", "What is the plural of کہانی?", "📖", "kahaniyan", [{ id: "kahaniyan", ur: "کہانیاں", en: "کہانیاں" }, { id: "kahani", ur: "کہانی", en: "کہانی" }, { id: "kahaniyon", ur: "کہانیوں", en: "کہانیوں" }, { id: "nazm", ur: "نظم", en: "نظم" }]),
+      qItem(4, "آنکھ کی جمع کیا ہے؟", "What is the plural of آنکھ?", "👀", "aankhen", [{ id: "aankhen", ur: "آنکھیں", en: "آنکھیں" }, { id: "aankh", ur: "آنکھ", en: "آنکھ" }, { id: "kaan", ur: "کان", en: "کان" }, { id: "naak", ur: "ناک", en: "ناک" }]),
+    ],
+    living: [
+      qItem(4, "کون سی چیز جاندار ہے؟", "Which one is a living thing?", "🌱", "plant", [{ id: "plant", ur: "پودا", en: "Plant" }, { id: "stone", ur: "پتھر", en: "Stone" }, { id: "chair", ur: "کرسی", en: "Chair" }, { id: "ball", ur: "گیند", en: "Ball" }]),
+      qItem(4, "کون سی چیز بے جان ہے؟", "Which one is non-living?", "🪨", "rock", [{ id: "rock", ur: "پتھر", en: "Rock" }, { id: "cat", ur: "بلی", en: "Cat" }, { id: "tree", ur: "درخت", en: "Tree" }, { id: "fish", ur: "مچھلی", en: "Fish" }]),
+      qItem(4, "جاندار کو زندہ رہنے کے لیے کیا چاہیے؟", "What do living things need?", "💧", "food", [{ id: "food", ur: "خوراک، پانی، ہوا", en: "Food, water and air" }, { id: "toy", ur: "صرف کھلونے", en: "Only toys" }, { id: "tv", ur: "صرف ٹی وی", en: "Only TV" }, { id: "gold", ur: "صرف سونا", en: "Only gold" }]),
+      qItem(4, "کون سا جاندار ہے؟", "Which one is living?", "🐦", "bird", [{ id: "bird", ur: "پرندہ", en: "Bird" }, { id: "cup", ur: "کپ", en: "Cup" }, { id: "shoe", ur: "جوتا", en: "Shoe" }, { id: "pencil", ur: "پنسل", en: "Pencil" }]),
+      qItem(4, "پودے کیسے بڑھتے ہیں؟", "How do plants grow?", "☀️", "sun", [{ id: "sun", ur: "پانی، روشنی اور مٹی سے", en: "With water, light and soil" }, { id: "dark", ur: "صرف اندھیرے میں", en: "Only in the dark" }, { id: "ice", ur: "صرف برف سے", en: "Only with ice" }, { id: "noise", ur: "صرف شور سے", en: "Only with noise" }]),
+      qItem(4, "کون سی چیز سانس لیتی ہے؟", "Which one breathes?", "🐐", "goat", [{ id: "goat", ur: "بکری", en: "Goat" }, { id: "table", ur: "میز", en: "Table" }, { id: "bag", ur: "بستہ", en: "Bag" }, { id: "clock", ur: "گھڑی", en: "Clock" }]),
+      qItem(4, "انسان جاندار ہے یا بے جان؟", "Are humans living or non-living?", "🧒", "living", [{ id: "living", ur: "جاندار", en: "Living" }, { id: "non", ur: "بے جان", en: "Non-living" }, { id: "stone", ur: "پتھر جیسے", en: "Like a stone" }, { id: "none", ur: "دونوں نہیں", en: "Neither" }]),
+      qItem(4, "کون سی چیز بڑھتی نہیں؟", "Which one does not grow?", "🧱", "brick", [{ id: "brick", ur: "اینٹ", en: "Brick" }, { id: "puppy", ur: "کتّے کا بچہ", en: "Puppy" }, { id: "seed", ur: "بیج", en: "Seed" }, { id: "baby", ur: "بچہ", en: "Baby" }]),
+    ],
+    plants: [
+      qItem(4, "پودے کا کون سا حصہ پانی چوستا ہے؟", "Which plant part takes in water?", "🌱", "root", [{ id: "root", ur: "جڑ", en: "Root" }, { id: "flower", ur: "پھول", en: "Flower" }, { id: "fruit", ur: "پھل", en: "Fruit" }, { id: "seed", ur: "بیج", en: "Seed" }]),
+      qItem(4, "پودے کا کون سا حصہ کھانا بناتا ہے؟", "Which plant part makes food?", "🍃", "leaf", [{ id: "leaf", ur: "پتا", en: "Leaf" }, { id: "root", ur: "جڑ", en: "Root" }, { id: "soil", ur: "مٹی", en: "Soil" }, { id: "pot", ur: "گملا", en: "Pot" }]),
+      qItem(4, "تنا پودے کو کیا دیتا ہے؟", "What does the stem do?", "🌿", "hold", [{ id: "hold", ur: "سہارا دیتا ہے", en: "It holds the plant up" }, { id: "fly", ur: "اڑاتا ہے", en: "It makes it fly" }, { id: "hide", ur: "چھپاتا ہے", en: "It hides it" }, { id: "sing", ur: "گاتا ہے", en: "It sings" }]),
+      qItem(4, "پھول کے بعد اکثر کیا بنتا ہے؟", "What often comes after a flower?", "🍎", "fruit", [{ id: "fruit", ur: "پھل", en: "Fruit" }, { id: "stone", ur: "پتھر", en: "Stone" }, { id: "cloud", ur: "بادل", en: "Cloud" }, { id: "shoe", ur: "جوتا", en: "Shoe" }]),
+      qItem(4, "نیا پودا کس سے اگتا ہے؟", "What does a new plant grow from?", "🌰", "seed", [{ id: "seed", ur: "بیج", en: "Seed" }, { id: "rock", ur: "پتھر", en: "Rock" }, { id: "paper", ur: "کاغذ", en: "Paper" }, { id: "glass", ur: "شیشہ", en: "Glass" }]),
+      qItem(4, "پودوں کو بڑھنے کے لیے کیا چاہیے؟", "What do plants need to grow?", "☀️", "light", [{ id: "light", ur: "روشنی اور پانی", en: "Light and water" }, { id: "tv", ur: "ٹی وی", en: "A TV" }, { id: "toy", ur: "کھلونا", en: "A toy" }, { id: "shoe", ur: "جوتا", en: "A shoe" }]),
+      qItem(4, "درخت کا سخت حصہ کیا کہلاتا ہے؟", "What is the hard part of a tree called?", "🌳", "trunk", [{ id: "trunk", ur: "تنا", en: "Trunk" }, { id: "petal", ur: "پنکھڑی", en: "Petal" }, { id: "nest", ur: "گھونسلا", en: "Nest" }, { id: "cloud", ur: "بادل", en: "Cloud" }]),
+      qItem(4, "پتے عام طور پر کس رنگ کے ہوتے ہیں؟", "What colour are most leaves?", "🍃", "green", [{ id: "green", ur: "سبز", en: "Green" }, { id: "blue", ur: "نیلا", en: "Blue" }, { id: "pink", ur: "گلابی", en: "Pink" }, { id: "black", ur: "کالا", en: "Black" }]),
+    ],
+    safety: [
+      qItem(4, "سڑک پار کرتے وقت کیا دیکھیں؟", "What should we check before crossing the road?", "🚦", "both", [{ id: "both", ur: "دونوں طرف", en: "Both sides" }, { id: "sky", ur: "صرف آسمان", en: "Only the sky" }, { id: "bag", ur: "صرف بستہ", en: "Only the bag" }, { id: "none", ur: "کچھ نہیں", en: "Nothing" }]),
+      qItem(4, "لال بتی کا کیا مطلب ہے؟", "What does a red traffic light mean?", "🔴", "stop", [{ id: "stop", ur: "رک جاؤ", en: "Stop" }, { id: "go", ur: "چلو", en: "Go" }, { id: "run", ur: "دوڑو", en: "Run" }, { id: "sleep", ur: "سو جاؤ", en: "Sleep" }]),
+      qItem(4, "سبز بتی کا کیا مطلب ہے؟", "What does a green traffic light mean?", "🟢", "go", [{ id: "go", ur: "چل سکتے ہیں", en: "You may go" }, { id: "stop", ur: "رک جاؤ", en: "Stop" }, { id: "hide", ur: "چھپ جاؤ", en: "Hide" }, { id: "sit", ur: "بیٹھ جاؤ", en: "Sit" }]),
+      qItem(4, "آگ لگے تو کیا کریں؟", "What should we do if there is a fire?", "🔥", "adult", [{ id: "adult", ur: "بڑوں کو بتائیں اور دور رہیں", en: "Tell an adult and stay away" }, { id: "touch", ur: "آگ کو ہاتھ لگائیں", en: "Touch the fire" }, { id: "hide", ur: "الماری میں چھپیں", en: "Hide in a cupboard" }, { id: "play", ur: "قریب کھیلیں", en: "Play near it" }]),
+      qItem(4, "اجنبی کے ساتھ کہاں نہیں جانا چاہیے؟", "Where should we not go with a stranger?", "🚫", "away", [{ id: "away", ur: "کہیں بھی اکیلے", en: "Anywhere alone" }, { id: "class", ur: "اپنی جماعت میں", en: "In our own class" }, { id: "home", ur: "امی کے ساتھ گھر", en: "Home with Ammi" }, { id: "park", ur: "ابو کے ساتھ پارک", en: "Park with Abbu" }]),
+      qItem(4, "سیڑھیوں پر کیسے چلیں؟", "How should we walk on stairs?", "🪜", "slow", [{ id: "slow", ur: "آہستہ اور پکڑ کر", en: "Slowly and hold the rail" }, { id: "run", ur: "دوڑ کر", en: "By running" }, { id: "jump", ur: "کود کر", en: "By jumping" }, { id: "push", ur: "دوسروں کو دھکا دے کر", en: "By pushing others" }]),
+      qItem(4, "دوا کس سے لینی چاہیے؟", "Who should give us medicine?", "💊", "adult", [{ id: "adult", ur: "امی ابو یا ڈاکٹر", en: "Ammi, Abbu or a doctor" }, { id: "friend", ur: "کوئی بھی دوست", en: "Any friend" }, { id: "self", ur: "خود جتنی چاہیں", en: "Ourselves, as much as we like" }, { id: "shop", ur: "دکان سے اکیلے", en: "From a shop alone" }]),
+      qItem(4, "پانی کے قریب کیسے رہیں؟", "How should we stay near water?", "🌊", "care", [{ id: "care", ur: "بڑوں کے ساتھ احتیاط سے", en: "Carefully, with a grown-up" }, { id: "alone", ur: "اکیلے کود کر", en: "Jumping in alone" }, { id: "run", ur: "کنارے پر دوڑ کر", en: "Running on the edge" }, { id: "push", ur: "دوسروں کو دھکا دے کر", en: "Pushing others in" }]),
+    ],
+    adjectives: [
+      qItem(5, "Which word is an adjective?", "Which word is an adjective?", "✨", "happy", [{ id: "happy", ur: "happy", en: "happy" }, { id: "run", ur: "run", en: "run" }, { id: "school", ur: "school", en: "school" }, { id: "quickly", ur: "quickly", en: "quickly" }]),
+      qItem(5, "An adjective describes a ___.", "An adjective describes a ___.", "🏷️", "noun", [{ id: "noun", ur: "noun", en: "noun" }, { id: "verb", ur: "verb", en: "verb" }, { id: "only", ur: "only a sound", en: "only a sound" }, { id: "fullstop", ur: "full stop", en: "full stop" }]),
+      qItem(5, "The ___ mango is sweet.", "The ___ mango is sweet.", "🥭", "ripe", [{ id: "ripe", ur: "ripe", en: "ripe" }, { id: "eat", ur: "eat", en: "eat" }, { id: "run", ur: "run", en: "run" }, { id: "and", ur: "and", en: "and" }]),
+      qItem(5, "Which word describes the ball?", "Which word describes the ball?", "⚽", "round", [{ id: "round", ur: "round", en: "round" }, { id: "kick", ur: "kick", en: "kick" }, { id: "play", ur: "play", en: "play" }, { id: "boy", ur: "boy", en: "boy" }]),
+      qItem(5, "A ___ elephant.", "A ___ elephant.", "🐘", "big", [{ id: "big", ur: "big", en: "big" }, { id: "walk", ur: "walk", en: "walk" }, { id: "zoo", ur: "zoo", en: "zoo" }, { id: "eat", ur: "eat", en: "eat" }]),
+      qItem(5, "Which word is an adjective?", "Which word is an adjective?", "❄️", "cold", [{ id: "cold", ur: "cold", en: "cold" }, { id: "drink", ur: "drink", en: "drink" }, { id: "water", ur: "water", en: "water" }, { id: "glass", ur: "glass", en: "glass" }]),
+      qItem(5, "Sara is a ___ girl.", "Sara is a ___ girl.", "👧", "kind", [{ id: "kind", ur: "kind", en: "kind" }, { id: "run", ur: "run", en: "run" }, { id: "school", ur: "school", en: "school" }, { id: "book", ur: "book", en: "book" }]),
+      qItem(5, "Which word tells how something looks?", "Which word tells how something looks?", "🌈", "beautiful", [{ id: "beautiful", ur: "beautiful", en: "beautiful" }, { id: "jump", ur: "jump", en: "jump" }, { id: "table", ur: "table", en: "table" }, { id: "sing", ur: "sing", en: "sing" }]),
+    ],
+    tenses: [
+      qItem(5, "I ___ to school every day.", "I ___ to school every day.", "🏫", "go", [{ id: "go", ur: "go", en: "go" }, { id: "went", ur: "went", en: "went" }, { id: "going", ur: "going yesterday", en: "going yesterday" }, { id: "gone", ur: "gone tomorrow", en: "gone tomorrow" }]),
+      qItem(5, "Yesterday Ali ___ cricket.", "Yesterday Ali ___ cricket.", "🏏", "played", [{ id: "played", ur: "played", en: "played" }, { id: "play", ur: "play", en: "play" }, { id: "plays", ur: "plays now", en: "plays now" }, { id: "playing", ur: "play tomorrow", en: "play tomorrow" }]),
+      qItem(5, "Present tense tells about ___.", "Present tense tells about ___.", "⏳", "now", [{ id: "now", ur: "اب یا روز کا کام", en: "now or a daily action" }, { id: "past", ur: "صرف گزرا وقت", en: "only the past" }, { id: "future", ur: "صرف آنے والا وقت", en: "only the future" }, { id: "never", ur: "کبھی نہیں", en: "never" }]),
+      qItem(5, "She ___ a song now.", "She ___ a song now.", "🎵", "is", [{ id: "is", ur: "is singing", en: "is singing" }, { id: "sang", ur: "sang yesterday", en: "sang yesterday" }, { id: "will", ur: "will sang", en: "will sang" }, { id: "singed", ur: "singed", en: "singed" }]),
+      qItem(5, "We ___ our hands before eating.", "We ___ our hands before eating.", "🧼", "wash", [{ id: "wash", ur: "wash", en: "wash" }, { id: "washed", ur: "washed tomorrow", en: "washed tomorrow" }, { id: "washing", ur: "wash yesterday", en: "wash yesterday" }, { id: "washes", ur: "washs", en: "washs" }]),
+      qItem(5, "Last night it ___.", "Last night it ___.", "🌧️", "rained", [{ id: "rained", ur: "rained", en: "rained" }, { id: "rain", ur: "rain", en: "rain" }, { id: "rains", ur: "rains now", en: "rains now" }, { id: "raining", ur: "rain tomorrow", en: "rain tomorrow" }]),
+      qItem(5, "Past tense tells about ___.", "Past tense tells about ___.", "📅", "past", [{ id: "past", ur: "گزرا ہوا وقت", en: "something that already happened" }, { id: "now", ur: "صرف اب", en: "only now" }, { id: "future", ur: "صرف کل", en: "only tomorrow" }, { id: "never", ur: "کبھی نہیں", en: "never" }]),
+      qItem(5, "Tomorrow we ___ to the park.", "Tomorrow we ___ to the park.", "🌳", "will", [{ id: "will", ur: "will go", en: "will go" }, { id: "went", ur: "went", en: "went" }, { id: "goes", ur: "goes yesterday", en: "goes yesterday" }, { id: "gone", ur: "goed", en: "goed" }]),
+    ],
+    urduverbs: [
+      qItem(5, "احمد سکول ___ ہے۔", "احمد سکول ___ ہے۔", "🏫", "jata", [{ id: "jata", ur: "جاتا", en: "جاتا" }, { id: "kitab", ur: "کتاب", en: "کتاب" }, { id: "bara", ur: "بڑا", en: "بڑا" }, { id: "lal", ur: "لال", en: "لال" }]),
+      qItem(5, "کون سا لفظ فعل ہے؟", "Which word is a verb?", "🏃", "daurna", [{ id: "daurna", ur: "دوڑنا", en: "دوڑنا" }, { id: "kursi", ur: "کرسی", en: "کرسی" }, { id: "neela", ur: "نیلا", en: "نیلا" }, { id: "kamra", ur: "کمرہ", en: "کمرہ" }]),
+      qItem(5, "کون سا لفظ صفت ہے؟", "Which word is an adjective?", "✨", "acha", [{ id: "acha", ur: "اچھا", en: "اچھا" }, { id: "parhna", ur: "پڑھنا", en: "پڑھنا" }, { id: "larka", ur: "لڑکا", en: "لڑکا" }, { id: "ghar", ur: "گھر", en: "گھر" }]),
+      qItem(5, "کون سا لفظ اسم ہے؟", "Which word is a noun?", "📘", "kitab", [{ id: "kitab", ur: "کتاب", en: "کتاب" }, { id: "likhna", ur: "لکھنا", en: "لکھنا" }, { id: "tez", ur: "تیز", en: "تیز" }, { id: "sona", ur: "سونا فعل", en: "سونا" }]),
+      qItem(5, "فعل کیا بتاتا ہے؟", "What does a verb show?", "✍️", "kaam", [{ id: "kaam", ur: "کام", en: "کام" }, { id: "naam", ur: "صرف نام", en: "صرف نام" }, { id: "rang", ur: "صرف رنگ", en: "صرف رنگ" }, { id: "jagah", ur: "صرف جگہ", en: "صرف جگہ" }]),
+      qItem(5, "صفت کس کی خوبی بتاتی ہے؟", "What does an adjective describe?", "🌟", "isim", [{ id: "isim", ur: "اسم کی", en: "اسم کی" }, { id: "fail", ur: "صرف فعل کی", en: "صرف فعل کی" }, { id: "harf", ur: "صرف حرف کی", en: "صرف حرف کی" }, { id: "none", ur: "کسی کی نہیں", en: "کسی کی نہیں" }]),
+      qItem(5, "بچہ آم ___ ہے۔", "بچہ آم ___ ہے۔", "🥭", "khata", [{ id: "khata", ur: "کھاتا", en: "کھاتا" }, { id: "meetha", ur: "میٹھا اسم", en: "میٹھا" }, { id: "bazaar", ur: "بازار", en: "بازار" }, { id: "tokri", ur: "ٹوکری", en: "ٹوکری" }]),
+      qItem(5, "کون سا جملہ درست ہے؟", "Which sentence is correct?", "📝", "ok", [{ id: "ok", ur: "علی کتاب پڑھتا ہے۔", en: "علی کتاب پڑھتا ہے۔" }, { id: "bad1", ur: "علی پڑھتا کتاب ہے۔", en: "علی پڑھتا کتاب ہے۔" }, { id: "bad2", ur: "کتاب علی پڑھتا۔", en: "کتاب علی پڑھتا۔" }, { id: "bad3", ur: "پڑھتا علی کتاب۔", en: "پڑھتا علی کتاب۔" }]),
+    ],
+    matter: [
+      qItem(5, "برف کس حالت میں ہے؟", "What state of matter is ice?", "🧊", "solid", [{ id: "solid", ur: "ٹھوس", en: "Solid" }, { id: "liquid", ur: "مائع", en: "Liquid" }, { id: "gas", ur: "گیس", en: "Gas" }, { id: "light", ur: "روشنی", en: "Light" }]),
+      qItem(5, "پانی کس حالت میں ہے؟", "What state of matter is water?", "💧", "liquid", [{ id: "liquid", ur: "مائع", en: "Liquid" }, { id: "solid", ur: "ٹھوس", en: "Solid" }, { id: "gas", ur: "گیس", en: "Gas" }, { id: "stone", ur: "پتھر", en: "Stone" }]),
+      qItem(5, "ہوا کس حالت میں ہے؟", "What state of matter is air?", "💨", "gas", [{ id: "gas", ur: "گیس", en: "Gas" }, { id: "solid", ur: "ٹھوس", en: "Solid" }, { id: "liquid", ur: "مائع", en: "Liquid" }, { id: "wood", ur: "لکڑی", en: "Wood" }]),
+      qItem(5, "پانی گرم ہو کر کیا بنتا ہے؟", "What does water become when it boils?", "♨️", "steam", [{ id: "steam", ur: "بھاپ", en: "Steam" }, { id: "ice", ur: "برف", en: "Ice" }, { id: "stone", ur: "پتھر", en: "Stone" }, { id: "sand", ur: "ریت", en: "Sand" }]),
+      qItem(5, "پانی ٹھنڈا ہو کر کیا بن سکتا ہے؟", "What can water become when it freezes?", "❄️", "ice", [{ id: "ice", ur: "برف", en: "Ice" }, { id: "steam", ur: "بھاپ", en: "Steam" }, { id: "smoke", ur: "دھواں", en: "Smoke" }, { id: "fire", ur: "آگ", en: "Fire" }]),
+      qItem(5, "ٹھوس چیز کی شکل کیسی ہوتی ہے؟", "What is true of a solid?", "🧱", "shape", [{ id: "shape", ur: "اس کی اپنی شکل ہوتی ہے", en: "It has its own shape" }, { id: "flow", ur: "یہ ہمیشہ بہتی ہے", en: "It always flows" }, { id: "fill", ur: "یہ ہر برتن بھر دیتی ہے", en: "It fills every container as gas" }, { id: "none", ur: "اس کا کوئی وزن نہیں", en: "It has no weight" }]),
+      qItem(5, "مائع کس میں ڈھل جاتا ہے؟", "What does a liquid take the shape of?", "🥛", "glass", [{ id: "glass", ur: "برتن کی", en: "Its container" }, { id: "sky", ur: "آسمان کی", en: "The sky" }, { id: "sun", ur: "سورج کی", en: "The sun" }, { id: "none", ur: "کسی کی نہیں", en: "Nothing" }]),
+      qItem(5, "لکڑی کس حالت میں ہے؟", "What state of matter is wood?", "🪵", "solid", [{ id: "solid", ur: "ٹھوس", en: "Solid" }, { id: "liquid", ur: "مائع", en: "Liquid" }, { id: "gas", ur: "گیس", en: "Gas" }, { id: "sound", ur: "آواز", en: "Sound" }]),
+    ],
+    earth: [
+      qItem(5, "ہمیں روشنی اور گرمی کون دیتا ہے؟", "What gives us light and heat?", "☀️", "sun", [{ id: "sun", ur: "سورج", en: "The Sun" }, { id: "moon", ur: "چاند", en: "The Moon" }, { id: "star", ur: "صرف رات کا تارا", en: "Only a night star" }, { id: "cloud", ur: "بادل", en: "A cloud" }]),
+      qItem(5, "زمین کس کے گرد گھومتی ہے؟", "What does the Earth move around?", "🌍", "sun", [{ id: "sun", ur: "سورج", en: "The Sun" }, { id: "moon", ur: "چاند", en: "The Moon" }, { id: "mars", ur: "مریخ", en: "Mars" }, { id: "cloud", ur: "بادل", en: "A cloud" }]),
+      qItem(5, "چاند زمین کے گرد کیوں روشن نظر آتا ہے؟", "Why does the Moon look bright?", "🌙", "reflect", [{ id: "reflect", ur: "سورج کی روشنی منعکس کرتا ہے", en: "It reflects sunlight" }, { id: "fire", ur: "چاند خود آگ ہے", en: "The Moon is fire" }, { id: "lamp", ur: "اس پر بلب ہیں", en: "It has lamps" }, { id: "star", ur: "یہ خود سورج ہے", en: "It is a sun" }]),
+      qItem(5, "دن اور رات کیوں ہوتے ہیں؟", "Why do we have day and night?", "🌎", "spin", [{ id: "spin", ur: "زمین اپنے محور پر گھومتی ہے", en: "Earth spins on its axis" }, { id: "sunhide", ur: "سورج چھپ جاتا ہے", en: "The Sun hides" }, { id: "moon", ur: "چاند سورج بن جاتا ہے", en: "The Moon becomes the Sun" }, { id: "cloud", ur: "بادل سورج کھا لیتے ہیں", en: "Clouds eat the Sun" }]),
+      qItem(5, "ہم کس سیارے پر رہتے ہیں؟", "Which planet do we live on?", "🌍", "earth", [{ id: "earth", ur: "زمین", en: "Earth" }, { id: "mars", ur: "مریخ", en: "Mars" }, { id: "moon", ur: "چاند", en: "Moon" }, { id: "sun", ur: "سورج", en: "Sun" }]),
+      qItem(5, "سورج کیا ہے؟", "What is the Sun?", "☀️", "star", [{ id: "star", ur: "ایک ستارہ", en: "A star" }, { id: "planet", ur: "ایک سیارہ", en: "A planet" }, { id: "moon", ur: "ایک چاند", en: "A moon" }, { id: "cloud", ur: "ایک بادل", en: "A cloud" }]),
+      qItem(5, "ایک سال میں زمین کیا کرتی ہے؟", "What does Earth do in one year?", "🗓️", "orbit", [{ id: "orbit", ur: "سورج کا ایک چکر لگاتی ہے", en: "It goes once around the Sun" }, { id: "stop", ur: "رک جاتی ہے", en: "It stops" }, { id: "moon", ur: "چاند بن جاتی ہے", en: "It becomes the Moon" }, { id: "small", ur: "چھوٹی ہو جاتی ہے", en: "It becomes smaller" }]),
+      qItem(5, "آسمان پر رات کو کیا نظر آتے ہیں؟", "What do we see in the night sky?", "⭐", "stars", [{ id: "stars", ur: "ستارے", en: "Stars" }, { id: "fish", ur: "مچھلیاں", en: "Fish" }, { id: "trees", ur: "درخت", en: "Trees" }, { id: "cars", ur: "گاڑیاں", en: "Cars" }]),
+    ],
+    science: [
+      qItem(6, "پودے اپنا کھانا کہاں بناتے ہیں؟", "Where do plants make their food?", "🍃", "leaf", [{ id: "leaf", ur: "پتوں میں", en: "In the leaves" }, { id: "root", ur: "صرف جڑ میں", en: "Only in the roots" }, { id: "flower", ur: "صرف پھول میں", en: "Only in the flower" }, { id: "soil", ur: "صرف مٹی میں", en: "Only in the soil" }]),
+      qItem(6, "انسان سانس کس عضو سے لیتا ہے؟", "Which organs do we breathe with?", "🫁", "lungs", [{ id: "lungs", ur: "پھیپھڑے", en: "Lungs" }, { id: "heart", ur: "دل", en: "Heart" }, { id: "stomach", ur: "معدہ", en: "Stomach" }, { id: "bone", ur: "ہڈی", en: "Bone" }]),
+      qItem(6, "خون جسم میں کون پمپ کرتا ہے؟", "Which organ pumps blood?", "❤️", "heart", [{ id: "heart", ur: "دل", en: "Heart" }, { id: "lungs", ur: "پھیپھڑے", en: "Lungs" }, { id: "brain", ur: "دماغ", en: "Brain" }, { id: "skin", ur: "جلد", en: "Skin" }]),
+      qItem(6, "سایہ کب بنتا ہے؟", "When is a shadow formed?", "🌑", "block", [{ id: "block", ur: "جب روشنی رک جائے", en: "When light is blocked" }, { id: "dark", ur: "صرف اندھیرے کمرے میں", en: "Only in a dark room" }, { id: "water", ur: "صرف پانی میں", en: "Only in water" }, { id: "night", ur: "صرف رات کو", en: "Only at night" }]),
+      qItem(6, "قوت کیا کر سکتی ہے؟", "What can a force do?", "🧲", "move", [{ id: "move", ur: "چیز کو حرکت یا روک سکتی ہے", en: "Move or stop an object" }, { id: "colour", ur: "صرف رنگ بدل سکتی ہے", en: "Only change colour" }, { id: "name", ur: "صرف نام بدل سکتی ہے", en: "Only change a name" }, { id: "none", ur: "کچھ نہیں", en: "Nothing" }]),
+      qItem(6, "پودے روشنی میں کھانا بنانے کو کیا کہتے ہیں؟", "What is food-making in plants called?", "🌱", "photo", [{ id: "photo", ur: "ضیائی تالیف", en: "Photosynthesis" }, { id: "digest", ur: "ہاضمہ", en: "Digestion" }, { id: "freeze", ur: "جمنا", en: "Freezing" }, { id: "melt", ur: "پگھلنا", en: "Melting" }]),
+      qItem(7, "نظام شمسی کا مرکز کیا ہے؟", "What is at the centre of the solar system?", "☀️", "sun", [{ id: "sun", ur: "سورج", en: "The Sun" }, { id: "earth", ur: "زمین", en: "Earth" }, { id: "moon", ur: "چاند", en: "The Moon" }, { id: "mars", ur: "مریخ", en: "Mars" }]),
+      qItem(7, "آلودگی کم کرنے کا اچھا طریقہ کیا ہے؟", "Which habit reduces pollution?", "🌳", "trees", [{ id: "trees", ur: "درخت لگانا اور کچرا کم کرنا", en: "Plant trees and reduce waste" }, { id: "burn", ur: "کچرا جلانا", en: "Burn rubbish" }, { id: "waste", ur: "پانی ضائع کرنا", en: "Waste water" }, { id: "litter", ur: "سڑک پر کچرا پھینکنا", en: "Throw litter on the road" }]),
+      qItem(7, "ہڈیاں جسم کو کیا دیتی ہیں؟", "What do bones give the body?", "🦴", "shape", [{ id: "shape", ur: "شکل اور سہارا", en: "Shape and support" }, { id: "food", ur: "صرف کھانا", en: "Only food" }, { id: "light", ur: "صرف روشنی", en: "Only light" }, { id: "sound", ur: "صرف آواز", en: "Only sound" }]),
+      qItem(7, "روشنی کس رفتار سے سفر کرتی ہے؟", "How does light travel?", "💡", "straight", [{ id: "straight", ur: "سیدھی لکیروں میں", en: "In straight lines" }, { id: "curve", ur: "صرف گول دائروں میں", en: "Only in circles" }, { id: "stop", ur: "یہ سفر نہیں کرتی", en: "It does not travel" }, { id: "sound", ur: "آواز بن کر", en: "As sound" }]),
+    ],
+    social: [
+      qItem(6, "پاکستان کے کتنے صوبے ہیں؟", "How many provinces does Pakistan have?", "🗺️", "four", [{ id: "four", ur: "چار", en: "Four" }, { id: "two", ur: "دو", en: "Two" }, { id: "six", ur: "چھ", en: "Six" }, { id: "one", ur: "ایک", en: "One" }]),
+      qItem(6, "پنجاب کا دارالحکومت کون سا ہے؟", "What is the capital of Punjab?", "🏙️", "lahore", [{ id: "lahore", ur: "لاہور", en: "Lahore" }, { id: "karachi", ur: "کراچی", en: "Karachi" }, { id: "peshawar", ur: "پشاور", en: "Peshawar" }, { id: "quetta", ur: "کوئٹہ", en: "Quetta" }]),
+      qItem(6, "سندھ کا دارالحکومت کون سا ہے؟", "What is the capital of Sindh?", "🏙️", "karachi", [{ id: "karachi", ur: "کراچی", en: "Karachi" }, { id: "lahore", ur: "لاہور", en: "Lahore" }, { id: "multan", ur: "ملتان", en: "Multan" }, { id: "quetta", ur: "کوئٹہ", en: "Quetta" }]),
+      qItem(6, "خیبر پختونخوا کا دارالحکومت کون سا ہے؟", "What is the capital of Khyber Pakhtunkhwa?", "🏙️", "peshawar", [{ id: "peshawar", ur: "پشاور", en: "Peshawar" }, { id: "quetta", ur: "کوئٹہ", en: "Quetta" }, { id: "lahore", ur: "لاہور", en: "Lahore" }, { id: "karachi", ur: "کراچی", en: "Karachi" }]),
+      qItem(6, "بلوچستان کا دارالحکومت کون سا ہے؟", "What is the capital of Balochistan?", "🏙️", "quetta", [{ id: "quetta", ur: "کوئٹہ", en: "Quetta" }, { id: "peshawar", ur: "پشاور", en: "Peshawar" }, { id: "islamabad", ur: "اسلام آباد", en: "Islamabad" }, { id: "lahore", ur: "لاہور", en: "Lahore" }]),
+      qItem(6, "پاکستان کا دارالحکومت کون سا ہے؟", "What is the capital of Pakistan?", "🇵🇰", "islamabad", [{ id: "islamabad", ur: "اسلام آباد", en: "Islamabad" }, { id: "lahore", ur: "لاہور", en: "Lahore" }, { id: "karachi", ur: "کراچی", en: "Karachi" }, { id: "peshawar", ur: "پشاور", en: "Peshawar" }]),
+      qItem(6, "نقشے پر شمال کس طرف ہوتا ہے؟", "Which way is north on a map?", "🧭", "up", [{ id: "up", ur: "اوپر", en: "Up" }, { id: "down", ur: "نیچے", en: "Down" }, { id: "left", ur: "بائیں", en: "Left" }, { id: "right", ur: "دائیں", en: "Right" }]),
+      qItem(7, "پاکستان کب آزاد ہوا؟", "When did Pakistan become independent?", "🇵🇰", "1947", [{ id: "1947", ur: "۱۹۴۷", en: "1947" }, { id: "1857", ur: "۱۸۵۷", en: "1857" }, { id: "1965", ur: "۱۹۶۵", en: "1965" }, { id: "2000", ur: "۲۰۰۰", en: "2000" }]),
+      qItem(7, "قائد اعظم کون تھے؟", "Who was Quaid-e-Azam?", "🌟", "jinnah", [{ id: "jinnah", ur: "محمد علی جناح", en: "Muhammad Ali Jinnah" }, { id: "iqbal", ur: "صرف شاعر", en: "Only a poet" }, { id: "tipu", ur: "ٹیپو سلطان", en: "Tipu Sultan" }, { id: "babur", ur: "بابر", en: "Babur" }]),
+      qItem(7, "پاکستان کا ہمسایہ ملک کون سا ہے؟", "Which country is a neighbour of Pakistan?", "🌏", "china", [{ id: "china", ur: "چین", en: "China" }, { id: "japan", ur: "جاپان", en: "Japan" }, { id: "egypt", ur: "مصر", en: "Egypt" }, { id: "uk", ur: "برطانیہ", en: "UK" }]),
+    ],
+    geometry: [
+      qItem(6, "مثلث کے کتنے کونے ہوتے ہیں؟", "How many corners does a triangle have?", "🔺", "3", [{ id: "3", ur: "۳", en: "3" }, { id: "4", ur: "۴", en: "4" }, { id: "2", ur: "۲", en: "2" }, { id: "5", ur: "۵", en: "5" }]),
+      qItem(6, "مربع کی کتنی برابر ضلعیں ہوتی ہیں؟", "How many equal sides does a square have?", "⬛", "4", [{ id: "4", ur: "۴", en: "4" }, { id: "3", ur: "۳", en: "3" }, { id: "2", ur: "۲", en: "2" }, { id: "6", ur: "۶", en: "6" }]),
+      qItem(6, "دائرے کا مرکز سے کنارے تک فاصلہ کیا ہے؟", "What is the distance from the centre to the edge of a circle?", "⚪", "radius", [{ id: "radius", ur: "رداس", en: "Radius" }, { id: "side", ur: "ضلع", en: "Side" }, { id: "corner", ur: "کونا", en: "Corner" }, { id: "angle", ur: "صرف زاویہ", en: "Only an angle" }]),
+      qItem(6, "قائمہ زاویہ کتنے درجے کا ہوتا ہے؟", "How many degrees is a right angle?", "📐", "90", [{ id: "90", ur: "۹۰", en: "90" }, { id: "45", ur: "۴۵", en: "45" }, { id: "180", ur: "۱۸۰", en: "180" }, { id: "60", ur: "۶۰", en: "60" }]),
+      qItem(6, "مستطیل کے کتنے کونے ہوتے ہیں؟", "How many corners does a rectangle have?", "▭", "4", [{ id: "4", ur: "۴", en: "4" }, { id: "3", ur: "۳", en: "3" }, { id: "5", ur: "۵", en: "5" }, { id: "0", ur: "۰", en: "0" }]),
+      qItem(7, "مربع کا رقبہ کیسے نکالتے ہیں؟", "How do we find the area of a square?", "⬛", "side", [{ id: "side", ur: "ضلع × ضلع", en: "Side × side" }, { id: "add", ur: "ضلع + ضلع", en: "Side + side" }, { id: "half", ur: "ضلع ÷ ۲", en: "Side ÷ 2" }, { id: "one", ur: "صرف ایک ضلع", en: "Only one side" }]),
+      qItem(7, "مثلث کے زاویوں کا مجموعہ کتنا ہے؟", "What is the sum of angles in a triangle?", "🔺", "180", [{ id: "180", ur: "۱۸۰", en: "180" }, { id: "90", ur: "۹۰", en: "90" }, { id: "360", ur: "۳۶۰", en: "360" }, { id: "100", ur: "۱۰۰", en: "100" }]),
+      qItem(7, "دائرے کے گرد فاصلہ کیا کہلاتا ہے؟", "What is the distance around a circle called?", "⚪", "circ", [{ id: "circ", ur: "محیط", en: "Circumference" }, { id: "area", ur: "رقبہ", en: "Area" }, { id: "radius", ur: "رداس", en: "Radius" }, { id: "side", ur: "ضلع", en: "Side" }]),
+    ],
+    money: [
+      qItem(4, "پاکستان کی کرنسی کیا ہے؟", "What is Pakistan's currency?", "💵", "rupee", [{ id: "rupee", ur: "روپیہ", en: "Rupee" }, { id: "dollar", ur: "ڈالر", en: "Dollar" }, { id: "riyal", ur: "ریال", en: "Riyal" }, { id: "pound", ur: "پاؤنڈ", en: "Pound" }]),
+      qItem(4, "ایک روپے میں کتنے پیسے ہوتے ہیں؟", "How many paisa are in one rupee?", "🪙", "100", [{ id: "100", ur: "۱۰۰", en: "100" }, { id: "10", ur: "۱۰", en: "10" }, { id: "50", ur: "۵۰", en: "50" }, { id: "20", ur: "۲۰", en: "20" }]),
+      qItem(4, "۱۰ روپے اور ۵ روپے کتنے ہوئے؟", "10 rupees and 5 rupees make how many?", "💵", "15", [{ id: "15", ur: "۱۵", en: "15" }, { id: "10", ur: "۱۰", en: "10" }, { id: "5", ur: "۵", en: "5" }, { id: "20", ur: "۲۰", en: "20" }]),
+      qItem(4, "۲۰ روپے میں سے ۷ روپے خرچ کیے تو کتنے بچے؟", "If you spend 7 rupees from 20, how many are left?", "🪙", "13", [{ id: "13", ur: "۱۳", en: "13" }, { id: "12", ur: "۱۲", en: "12" }, { id: "27", ur: "۲۷", en: "27" }, { id: "7", ur: "۷", en: "7" }]),
+      qItem(4, "دو ۵ روپے کے سکے کتنے روپے ہیں؟", "Two 5-rupee coins make how many rupees?", "🪙", "10", [{ id: "10", ur: "۱۰", en: "10" }, { id: "5", ur: "۵", en: "5" }, { id: "15", ur: "۱۵", en: "15" }, { id: "2", ur: "۲", en: "2" }]),
+      qItem(4, "۵۰ روپے کا نوٹ اور ۲۰ روپے کتنے ہوئے؟", "A 50-rupee note and 20 rupees make how many?", "💵", "70", [{ id: "70", ur: "۷۰", en: "70" }, { id: "60", ur: "۶۰", en: "60" }, { id: "50", ur: "۵۰", en: "50" }, { id: "30", ur: "۳۰", en: "30" }]),
+      qItem(4, "۱۰۰ روپے میں سے ۴۰ روپے خرچ کیے تو کتنے بچے؟", "If you spend 40 from 100 rupees, how many are left?", "💵", "60", [{ id: "60", ur: "۶۰", en: "60" }, { id: "40", ur: "۴۰", en: "40" }, { id: "140", ur: "۱۴۰", en: "140" }, { id: "50", ur: "۵۰", en: "50" }]),
+      qItem(4, "چار ۱۰ روپے کے نوٹ کتنے روپے ہیں؟", "Four 10-rupee notes make how many rupees?", "💵", "40", [{ id: "40", ur: "۴۰", en: "40" }, { id: "10", ur: "۱۰", en: "10" }, { id: "30", ur: "۳۰", en: "30" }, { id: "14", ur: "۱۴", en: "14" }]),
+    ],
+  };
+
   const PAKISTAN = [
     {
       promptUr: "ہمارے جھنڈے کا خاص رنگ کون سا ہے؟",
@@ -531,6 +784,51 @@
     { min: 3, promptUr: "عید کب منائی جاتی ہے؟", promptEn: "When do Muslims celebrate Eid?", emoji: "🎉", answer: "eid", options: [
       { id: "eid", ur: "رمضان اور حج کے بعد", en: "After Ramadan and Hajj" }, { id: "rain", ur: "ہر بارش پر", en: "After every rain" }, { id: "monday", ur: "ہر پیر", en: "Every Monday" }, { id: "school", ur: "روزانہ اسکول میں", en: "Every school day" },
     ]},
+    { min: 4, promptUr: "اسلامی سال کا پہلا مہینہ کون سا ہے؟", promptEn: "What is the first Islamic month?", emoji: "🌙", answer: "muh", options: [
+      { id: "muh", ur: "محرم", en: "Muharram" }, { id: "ram", ur: "رمضان", en: "Ramadan" }, { id: "shaw", ur: "شوال", en: "Shawwal" }, { id: "hij", ur: "ذوالحجہ", en: "Dhul Hijjah" },
+    ]},
+    { min: 4, promptUr: "روزے کس مہینے میں رکھے جاتے ہیں؟", promptEn: "In which month do Muslims fast?", emoji: "🌴", answer: "ram", options: [
+      { id: "ram", ur: "رمضان", en: "Ramadan" }, { id: "muh", ur: "محرم", en: "Muharram" }, { id: "raj", ur: "رجب", en: "Rajab" }, { id: "saf", ur: "صفر", en: "Safar" },
+    ]},
+    { min: 4, promptUr: "مغرب کی فرض رکعتیں کتنی ہیں؟", promptEn: "How many fard rakats are in Maghrib?", emoji: "🌇", answer: "three", options: [
+      { id: "three", ur: "تین", en: "Three" }, { id: "two", ur: "دو", en: "Two" }, { id: "four", ur: "چار", en: "Four" }, { id: "five", ur: "پانچ", en: "Five" },
+    ]},
+    { min: 4, promptUr: "فجر کی فرض رکعتیں کتنی ہیں؟", promptEn: "How many fard rakats are in Fajr?", emoji: "🌅", answer: "two", options: [
+      { id: "two", ur: "دو", en: "Two" }, { id: "three", ur: "تین", en: "Three" }, { id: "four", ur: "چار", en: "Four" }, { id: "one", ur: "ایک", en: "One" },
+    ]},
+    { min: 4, promptUr: "افطار کب کرتے ہیں؟", promptEn: "When do we break the fast?", emoji: "🌇", answer: "sunset", options: [
+      { id: "sunset", ur: "سورج ڈوبنے پر", en: "At sunset" }, { id: "noon", ur: "دوپہر کو", en: "At noon" }, { id: "midnight", ur: "آدھی رات", en: "At midnight" }, { id: "morning", ur: "صبح سویرے", en: "Early morning" },
+    ]},
+    { min: 5, promptUr: "حج کس مہینے میں ہوتا ہے؟", promptEn: "In which month is Hajj performed?", emoji: "🕋", answer: "hij", options: [
+      { id: "hij", ur: "ذوالحجہ", en: "Dhul Hijjah" }, { id: "ram", ur: "رمضان", en: "Ramadan" }, { id: "shaw", ur: "شوال", en: "Shawwal" }, { id: "muh", ur: "محرم", en: "Muharram" },
+    ]},
+    { min: 5, promptUr: "عید الفطر کس مہینے میں آتی ہے؟", promptEn: "In which month is Eid ul-Fitr?", emoji: "🎉", answer: "shaw", options: [
+      { id: "shaw", ur: "شوال", en: "Shawwal" }, { id: "ram", ur: "رمضان", en: "Ramadan" }, { id: "hij", ur: "ذوالحجہ", en: "Dhul Hijjah" }, { id: "sha", ur: "شعبان", en: "Shaban" },
+    ]},
+    { min: 5, promptUr: "رکوع میں کیا پڑھتے ہیں؟", promptEn: "What do we say in Ruku?", emoji: "🙇", answer: "azeem", options: [
+      { id: "azeem", ur: "سبحان ربی العظیم", en: "Subhana Rabbiyal Azeem" }, { id: "ala", ur: "سبحان ربی الاعلی", en: "Subhana Rabbiyal A'la" }, { id: "salam", ur: "السلام علیکم", en: "Assalamu Alaikum" }, { id: "bism", ur: "بسم اللہ", en: "Bismillah" },
+    ]},
+    { min: 5, promptUr: "سجدے میں کیا پڑھتے ہیں؟", promptEn: "What do we say in Sajdah?", emoji: "🧎", answer: "ala", options: [
+      { id: "ala", ur: "سبحان ربی الاعلی", en: "Subhana Rabbiyal A'la" }, { id: "azeem", ur: "سبحان ربی العظیم", en: "Subhana Rabbiyal Azeem" }, { id: "akbar", ur: "صرف اللہ اکبر", en: "Only Allahu Akbar" }, { id: "hamd", ur: "الحمدللہ", en: "Alhamdulillah" },
+    ]},
+    { min: 6, promptUr: "اسلام کے پانچ ارکان میں روزہ کس نمبر پر آتا ہے؟", promptEn: "Fasting in Ramadan is which pillar of Islam?", emoji: "🌙", answer: "sawm", options: [
+      { id: "sawm", ur: "صوم", en: "Sawm" }, { id: "zakat", ur: "زکوٰۃ", en: "Zakat" }, { id: "hajj", ur: "حج", en: "Hajj" }, { id: "salah", ur: "صرف نماز", en: "Only Salah" },
+    ]},
+    { min: 6, promptUr: "وضو میں چہرہ کتنی بار دھوتے ہیں؟", promptEn: "How many times do we wash the face in Wudu?", emoji: "💧", answer: "three", options: [
+      { id: "three", ur: "تین بار", en: "Three times" }, { id: "one", ur: "ایک بار", en: "Once" }, { id: "five", ur: "پانچ بار", en: "Five times" }, { id: "seven", ur: "سات بار", en: "Seven times" },
+    ]},
+    { min: 6, promptUr: "جمعہ کے دن کون سی نماز خاص ہے؟", promptEn: "Which special prayer is on Friday?", emoji: "🕌", answer: "jummah", options: [
+      { id: "jummah", ur: "جمعہ کی نماز", en: "Jummah prayer" }, { id: "fajr", ur: "صرف فجر", en: "Only Fajr" }, { id: "isha", ur: "صرف عشاء", en: "Only Isha" }, { id: "none", ur: "کوئی نہیں", en: "None" },
+    ]},
+    { min: 7, promptUr: "عید الاضحیٰ کس مہینے میں آتی ہے؟", promptEn: "In which month is Eid ul-Adha?", emoji: "🐑", answer: "hij", options: [
+      { id: "hij", ur: "ذوالحجہ", en: "Dhul Hijjah" }, { id: "shaw", ur: "شوال", en: "Shawwal" }, { id: "ram", ur: "رمضان", en: "Ramadan" }, { id: "raj", ur: "رجب", en: "Rajab" },
+    ]},
+    { min: 7, promptUr: "نماز میں منہ کس طرف کرتے ہیں؟", promptEn: "Which direction do we face in Salah?", emoji: "🕋", answer: "qibla", options: [
+      { id: "qibla", ur: "قبلہ یعنی کعبہ کی طرف", en: "Qibla, towards the Kaaba" }, { id: "east", ur: "ہمیشہ مشرق", en: "Always east" }, { id: "north", ur: "ہمیشہ شمال", en: "Always north" }, { id: "sun", ur: "سورج کی طرف", en: "Towards the sun" },
+    ]},
+    { min: 7, promptUr: "زکوٰۃ کس پر فرض ہوتی ہے؟", promptEn: "Who must pay Zakat?", emoji: "💝", answer: "wealth", options: [
+      { id: "wealth", ur: "صاحب نصاب مسلمان پر", en: "A Muslim who has enough wealth" }, { id: "child", ur: "ہر چھوٹے بچے پر", en: "Every small child" }, { id: "guest", ur: "ہر مہمان پر", en: "Every guest" }, { id: "none", ur: "کسی پر نہیں", en: "No one" },
+    ]},
   ];
 
   const DUAS = [
@@ -550,6 +848,11 @@
     { min: 3, id: "parents", occasionUr: "والدین کے لیے دعا", occasionEn: "Dua for parents", whenEn: "for Ammi and Abbu", arabic: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا", ur: "رب ارحمہما کما ربیانی صغیرا", en: "Rabbir hamhuma kama rabbayani sagheera", meaningUr: "اے رب! ان پر رحم فرما جیسے انہوں نے بچپن میں مجھے پالا", meaningEn: "My Lord, have mercy on them as they raised me when I was small", emoji: "💞" },
     { min: 3, id: "travel", occasionUr: "سفر کی دعا", occasionEn: "Dua for travel", whenEn: "when travelling", arabic: "سُبْحَانَ الَّذِيْ سَخَّرَ لَنَا هٰذَا", ur: "سبحان الذی سخر لنا ھذا", en: "Subhanalladhi sakhkhara lana hadha", meaningUr: "پاک ہے وہ ذات جس نے اسے ہمارے تابع کیا", meaningEn: "Glory to Him who made this subservient to us", emoji: "🚌" },
     { min: 3, id: "forgive", occasionUr: "معافی مانگتے وقت", occasionEn: "When asking forgiveness", arabic: "أَسْتَغْفِرُ اللّٰہَ", ur: "استغفر اللہ", en: "Astaghfirullah", meaningUr: "میں اللہ سے معافی مانگتا ہوں", meaningEn: "I seek forgiveness from Allah", emoji: "🤍" },
+    { min: 4, id: "sehri", occasionUr: "سحری کی نیت", occasionEn: "Intention for fasting", whenEn: "when intending to fast", arabic: "وَبِصَوْمِ غَدٍ نَّوَيْتُ مِنْ شَهْرِ رَمَضَانَ", ur: "وبصوم غد نویت من شہر رمضان", en: "Wa bisawmi ghadin nawaitu min shahri Ramadan", meaningUr: "میں نے رمضان کے کل کے روزے کی نیت کی", meaningEn: "I intend to keep the fast of tomorrow in Ramadan", emoji: "🌌" },
+    { min: 4, id: "iftar", occasionUr: "افطار کی دعا", occasionEn: "Dua at iftar", whenEn: "when breaking the fast", arabic: "اَللّٰھُمَّ اِنِّیْ لَکَ صُمْتُ وَبِکَ اٰمَنْتُ وَعَلَیْکَ تَوَکَّلْتُ وَعَلٰی رِزْقِکَ اَفْطَرْتُ", ur: "اللھم انی لک صمت وبک آمنت وعلیک توکلت وعلی رزقک افطرت", en: "Allahumma inni laka sumtu wa bika aamantu wa alaika tawakkaltu wa ala rizqika aftartu", meaningUr: "اے اللہ! میں نے تیرے لیے روزہ رکھا، تجھ پر ایمان لایا، تجھ پر بھروسہ کیا اور تیرے رزق سے افطار کیا", meaningEn: "O Allah, I fasted for You, believed in You, trusted You, and broke my fast with Your provision", emoji: "🌴" },
+    { min: 5, id: "adhan", occasionUr: "اذان کے بعد", occasionEn: "After the Adhan", whenEn: "after the Adhan", arabic: "اَللّٰھُمَّ رَبَّ ھٰذِہِ الدَّعْوَۃِ التَّامَّۃِ", ur: "اللھم رب ھذہ الدعوۃ التامہ", en: "Allahumma Rabba hazihid-dawatit-tammah", meaningUr: "اے اللہ! اس کامل پکار کے رب", meaningEn: "O Allah, Lord of this perfect call", emoji: "📢" },
+    { min: 6, id: "istikhara", occasionUr: "استخارہ کی دعا", occasionEn: "Dua of Istikhara", whenEn: "when asking Allah for guidance", arabic: "اَللّٰھُمَّ إِنِّيْ أَسْتَخِيْرُكَ بِعِلْمِكَ", ur: "اللھم انی استخیرک بعلمک", en: "Allahumma inni astakhiruka bi ilmika", meaningUr: "اے اللہ! میں تیرے علم کے ذریعے بھلائی مانگتا ہوں", meaningEn: "O Allah, I seek the good through Your knowledge", emoji: "🤲" },
+    { min: 7, id: "yunus", occasionUr: "مشکل وقت کی دعا", occasionEn: "Dua in difficulty", whenEn: "in a difficult time", arabic: "لَّا إِلٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ", ur: "لا الہ الا انت سبحانک انی کنت من الظالمین", en: "La ilaha illa anta subhanaka inni kuntu minaz-zalimin", meaningUr: "تیرے سوا کوئی معبود نہیں، تو پاک ہے، بے شک میں قصوروار ہوں", meaningEn: "There is no god but You. Glory be to You. I have been among the wrongdoers", emoji: "🌊" },
   ];
 
   const STORIES = [
@@ -759,6 +1062,58 @@
       moralEn: "Respect and care for parents is essential.",
       quiz: { promptUr: "یوسف نے ابو کے ساتھ کیسا سلوک کیا؟", promptEn: "How did Yusuf treat Abbu?", answer: "respect", options: [
         { id: "respect", ur: "ادب اور نرمی سے", en: "With respect and gentleness" }, { id: "shout", ur: "چلا کر", en: "By shouting" }, { id: "ignore", ur: "نظرانداز کر کے", en: "By ignoring him" }, { id: "rude", ur: "بدتمیزی سے", en: "Rudely" },
+      ]},
+    },
+    {
+      min: 4, id: "ramadan-story", emoji: "🌙", titleUr: "رمضان کا پہلا روزہ", titleEn: "The first fast of Ramadan",
+      pages: [
+        { ur: "رمضان آیا تو سارہ نے امی کے ساتھ سحری کی۔", en: "When Ramadan came, Sara had sehri with Ammi." },
+        { ur: "اس نے نیت کی اور دن بھر صبر سے رہی۔", en: "She made the intention and stayed patient all day." },
+        { ur: "افطار پر اس نے دعا پڑھی اور اللہ کا شکر ادا کیا۔", en: "At iftar she said the dua and thanked Allah." },
+      ],
+      moralUr: "روزے میں صبر اور شکر ضروری ہے۔",
+      moralEn: "Patience and thanks are part of fasting.",
+      quiz: { promptUr: "سارہ نے افطار پر کیا کیا؟", promptEn: "What did Sara do at iftar?", answer: "dua", options: [
+        { id: "dua", ur: "دعا پڑھی اور شکر کیا", en: "She said the dua and thanked Allah" }, { id: "fight", ur: "لڑائی کی", en: "She fought" }, { id: "waste", ur: "کھانا پھینکا", en: "She wasted food" }, { id: "sleep", ur: "بغیر دعا سو گئی", en: "She slept without dua" },
+      ]},
+    },
+    {
+      min: 5, id: "bilal-story", emoji: "📢", titleUr: "حضرت بلالؓ کی اذان", titleEn: "The Adhan of Hazrat Bilal",
+      pages: [
+        { ur: "حضرت بلالؓ اسلام کے پہلے مؤذن تھے۔", en: "Hazrat Bilal was the first muezzin of Islam." },
+        { ur: "وہ بلند آواز سے اللہ اکبر کہہ کر لوگوں کو نماز کی طرف بلاتے۔", en: "He called people to prayer by saying Allahu Akbar." },
+        { ur: "ان کی اذان سن کر مسلمان وضو کرتے اور مسجد جاتے۔", en: "When Muslims heard the Adhan, they made Wudu and went to the mosque." },
+      ],
+      moralUr: "اذان سن کر نماز کی تیاری کرنی چاہیے۔",
+      moralEn: "When we hear the Adhan, we should get ready for Salah.",
+      quiz: { promptUr: "حضرت بلالؓ کیا کرتے تھے؟", promptEn: "What did Hazrat Bilal do?", answer: "adhan", options: [
+        { id: "adhan", ur: "اذان دیتے تھے", en: "He called the Adhan" }, { id: "shop", ur: "دکان چلاتے تھے", en: "He ran a shop" }, { id: "hide", ur: "نماز چھپاتے تھے", en: "He hid the prayer" }, { id: "sleep", ur: "سوتے رہتے تھے", en: "He kept sleeping" },
+      ]},
+    },
+    {
+      min: 6, id: "hijrah-story", emoji: "🕋", titleUr: "ہجرت کا سفر", titleEn: "The journey of Hijrah",
+      pages: [
+        { ur: "ہمارے نبی ﷺ مکہ سے مدینہ ہجرت کر کے گئے۔", en: "Our Prophet ﷺ migrated from Makkah to Madinah." },
+        { ur: "حضرت ابوبکرؓ ان کے ساتھ تھے۔", en: "Hazrat Abu Bakr was with him." },
+        { ur: "اللہ نے ان کی حفاظت فرمائی اور مدینہ میں اسلام پھیلا۔", en: "Allah protected them, and Islam spread in Madinah." },
+      ],
+      moralUr: "اللہ پر بھروسہ مشکل سفر میں بھی ساتھ رہتا ہے۔",
+      moralEn: "Trust in Allah stays with us even on a hard journey.",
+      quiz: { promptUr: "نبی ﷺ نے کہاں ہجرت کی؟", promptEn: "Where did the Prophet ﷺ migrate?", answer: "madinah", options: [
+        { id: "madinah", ur: "مدینہ", en: "Madinah" }, { id: "taif", ur: "صرف طائف", en: "Only Taif" }, { id: "rome", ur: "روم", en: "Rome" }, { id: "yemen", ur: "یمن", en: "Yemen" },
+      ]},
+    },
+    {
+      min: 7, id: "justice-story", emoji: "⚖️", titleUr: "انصاف کی بات", titleEn: "A lesson in justice",
+      pages: [
+        { ur: "اسلام ہمیں ہر ایک کے ساتھ انصاف سکھاتا ہے۔", en: "Islam teaches us to be fair with everyone." },
+        { ur: "حضرت عمرؓ رات کو گلیوں میں دیکھتے کہ کوئی بھوکا تو نہیں۔", en: "Hazrat Umar walked at night to see if anyone was hungry." },
+        { ur: "سچا مسلمان کمزور کا حق نہیں مارتا۔", en: "A true Muslim does not take the right of the weak." },
+      ],
+      moralUr: "انصاف اور دوسروں کا خیال رکھنا عبادت ہے۔",
+      moralEn: "Justice and care for others are part of faith.",
+      quiz: { promptUr: "حضرت عمرؓ رات کو کیا دیکھتے تھے؟", promptEn: "What did Hazrat Umar check at night?", answer: "hungry", options: [
+        { id: "hungry", ur: "کوئی بھوکا تو نہیں", en: "Whether anyone was hungry" }, { id: "gold", ur: "صرف سونا", en: "Only gold" }, { id: "games", ur: "صرف کھیل", en: "Only games" }, { id: "shops", ur: "صرف دکانیں بند کرنا", en: "Only closing shops" },
       ]},
     },
   ];
@@ -1424,17 +1779,104 @@
   }
 
   function maxCount() {
-    return [5, 10, 10, 20][classIndex()];
+    return [5, 10, 10, 20, 20, 20, 20, 20][classIndex()] || 20;
   }
 
   function letterPool() {
-    const n = [0, 8, 16, URDU_LETTERS.length][classIndex()];
-    return URDU_LETTERS.slice(0, Math.max(n, 8));
+    const n = [0, 8, 16, URDU_LETTERS.length, URDU_LETTERS.length, URDU_LETTERS.length, URDU_LETTERS.length, URDU_LETTERS.length][classIndex()];
+    return URDU_LETTERS.slice(0, Math.max(n || URDU_LETTERS.length, 8));
   }
 
   function abcPool() {
-    const n = [0, 10, 18, 26][classIndex()];
-    return ABC.slice(0, Math.max(n, 10));
+    const n = [0, 10, 18, 26, 26, 26, 26, 26][classIndex()];
+    return ABC.slice(0, Math.max(n || 26, 10));
+  }
+
+  function bankForClass(bank) {
+    return (bank || []).filter((item) => item.min <= classIndex());
+  }
+
+  function pushBankQuestions(qs, bank) {
+    const pool = bankForClass(bank);
+    shuffle(pool)
+      .slice(0, Math.min(currentClass().rounds, pool.length))
+      .forEach((item) => {
+        const options = shuffle(item.options).slice(0, optionCount());
+        if (!options.some((o) => o.id === item.answer)) {
+          options[0] = item.options.find((o) => o.id === item.answer);
+        }
+        qs.push({
+          promptUr: item.promptUr,
+          promptEn: item.promptEn,
+          visual: { type: "emoji", value: item.emoji },
+          answerId: item.answer,
+          options: shuffle(options),
+        });
+      });
+  }
+
+  function numberOptions(answer, spread = 4) {
+    const opts = new Set([answer]);
+    let guard = 0;
+    while (opts.size < optionCount() && guard < 30) {
+      const delta = Math.floor(Math.random() * (spread * 2 + 1)) - spread;
+      const next = answer + (delta === 0 ? 1 : delta);
+      if (next >= 0) opts.add(next);
+      guard += 1;
+    }
+    return shuffle([...opts]).map((num) => ({
+      id: String(num),
+      ur: toUrduNum(num),
+      en: String(num),
+    }));
+  }
+
+  function buildCalendarQuiz(pool, labels) {
+    const rounds = currentClass().rounds;
+    const items = uniqueItems(pool, Math.min(rounds, pool.length));
+    return items.map((item, i) => {
+      const index = pool.findIndex((x) => x.id === item.id);
+      const mode = i % 3;
+      if (mode === 0) {
+        return {
+          promptUr: `${item.en} کو اردو میں کیا کہتے ہیں؟`,
+          promptEn: `What is ${item.en} called in Urdu?`,
+          visual: { type: "equation", text: item.en },
+          answerId: item.id,
+          options: shuffle([item, ...sampleOthers(pool, item.id, optionCount() - 1)]).map((x) => ({
+            id: x.id,
+            ur: x.ur,
+            en: x.ur,
+          })),
+        };
+      }
+      if (mode === 1) {
+        const next = pool[(index + 1) % pool.length];
+        return {
+          promptUr: `${item.ur} کے بعد کیا آتا ہے؟`,
+          promptEn: `What comes after ${item.en}?`,
+          visual: { type: "word", ur: item.ur, en: item.en },
+          answerId: next.id,
+          options: shuffle([next, ...sampleOthers(pool, next.id, optionCount() - 1)]).map((x) => ({
+            id: x.id,
+            ur: x.ur,
+            en: x.en,
+          })),
+        };
+      }
+      const prev = pool[(index - 1 + pool.length) % pool.length];
+      return {
+        promptUr: `${item.ur} سے پہلے کیا آتا ہے؟`,
+        promptEn: `What comes before ${item.en}?`,
+        visual: { type: "word", ur: item.ur, en: item.en },
+        answerId: prev.id,
+        options: shuffle([prev, ...sampleOthers(pool, prev.id, optionCount() - 1)]).map((x) => ({
+          id: x.id,
+          ur: x.ur,
+          en: x.en,
+        })),
+      };
+    });
   }
 
   function makeChoiceQuestion({ promptUr, promptEn, visual, answer, pool, labelKey = "id" }) {
@@ -1525,13 +1967,11 @@
       family: { pool: FAMILY, promptUr: "یہ کون ہے؟", promptEn: "Who is this?" },
       habits: { pool: HABITS, promptUr: "یہ کون سی اچھی عادت ہے؟", promptEn: "Which good habit is this?" },
       veggies: { pool: VEGGIES, promptUr: "یہ کون سی سبزی ہے؟", promptEn: "Which vegetable is this?" },
-      days: { pool: DAYS, promptUr: "یہ کون سا دن ہے؟", promptEn: "Which day is this?" },
       feelings: { pool: FEELINGS, promptUr: "یہ بچہ کیسا محسوس کر رہا ہے؟", promptEn: "How does this child feel?" },
       clothes: { pool: CLOTHES, promptUr: "یہ کون سا کپڑا ہے؟", promptEn: "Which clothing is this?" },
       vehicles: { pool: VEHICLES, promptUr: "یہ کون سی سواری ہے؟", promptEn: "Which vehicle is this?" },
       helpers: { pool: HELPERS, promptUr: "یہ کون ہے؟", promptEn: "Who is this helper?" },
       meals: { pool: MEALS, promptUr: "یہ کیا ہے؟", promptEn: "What food or meal is this?" },
-      months: { pool: MONTHS, promptUr: "یہ کون سا مہینہ ہے؟", promptEn: "Which month is this?" },
       seasons: { pool: SEASONS, promptUr: "یہ کون سا موسم ہے؟", promptEn: "Which season is this?" },
       daytime: { pool: DAYTIME, promptUr: "یہ دن کا کون سا وقت ہے؟", promptEn: "What time of day is this?" },
       clock: { pool: CLOCKS, promptUr: "گھڑی میں کتنے بجے ہیں؟", promptEn: "What time is it?" },
@@ -1543,14 +1983,28 @@
           makeChoiceQuestion({
             promptUr,
             promptEn,
-            visual: gameId === "days" || gameId === "months"
-              ? { type: "word", ur: item.ur, en: item.en }
-              : { type: "emoji", value: item.emoji },
+            visual: { type: "emoji", value: item.emoji },
             answer: item,
             pool,
           })
         );
       });
+    }
+
+    if (gameId === "days") {
+      qs.push(...buildCalendarQuiz(DAYS, { urduHint: "اردو نام چنیں" }));
+    }
+
+    if (gameId === "months") {
+      qs.push(...buildCalendarQuiz(MONTHS, { urduHint: "اردو نام چنیں" }));
+    }
+
+    if (gameId === "hijri") {
+      qs.push(...buildCalendarQuiz(HIJRI, { urduHint: "اردو نام چنیں" }));
+    }
+
+    if (BANKS[gameId]) {
+      pushBankQuestions(qs, BANKS[gameId]);
     }
 
     if (gameId === "opposites") {
@@ -1711,6 +2165,25 @@
     }
 
     if (gameId === "math") {
+      if (classIndex() >= 4) {
+        const max = classIndex() >= 6 ? 80 : 40;
+        const pairs = [];
+        for (let i = 0; i < 24; i++) {
+          const a = 10 + Math.floor(Math.random() * max);
+          const b = 5 + Math.floor(Math.random() * Math.floor(max / 2));
+          pairs.push({ id: a + "+" + b + "-" + i, a, b });
+        }
+        uniqueItems(pairs, Math.min(currentClass().rounds, pairs.length)).forEach(({ a, b }) => {
+          const sum = a + b;
+          qs.push({
+            promptUr: "جمع کریں۔ کتنے ہوئے؟",
+            promptEn: "Add them. How many altogether?",
+            visual: { type: "equation", text: `${a} + ${b}` },
+            answerId: String(sum),
+            options: numberOptions(sum, 6),
+          });
+        });
+      } else {
       const max = classIndex() >= 3 ? 10 : 5;
       const pairs = [];
       for (let a = 1; a <= max; a++) {
@@ -1740,6 +2213,7 @@
           })),
         });
       });
+      }
     }
 
     if (gameId === "moreless") {
@@ -1768,6 +2242,24 @@
     }
 
     if (gameId === "subtract") {
+      if (classIndex() >= 4) {
+        const pairs = [];
+        for (let i = 0; i < 24; i++) {
+          const a = 20 + Math.floor(Math.random() * (classIndex() >= 6 ? 70 : 40));
+          const b = 5 + Math.floor(Math.random() * 18);
+          if (b < a) pairs.push({ id: a + "-" + b + "-" + i, a, b });
+        }
+        uniqueItems(pairs, Math.min(currentClass().rounds, pairs.length)).forEach(({ a, b }) => {
+          const diff = a - b;
+          qs.push({
+            promptUr: "تفریق کریں۔ کتنے بچے؟",
+            promptEn: "Subtract. How many are left?",
+            visual: { type: "equation", text: `${a} − ${b}` },
+            answerId: String(diff),
+            options: numberOptions(diff, 6),
+          });
+        });
+      } else {
       const max = 10;
       const pairs = [];
       for (let a = 2; a <= max; a++) {
@@ -1792,6 +2284,150 @@
             ur: toUrduNum(num),
             en: String(num),
           })),
+        });
+      });
+      }
+    }
+
+    if (gameId === "place") {
+      const pairs = [];
+      for (let i = 0; i < 20; i++) {
+        const tens = 1 + Math.floor(Math.random() * 9);
+        const ones = Math.floor(Math.random() * 10);
+        pairs.push({ id: `${tens}${ones}-${i}`, n: tens * 10 + ones, tens, ones });
+      }
+      uniqueItems(pairs, Math.min(currentClass().rounds, pairs.length)).forEach((item) => {
+        const askTens = Math.random() > 0.5;
+        const answer = askTens ? item.tens : item.ones;
+        qs.push({
+          promptUr: askTens ? `${toUrduNum(item.n)} میں کتنی دہائیاں ہیں؟` : `${toUrduNum(item.n)} میں کتنی اکائیاں ہیں؟`,
+          promptEn: askTens ? `How many tens are in ${item.n}?` : `How many ones are in ${item.n}?`,
+          visual: { type: "equation", text: String(item.n) },
+          answerId: String(answer),
+          options: numberOptions(answer, 3),
+        });
+      });
+    }
+
+    if (gameId === "multiply") {
+      const tables = classIndex() >= 6 ? [2, 3, 4, 5, 6, 7, 8, 9, 10] : classIndex() >= 5 ? [2, 3, 4, 5, 6, 10] : [2, 3, 4, 5, 10];
+      const pairs = [];
+      tables.forEach((a) => {
+        for (let b = 1; b <= 10; b++) pairs.push({ id: a + "x" + b, a, b });
+      });
+      uniqueItems(pairs, Math.min(currentClass().rounds, pairs.length)).forEach(({ a, b }) => {
+        const product = a * b;
+        qs.push({
+          promptUr: "ضرب کریں۔ جواب کیا ہے؟",
+          promptEn: "Multiply. What is the answer?",
+          visual: { type: "equation", text: `${a} × ${b}` },
+          answerId: String(product),
+          options: numberOptions(product, 5),
+        });
+      });
+    }
+
+    if (gameId === "divide") {
+      const pairs = [];
+      const tables = classIndex() >= 6 ? [2, 3, 4, 5, 6, 7, 8, 9, 10] : [2, 3, 4, 5, 10];
+      tables.forEach((b) => {
+        for (let q = 1; q <= 10; q++) pairs.push({ id: b * q + "/" + b, a: b * q, b, q });
+      });
+      uniqueItems(pairs, Math.min(currentClass().rounds, pairs.length)).forEach(({ a, b, q }) => {
+        qs.push({
+          promptUr: "تقسیم کریں۔ جواب کیا ہے؟",
+          promptEn: "Divide. What is the answer?",
+          visual: { type: "equation", text: `${a} ÷ ${b}` },
+          answerId: String(q),
+          options: numberOptions(q, 3),
+        });
+      });
+    }
+
+    if (gameId === "fractions") {
+      const items = [
+        { id: "half", ur: "آدھا", en: "One half", emoji: "🍕", promptUr: "آدھا کس کسر کو کہتے ہیں؟", promptEn: "Which fraction is one half?", answer: "12", options: [{ id: "12", ur: "۱/۲", en: "1/2" }, { id: "13", ur: "۱/۳", en: "1/3" }, { id: "14", ur: "۱/۴", en: "1/4" }, { id: "34", ur: "۳/۴", en: "3/4" }] },
+        { id: "quarter", ur: "چوتھائی", en: "One quarter", emoji: "🥧", promptUr: "چوتھائی کس کسر کو کہتے ہیں؟", promptEn: "Which fraction is one quarter?", answer: "14", options: [{ id: "14", ur: "۱/۴", en: "1/4" }, { id: "12", ur: "۱/۲", en: "1/2" }, { id: "13", ur: "۱/۳", en: "1/3" }, { id: "23", ur: "۲/۳", en: "2/3" }] },
+        { id: "twothird", ur: "دو تہائی", en: "Two thirds", emoji: "🍰", promptUr: "دو تہائی کون سی کسر ہے؟", promptEn: "Which fraction is two thirds?", answer: "23", options: [{ id: "23", ur: "۲/۳", en: "2/3" }, { id: "12", ur: "۱/۲", en: "1/2" }, { id: "14", ur: "۱/۴", en: "1/4" }, { id: "34", ur: "۳/۴", en: "3/4" }] },
+        { id: "threeq", ur: "تین چوتھائی", en: "Three quarters", emoji: "🍫", promptUr: "تین چوتھائی کون سی کسر ہے؟", promptEn: "Which fraction is three quarters?", answer: "34", options: [{ id: "34", ur: "۳/۴", en: "3/4" }, { id: "14", ur: "۱/۴", en: "1/4" }, { id: "12", ur: "۱/۲", en: "1/2" }, { id: "13", ur: "۱/۳", en: "1/3" }] },
+        { id: "bigger", ur: "بڑی کسر", en: "Larger fraction", emoji: "⚖️", promptUr: "کون سی کسر بڑی ہے؟", promptEn: "Which fraction is larger?", answer: "12", options: [{ id: "12", ur: "۱/۲", en: "1/2" }, { id: "14", ur: "۱/۴", en: "1/4" }, { id: "18", ur: "۱/۸", en: "1/8" }, { id: "16", ur: "۱/۶", en: "1/6" }] },
+        { id: "equal", ur: "برابر حصے", en: "Equal parts", emoji: "🍎", promptUr: "کسر میں نیچے والا عدد کیا بتاتا ہے؟", promptEn: "What does the bottom number of a fraction show?", answer: "parts", options: [{ id: "parts", ur: "کل برابر حصے", en: "The total equal parts" }, { id: "taken", ur: "صرف لیے گئے حصے", en: "Only the parts taken" }, { id: "color", ur: "رنگ", en: "The colour" }, { id: "name", ur: "نام", en: "The name" }] },
+        { id: "one", ur: "پوری چیز", en: "One whole", emoji: "🌕", promptUr: "۴/۴ کس کے برابر ہے؟", promptEn: "4/4 is equal to what?", answer: "whole", options: [{ id: "whole", ur: "ایک پوری چیز", en: "One whole" }, { id: "half", ur: "آدھا", en: "One half" }, { id: "zero", ur: "صفر", en: "Zero" }, { id: "two", ur: "دو", en: "Two" }] },
+        { id: "third", ur: "تہائی", en: "One third", emoji: "🍊", promptUr: "تہائی کون سی کسر ہے؟", promptEn: "Which fraction is one third?", answer: "13", options: [{ id: "13", ur: "۱/۳", en: "1/3" }, { id: "12", ur: "۱/۲", en: "1/2" }, { id: "14", ur: "۱/۴", en: "1/4" }, { id: "23", ur: "۲/۳", en: "2/3" }] },
+      ];
+      uniqueItems(items, Math.min(currentClass().rounds, items.length)).forEach((item) => {
+        qs.push({
+          promptUr: item.promptUr,
+          promptEn: item.promptEn,
+          visual: { type: "emoji", value: item.emoji },
+          answerId: item.answer,
+          options: shuffle(item.options),
+        });
+      });
+    }
+
+    if (gameId === "decimals") {
+      const items = [
+        { promptUr: "۰.۵ کس کے برابر ہے؟", promptEn: "0.5 is equal to what?", answer: "half", options: [{ id: "half", ur: "آدھا", en: "One half" }, { id: "quarter", ur: "چوتھائی", en: "One quarter" }, { id: "two", ur: "دو", en: "Two" }, { id: "ten", ur: "دس", en: "Ten" }] },
+        { promptUr: "۰.۲۵ کس کسر کے برابر ہے؟", promptEn: "0.25 is equal to which fraction?", answer: "14", options: [{ id: "14", ur: "۱/۴", en: "1/4" }, { id: "12", ur: "۱/۲", en: "1/2" }, { id: "34", ur: "۳/۴", en: "3/4" }, { id: "13", ur: "۱/۳", en: "1/3" }] },
+        { promptUr: "۱.۵ میں کتنے پورے ہیں؟", promptEn: "How many wholes are in 1.5?", answer: "1", options: [{ id: "1", ur: "۱", en: "1" }, { id: "5", ur: "۵", en: "5" }, { id: "15", ur: "۱۵", en: "15" }, { id: "0", ur: "۰", en: "0" }] },
+        { promptUr: "۰.۱ کس کے برابر ہے؟", promptEn: "0.1 is equal to what?", answer: "tenth", options: [{ id: "tenth", ur: "ایک دہائی حصہ", en: "One tenth" }, { id: "half", ur: "آدھا", en: "One half" }, { id: "one", ur: "ایک پورا", en: "One whole" }, { id: "ten", ur: "دس", en: "Ten" }] },
+        { promptUr: "کون سا عدد بڑا ہے؟", promptEn: "Which number is greater?", answer: "08", options: [{ id: "08", ur: "۰.۸", en: "0.8" }, { id: "03", ur: "۰.۳", en: "0.3" }, { id: "01", ur: "۰.۱", en: "0.1" }, { id: "02", ur: "۰.۲", en: "0.2" }] },
+        { promptUr: "۲.۰ کس کے برابر ہے؟", promptEn: "2.0 is equal to what?", answer: "2", options: [{ id: "2", ur: "۲", en: "2" }, { id: "20", ur: "۲۰", en: "20" }, { id: "02", ur: "۰.۲", en: "0.2" }, { id: "12", ur: "۱/۲", en: "1/2" }] },
+        { promptUr: "۰.۷۵ کس کسر کے برابر ہے؟", promptEn: "0.75 is equal to which fraction?", answer: "34", options: [{ id: "34", ur: "۳/۴", en: "3/4" }, { id: "14", ur: "۱/۴", en: "1/4" }, { id: "12", ur: "۱/۲", en: "1/2" }, { id: "13", ur: "۱/۳", en: "1/3" }] },
+        { promptUr: "اعشاریہ کے بعد پہلا ہندسہ کیا بتاتا ہے؟", promptEn: "What does the first digit after the decimal point show?", answer: "tenth", options: [{ id: "tenth", ur: "دسواں حصہ", en: "Tenths" }, { id: "hundred", ur: "صرف سینکڑہ", en: "Only hundreds" }, { id: "ten", ur: "صرف دہائی", en: "Only tens" }, { id: "one", ur: "صرف اکائی", en: "Only ones" }] },
+      ];
+      uniqueItems(items.map((item, i) => ({ ...item, id: "d" + i })), Math.min(currentClass().rounds, items.length)).forEach((item) => {
+        qs.push({
+          promptUr: item.promptUr,
+          promptEn: item.promptEn,
+          visual: { type: "emoji", value: "🔢" },
+          answerId: item.answer,
+          options: shuffle(item.options),
+        });
+      });
+    }
+
+    if (gameId === "percent") {
+      const items = [
+        { promptUr: "۵۰٪ کس کے برابر ہے؟", promptEn: "50% is equal to what?", answer: "half", options: [{ id: "half", ur: "آدھا", en: "One half" }, { id: "quarter", ur: "چوتھائی", en: "One quarter" }, { id: "full", ur: "پورا", en: "The whole" }, { id: "tenth", ur: "دسواں", en: "One tenth" }] },
+        { promptUr: "۱۰۰٪ کس کے برابر ہے؟", promptEn: "100% is equal to what?", answer: "full", options: [{ id: "full", ur: "پوری چیز", en: "The whole" }, { id: "half", ur: "آدھا", en: "One half" }, { id: "zero", ur: "صفر", en: "Zero" }, { id: "quarter", ur: "چوتھائی", en: "One quarter" }] },
+        { promptUr: "۲۵٪ کس کسر کے برابر ہے؟", promptEn: "25% is equal to which fraction?", answer: "14", options: [{ id: "14", ur: "۱/۴", en: "1/4" }, { id: "12", ur: "۱/۲", en: "1/2" }, { id: "34", ur: "۳/۴", en: "3/4" }, { id: "13", ur: "۱/۳", en: "1/3" }] },
+        { promptUr: "۱۰۰ کا ۵۰٪ کتنا ہے؟", promptEn: "What is 50% of 100?", answer: "50", options: [{ id: "50", ur: "۵۰", en: "50" }, { id: "25", ur: "۲۵", en: "25" }, { id: "100", ur: "۱۰۰", en: "100" }, { id: "10", ur: "۱۰", en: "10" }] },
+        { promptUr: "۸۰ کا ۲۵٪ کتنا ہے؟", promptEn: "What is 25% of 80?", answer: "20", options: [{ id: "20", ur: "۲۰", en: "20" }, { id: "25", ur: "۲۵", en: "25" }, { id: "40", ur: "۴۰", en: "40" }, { id: "10", ur: "۱۰", en: "10" }] },
+        { promptUr: "۱۰٪ کا مطلب کیا ہے؟", promptEn: "What does 10% mean?", answer: "tenth", options: [{ id: "tenth", ur: "سو میں سے دس", en: "10 out of 100" }, { id: "half", ur: "آدھا", en: "Half" }, { id: "full", ur: "پورا", en: "The whole" }, { id: "one", ur: "صرف ایک", en: "Only one" }] },
+        { promptUr: "۲۰ کا ۱۰٪ کتنا ہے؟", promptEn: "What is 10% of 20?", answer: "2", options: [{ id: "2", ur: "۲", en: "2" }, { id: "10", ur: "۱۰", en: "10" }, { id: "20", ur: "۲۰", en: "20" }, { id: "5", ur: "۵", en: "5" }] },
+        { promptUr: "۷۵٪ کس کسر کے برابر ہے؟", promptEn: "75% is equal to which fraction?", answer: "34", options: [{ id: "34", ur: "۳/۴", en: "3/4" }, { id: "14", ur: "۱/۴", en: "1/4" }, { id: "12", ur: "۱/۲", en: "1/2" }, { id: "13", ur: "۱/۳", en: "1/3" }] },
+      ];
+      uniqueItems(items.map((item, i) => ({ ...item, id: "p" + i })), Math.min(currentClass().rounds, items.length)).forEach((item) => {
+        qs.push({
+          promptUr: item.promptUr,
+          promptEn: item.promptEn,
+          visual: { type: "emoji", value: "%" },
+          answerId: item.answer,
+          options: shuffle(item.options),
+        });
+      });
+    }
+
+    if (gameId === "factors") {
+      const items = [
+        { promptUr: "۱۲ کا عاد کون سا ہے؟", promptEn: "Which number is a factor of 12?", answer: "3", options: [{ id: "3", ur: "۳", en: "3" }, { id: "5", ur: "۵", en: "5" }, { id: "7", ur: "۷", en: "7" }, { id: "8", ur: "۸", en: "8" }] },
+        { promptUr: "۵ کا اضعاف کون سا ہے؟", promptEn: "Which number is a multiple of 5?", answer: "20", options: [{ id: "20", ur: "۲۰", en: "20" }, { id: "12", ur: "۱۲", en: "12" }, { id: "18", ur: "۱۸", en: "18" }, { id: "22", ur: "۲۲", en: "22" }] },
+        { promptUr: "۹ کا عاد کون سا ہے؟", promptEn: "Which number is a factor of 9?", answer: "3", options: [{ id: "3", ur: "۳", en: "3" }, { id: "2", ur: "۲", en: "2" }, { id: "4", ur: "۴", en: "4" }, { id: "5", ur: "۵", en: "5" }] },
+        { promptUr: "۲، ۴، ۶، ۸ کس کے اضعاف ہیں؟", promptEn: "2, 4, 6, 8 are multiples of which number?", answer: "2", options: [{ id: "2", ur: "۲", en: "2" }, { id: "3", ur: "۳", en: "3" }, { id: "5", ur: "۵", en: "5" }, { id: "7", ur: "۷", en: "7" }] },
+        { promptUr: "۱۵ کے عاد کون سے ہیں؟", promptEn: "Which pair are both factors of 15?", answer: "35", options: [{ id: "35", ur: "۳ اور ۵", en: "3 and 5" }, { id: "24", ur: "۲ اور ۴", en: "2 and 4" }, { id: "78", ur: "۷ اور ۸", en: "7 and 8" }, { id: "49", ur: "۴ اور ۹", en: "4 and 9" }] },
+        { promptUr: "۱۰ کا سب سے چھوٹا عاد کون سا ہے؟", promptEn: "What is the smallest factor of 10?", answer: "1", options: [{ id: "1", ur: "۱", en: "1" }, { id: "2", ur: "۲", en: "2" }, { id: "5", ur: "۵", en: "5" }, { id: "10", ur: "۱۰", en: "10" }] },
+        { promptUr: "۷ کا اضعاف کون سا ہے؟", promptEn: "Which number is a multiple of 7?", answer: "21", options: [{ id: "21", ur: "۲۱", en: "21" }, { id: "16", ur: "۱۶", en: "16" }, { id: "18", ur: "۱۸", en: "18" }, { id: "20", ur: "۲۰", en: "20" }] },
+        { promptUr: "ہر عدد کا ایک عاد کون سا ہوتا ہے؟", promptEn: "Which number is a factor of every whole number?", answer: "1", options: [{ id: "1", ur: "۱", en: "1" }, { id: "0", ur: "۰", en: "0" }, { id: "2", ur: "۲", en: "2" }, { id: "10", ur: "۱۰", en: "10" }] },
+      ];
+      uniqueItems(items.map((item, i) => ({ ...item, id: "f" + i })), Math.min(currentClass().rounds, items.length)).forEach((item) => {
+        qs.push({
+          promptUr: item.promptUr,
+          promptEn: item.promptEn,
+          visual: { type: "emoji", value: "🔢" },
+          answerId: item.answer,
+          options: shuffle(item.options),
         });
       });
     }
@@ -1866,6 +2502,57 @@
       });
     }
 
+    if (gameId === "roza") {
+      const pool = ROZA.filter((d) => d.min <= classIndex());
+      uniqueItems(pool, Math.min(currentClass().rounds, pool.length)).forEach((dua) => {
+        qs.push({
+          promptUr: "یہ دعا کب پڑھتے ہیں؟",
+          promptEn: "When do we say this dua?",
+          visual: { type: "arabic", value: dua.arabic, captionUr: dua.ur, captionEn: dua.en },
+          answerId: dua.id,
+          options: shuffle(pool).map((x) => ({
+            id: x.id,
+            ur: x.occasionUr,
+            en: x.occasionEn,
+            emoji: x.emoji,
+          })),
+        });
+      });
+    }
+
+    if (gameId === "namaz") {
+      const pool = NAMAZ.filter((d) => d.min <= classIndex());
+      uniqueItems(pool, Math.min(currentClass().rounds, pool.length)).forEach((item) => {
+        const askName = Math.random() > 0.45;
+        if (askName) {
+          qs.push({
+            promptUr: "یہ نماز کا کون سا حصہ یا وقت ہے؟",
+            promptEn: "Which part or prayer is this?",
+            visual: { type: "arabic", value: item.arabic, captionUr: item.ur, captionEn: item.en },
+            answerId: item.id,
+            options: shuffle([item, ...sampleOthers(pool, item.id, optionCount() - 1)]).map((x) => ({
+              id: x.id,
+              ur: x.occasionUr,
+              en: x.occasionEn,
+              emoji: x.emoji,
+            })),
+          });
+        } else {
+          qs.push({
+            promptUr: `${item.occasionUr} کے بارے میں درست بات چنیں۔`,
+            promptEn: `Choose the correct fact about ${item.occasionEn}.`,
+            visual: { type: "emoji", value: item.emoji },
+            answerId: item.id,
+            options: shuffle([item, ...sampleOthers(pool, item.id, optionCount() - 1)]).map((x) => ({
+              id: x.id,
+              ur: x.meaningUr,
+              en: x.meaningEn,
+            })),
+          });
+        }
+      });
+    }
+
     if (gameId === "dua") {
       const pool = duasForClass();
       uniqueItems(pool, Math.min(rounds, pool.length)).forEach((dua) => {
@@ -1919,6 +2606,9 @@
     if (visual.type === "word") {
       return `<div class="big-word"><div class="q-ur">${visual.ur}</div><div class="q-en">${visual.en}</div></div>`;
     }
+    if (visual.type === "equation") {
+      return `<div class="equation-board">${visual.text}</div>`;
+    }
     if (visual.type === "urdu") {
       return `<div><div class="big-letter ur">${visual.value}</div><div class="q-ur">${visual.name}</div></div>`;
     }
@@ -1962,10 +2652,11 @@
       .map((opt) => {
         const swatch = opt.hex ? `<span class="swatch" style="background:${opt.hex}"></span>` : "";
         const emoji = opt.emoji ? `<span class="o-emoji">${opt.emoji}</span>` : "";
+        const same = !opt.en || opt.en === opt.ur;
         return `<button class="opt ${opt.hex ? "color-opt" : ""}" type="button" data-id="${opt.id}">
           ${swatch}${emoji}
           <span class="o-ur">${opt.ur}</span>
-          <span class="o-en">${opt.en}</span>
+          <span class="o-en${same ? " o-en-same" : ""}">${opt.en || opt.ur}</span>
         </button>`;
       })
       .join("")}</div>`;
@@ -1979,6 +2670,14 @@
     }
     if (gameId === "dua") {
       startDuaLearn(game);
+      return;
+    }
+    if (gameId === "roza") {
+      startCardLearn(game, ROZA.filter((d) => d.min <= classIndex()), "roza", "روزے کی دعائیں", "Roza Duas");
+      return;
+    }
+    if (gameId === "namaz") {
+      startCardLearn(game, NAMAZ.filter((d) => d.min <= classIndex()), "namaz", "نماز سیکھیں", "Learn Namaz");
       return;
     }
     if (gameId === "stories") {
@@ -2054,6 +2753,51 @@
       });
     });
     $("btn-dua-quiz").addEventListener("click", () => beginQuiz(game));
+  }
+
+  function startCardLearn(game, items, kind, titleUr, titleEn) {
+    session = { game, learn: true, learnKind: kind, questions: { length: items.length }, index: 0, score: 0 };
+    $("game-title").textContent = state.lang === "en" ? titleEn : titleUr;
+    $("progress-bar").style.width = "0%";
+    $("progress-label").textContent = `${items.length} lessons`;
+    show("game");
+    $("game-stage").innerHTML = `
+      <div class="prompt">
+        <div class="q-ur">پہلے سیکھیں، پھر کھیل کھیلیں۔</div>
+        <div class="q-en">Learn first, then play the quiz.</div>
+      </div>
+      <div class="dua-list">
+        ${items
+          .map(
+            (d, i) => `<article class="dua-card">
+              <div class="dua-top"><span>${d.emoji}</span><div>
+                <div class="q-ur">${d.occasionUr}</div>
+                <div class="q-en">${d.occasionEn}</div>
+              </div></div>
+              <div class="arabic-text" dir="rtl">${d.arabic}</div>
+              <div class="q-ur">${d.ur}</div>
+              <div class="q-en">${d.en}</div>
+              <p class="dua-meaning"><span class="q-ur" dir="rtl">${d.meaningUr}</span><span class="q-en" dir="ltr">${d.meaningEn}</span></p>
+              <button class="btn btn-leaf dua-listen" type="button" data-i="${i}">سنیں · Listen</button>
+            </article>`
+          )
+          .join("")}
+      </div>
+      <button class="btn btn-sun btn-xl" id="btn-card-quiz" type="button">
+        <span class="ur">اب کھیل کھیلیں</span>
+        <span class="en">Play the quiz</span>
+      </button>
+    `;
+    session.listenUr = "پہلے سیکھیں، پھر کھیل کھیلیں۔";
+    session.listenEn = "Learn first, then play.";
+    speakPair(session.listenUr, session.listenEn);
+    $("game-stage").querySelectorAll(".dua-listen").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const d = items[Number(btn.dataset.i)];
+        speakPair(`${d.ur}. ${d.meaningUr}`, `${d.en}. ${d.meaningEn}`);
+      });
+    });
+    $("btn-card-quiz").addEventListener("click", () => beginQuiz(game));
   }
 
   function startStoryLearn(game) {
@@ -2546,7 +3290,7 @@
       ${accountLine}
       <p>ستارے، جماعت اور ہر کھیل کا بہترین اسکور خود محفوظ ہو جاتا ہے۔</p>
       <h3>اس کھیل کے بارے میں</h3>
-      <p>ننھے ستارے پلے گروپ سے جماعت اول کے پاکستانی بچوں کے لیے ہے۔ ہر جماعت کے مطابق سوال آسان یا تھوڑے مشکل ہوتے ہیں۔ آواز والے بٹن سے بچہ سوال سن سکتا ہے۔</p>
+      <p>ننھے ستارے پلے گروپ سے جماعت پنجم کے پاکستانی بچوں کے لیے ہے۔ جماعت دوم اور سوم میں انگریزی، اردو، حساب، معلومات عامہ اور اسلامیات ہیں۔ جماعت چہارم اور پنجم میں سائنس اور معاشرتی علوم بھی ہیں۔ آواز والے بٹن سے بچہ سوال سن سکتا ہے۔</p>
       <h3>پیش رفت</h3>
       <ul>${rows}</ul>
       <h3>مشق کی ضرورت</h3>
@@ -2938,6 +3682,14 @@
     }
     if (session.fromLearn === "dua") {
       startDuaLearn(session.game);
+      return;
+    }
+    if (session.fromLearn === "roza") {
+      startCardLearn(session.game, ROZA.filter((d) => d.min <= classIndex()), "roza", "روزے کی دعائیں", "Roza Duas");
+      return;
+    }
+    if (session.fromLearn === "namaz") {
+      startCardLearn(session.game, NAMAZ.filter((d) => d.min <= classIndex()), "namaz", "نماز سیکھیں", "Learn Namaz");
       return;
     }
     if (session.fromLearn === "story") {

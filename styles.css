@@ -560,6 +560,14 @@ button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
   font-weight: 700;
   color: var(--muted);
 }
+.equation-board {
+  font-family: var(--font-en);
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 800;
+  color: var(--leaf-deep);
+  letter-spacing: 0.04em;
+  direction: ltr;
+}
 .color-blob {
   width: min(180px, 46vw);
   height: min(180px, 46vw);
@@ -799,6 +807,7 @@ body.lang-en .text-btn span[dir="rtl"],
 body.lang-en .splash-note span[dir="rtl"],
 body.lang-en .auth-lead span[dir="rtl"],
 body.lang-en .back-label span[dir="rtl"] { display: none; }
+body:not(.lang-en) .o-en-same { display: none; }
 body.lang-ur .q-en,
 body.lang-ur .o-en,
 body.lang-ur .section-title span[dir="ltr"],
@@ -811,6 +820,7 @@ body.lang-ur .back-label span[dir="ltr"] { display: none; }
 
 @media (min-width: 720px) {
   .class-grid { grid-template-columns: repeat(4, 1fr); }
+  .equation-board { font-size: 2.6rem; }
   .kid-grid { grid-template-columns: repeat(3, 1fr); }
   .game-grid { grid-template-columns: repeat(3, 1fr); }
   .options { grid-template-columns: repeat(4, 1fr); }
