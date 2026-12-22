@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=class25b" />
+  <link rel="stylesheet" href="styles.css?v=class5adm" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>" />
 </head>
 <body>
@@ -104,9 +104,20 @@
       </div>
 
       <div class="daily-card" id="daily-card"></div>
+      <div id="admission-banner" hidden></div>
       <p class="home-hello" id="home-hello"><span dir="rtl">آج کیا سیکھیں؟</span><span dir="ltr">What shall we learn today?</span></p>
       <div id="game-sections"></div>
       <button class="text-btn" id="btn-change-class" type="button"><span dir="rtl">جماعت بدلیں</span><span dir="ltr">Change class</span></button>
+    </section>
+
+    <!-- ADMISSION TEST PREP -->
+    <section class="screen" id="screen-admission" data-screen="admission" hidden>
+      <header class="topbar">
+        <button class="back-btn" id="btn-admission-back" type="button" aria-label="واپس Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="rtl">واپس</span><span dir="ltr">Back</span></span></button>
+        <h2>داخلہ ٹیسٹ<br /><small>Admission Test</small></h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div id="admission-body"></div>
     </section>
 
     <!-- GAME -->
@@ -157,7 +168,8 @@
 
   <div class="toast" id="toast" hidden></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
-  <script src="poems-audio.js?v=class25b"></script>
-  <script src="game.js?v=class25b"></script>
+  <script src="poems-audio.js?v=class5adm"></script>
+  <script src="admission.js?v=class5adm"></script>
+  <script src="game.js?v=class5adm"></script>
 </body>
 </html>
