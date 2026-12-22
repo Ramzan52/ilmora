@@ -2279,6 +2279,16 @@
     speakWaiters.splice(0).forEach((done) => done());
   }
 
+  function forSpeech(text, urdu) {
+    const blank = urdu ? "خالی جگہ" : "blank";
+    return String(text || "")
+      .replace(/_{2,}/g, ` ${blank} `)
+      .replace(/(^|\s)_+(\s|$)/g, `$1${blank}$2`)
+      .replace(/\s+/g, " ")
+      .replace(/\s+([.?!,])/g, "$1")
+      .trim();
+  }
+
   function speak(text, fallbackEn) {
     return new Promise((resolve) => {
       if (!state.sound || !window.speechSynthesis) {
@@ -2309,6 +2319,7 @@
           toast("Urdu voice not found, playing English instead.");
         }
       }
+      spoken = forSpeech(spoken, wantsUrdu);
       if (!spoken) {
         resolve();
         return;
@@ -4227,7 +4238,7 @@
   function renderQuestion() {
     const q = session.questions[session.index];
     const total = session.questions.length;
-    $("progress-bar").style.width = `${(session.index / total) * 100}%`;
+    $("progress-bar").style.width = `${((session.index + 1) / total) * 100}%`;
     $("progress-label").textContent = `${session.index + 1} / ${total}`;
     $("game-stage").innerHTML = `
       <div class="prompt">
@@ -4519,11 +4530,11 @@
               const plays = state.plays[g.id] || 0;
               const badge = plays ? `<span class="badge">⭐ ${best}</span>` : "";
               const urdu = isUrduModule(g);
-              return `<button class="game-card" type="button" data-game="${g.id}" style="background:${g.tint}">
+              return `<button class="game-card" type="button" data-game="${g.id}" style="--tint:${g.tint}">
                 ${badge}
                 <span class="emoji">${g.emoji}</span>
                 <h3>${urdu ? g.ur : g.en}</h3>
-                <p>${urdu ? g.en : ""}</p>
+                ${urdu ? `<p>${g.en}</p>` : ""}
               </button>`;
             })
             .join("")}
@@ -4568,11 +4579,11 @@
                   const plays = state.plays[g.id] || 0;
                   const badge = plays ? `<span class="badge">⭐ ${best}</span>` : "";
                   const urdu = isUrduModule(g);
-                  return `<button class="game-card" type="button" data-game="${g.id}" style="background:${g.tint}">
+                  return `<button class="game-card" type="button" data-game="${g.id}" style="--tint:${g.tint}">
                     ${badge}
                     <span class="emoji">${g.emoji}</span>
                     <h3>${urdu ? g.ur : g.en}</h3>
-                    <p>${urdu ? g.en : ""}</p>
+                    ${urdu ? `<p>${g.en}</p>` : ""}
                   </button>`;
                 })
                 .join("")}
