@@ -287,7 +287,29 @@ button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
   font-size: 0.85rem;
   color: var(--muted);
 }
-.topbar-spacer { width: 56px; }
+.topbar-spacer { width: 108px; }
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  min-width: 108px;
+  padding: 8px 12px;
+  border-radius: 18px;
+  background: #fff;
+  border: 3px solid #d8f3e2;
+  color: var(--leaf-deep);
+  font-weight: 800;
+  box-shadow: 0 6px 0 rgba(15, 92, 50, 0.12);
+  flex: 0 0 auto;
+}
+.back-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(15, 92, 50, 0.12); }
+.back-arrow { font-size: 1.25rem; line-height: 1; }
+.back-label { display: flex; flex-direction: column; line-height: 1.15; text-align: start; }
+.back-label span[dir="rtl"] { font-family: var(--font-ur); font-size: 0.95rem; }
+.back-label span[dir="ltr"] { font-size: 0.75rem; color: var(--muted); }
 
 .icon-btn {
   width: 56px;
@@ -379,6 +401,7 @@ button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
   background: rgba(255, 248, 236, 0.94);
   border: 3px solid #fff;
   border-radius: 24px;
@@ -700,13 +723,15 @@ body.lang-en .o-ur,
 body.lang-en .home-hello span[dir="rtl"],
 body.lang-en .text-btn span[dir="rtl"],
 body.lang-en .splash-note span[dir="rtl"],
-body.lang-en .auth-lead span[dir="rtl"] { display: none; }
+body.lang-en .auth-lead span[dir="rtl"],
+body.lang-en .back-label span[dir="rtl"] { display: none; }
 body.lang-ur .q-en,
 body.lang-ur .o-en,
 body.lang-ur .home-hello span[dir="ltr"],
 body.lang-ur .text-btn span[dir="ltr"],
 body.lang-ur .splash-note span[dir="ltr"],
-body.lang-ur .auth-lead span[dir="ltr"] { display: none; }
+body.lang-ur .auth-lead span[dir="ltr"],
+body.lang-ur .back-label span[dir="ltr"] { display: none; }
 
 @media (min-width: 720px) {
   .class-grid { grid-template-columns: repeat(4, 1fr); }
@@ -721,6 +746,8 @@ body.lang-ur .auth-lead span[dir="ltr"] { display: none; }
 @media (max-width: 420px) {
   .home-head { flex-wrap: wrap; }
   .opt { min-height: 78px; }
+  .back-btn { min-width: 88px; padding: 8px 10px; }
+  .topbar-spacer { width: 88px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

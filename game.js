@@ -761,6 +761,7 @@
   let authView = "welcome";
   let pendingChildName = "";
   let classPickMode = "play";
+  let classPickFrom = "splash";
 
   const $ = (id) => document.getElementById(id);
 
@@ -1594,12 +1595,16 @@
 
   function beginQuiz(game) {
     stopPoemMusic();
+    const fromLearn = session && session.game && session.game.id === game.id && session.learn
+      ? (session.learnKind || (game.id === "dua" ? "dua" : null))
+      : null;
     session = {
       game,
       questions: buildQuestions(game.id),
       index: 0,
       score: 0,
       locked: false,
+      fromLearn,
     };
     $("game-title").textContent = state.lang === "en" ? game.en : game.ur;
     show("game");
@@ -1608,7 +1613,7 @@
 
   function startDuaLearn(game) {
     const duas = duasForClass();
-    session = { game, learn: true, questions: { length: duas.length }, index: 0, score: 0 };
+    session = { game, learn: true, learnKind: "dua", questions: { length: duas.length }, index: 0, score: 0 };
     $("game-title").textContent = state.lang === "en" ? "Learn Duas" : "دعائیں سیکھیں";
     $("progress-bar").style.width = "0%";
     $("progress-label").textContent = `${duas.length} duas`;
@@ -2255,6 +2260,7 @@
       show("home");
     } else {
       classPickMode = "play";
+      classPickFrom = "splash";
       show("class");
     }
   }
@@ -2406,6 +2412,7 @@
         show("home");
       } else {
         classPickMode = "play";
+        classPickFrom = "splash";
         show("class");
       }
       return;
@@ -2421,6 +2428,59 @@
       const left = Math.random() * 100;
       return `<span class="spark" style="top:${top}%;left:${left}%;animation-delay:${i * 0.2}s">✨</span>`;
     }).join("");
+  }
+
+  function goHome() {
+    stopPoemMusic();
+    speechSynthesis.cancel();
+    renderHome();
+    show("home");
+  }
+
+  function goBackFromHome() {
+    beep("tap");
+    if (currentUser()) {
+      renderKids();
+      show("kids");
+      return;
+    }
+    classPickMode = "play";
+    classPickFrom = "home";
+    show("class");
+  }
+
+  function goBackFromGame() {
+    stopPoemMusic();
+    speechSynthesis.cancel();
+    if (!session) {
+      goHome();
+      return;
+    }
+    if (session.reading && session.learnKind === "story") {
+      if ((session.page || 0) > 0) {
+        renderStoryReader(storiesForClass(), session.game, session.index, session.page - 1);
+        return;
+      }
+      renderStoryList(storiesForClass(), session.game);
+      return;
+    }
+    if (session.reading && session.learnKind === "poem") {
+      renderPoemList(poemsForClass(), session.game);
+      return;
+    }
+    if (session.fromLearn === "dua") {
+      startDuaLearn(session.game);
+      return;
+    }
+    if (session.fromLearn === "story") {
+      startStoryLearn(session.game);
+      return;
+    }
+    if (session.fromLearn === "poem") {
+      startPoemLearn(session.game);
+      return;
+    }
+    goHome();
   }
 
   function bind() {
@@ -2440,10 +2500,16 @@
         }
         return;
       }
+      if (classPickFrom === "home") {
+        renderHome();
+        show("home");
+        return;
+      }
       show("splash");
     });
     $("btn-change-class").addEventListener("click", () => {
       classPickMode = "play";
+      classPickFrom = "home";
       show("class");
     });
     $("btn-auth-back").addEventListener("click", () => {
@@ -2464,12 +2530,9 @@
       show("auth");
     });
     $("btn-logout-kids").addEventListener("click", logoutAccount);
-    $("btn-quit").addEventListener("click", () => {
-      stopPoemMusic();
-      speechSynthesis.cancel();
-      renderHome();
-      show("home");
-    });
+    $("btn-quit").addEventListener("click", goBackFromGame);
+    $("btn-home-back").addEventListener("click", goBackFromHome);
+    $("btn-result-back").addEventListener("click", goHome);
     $("btn-listen").addEventListener("click", () => {
       if (!session) return;
       if (session.reading && session.learnKind === "poem" && session.poem) {
@@ -2485,11 +2548,7 @@
       }
     });
     $("btn-again").addEventListener("click", () => startGame(session.game.id));
-    $("btn-home").addEventListener("click", () => {
-      stopPoemMusic();
-      renderHome();
-      show("home");
-    });
+    $("btn-home").addEventListener("click", goHome);
     $("btn-sound").addEventListener("click", () => {
       state.sound = !state.sound;
       save();
