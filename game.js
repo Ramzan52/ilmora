@@ -2046,16 +2046,27 @@
     return window.NanheAdmission || { SCHOOL: {}, GROUPS: [], GAMES: [], BANKS: {} };
   }
 
+  function admissionTrack() {
+    const tracks = admissionData().TRACKS || {};
+    return tracks[state.classId] || null;
+  }
+
   function admissionGames() {
+    const games = admissionData().GAMES || [];
+    if (!admissionTrack()) return [];
+    return games.filter((g) => (g.cls ? g.cls === state.classId : g.min === classIndex()));
+  }
+
+  function allAdmissionGames() {
     return admissionData().GAMES || [];
   }
 
   function isAdmissionGame(gameId) {
-    return admissionGames().some((g) => g.id === gameId);
+    return allAdmissionGames().some((g) => g.id === gameId);
   }
 
   function findGame(gameId) {
-    return GAMES.find((g) => g.id === gameId) || admissionGames().find((g) => g.id === gameId);
+    return GAMES.find((g) => g.id === gameId) || allAdmissionGames().find((g) => g.id === gameId);
   }
 
   function classIndex() {
@@ -2685,6 +2696,217 @@
     }
   }
 
+  function fillUniqueAdmission(qs, rounds, maker) {
+    const used = new Set();
+    let guard = 0;
+    while (qs.length < rounds && guard < 120) {
+      guard += 1;
+      const item = maker(qs.length);
+      if (!item || used.has(item.key)) continue;
+      used.add(item.key);
+      qs.push(item.question);
+    }
+  }
+
+  function buildAdmission2Numbers(qs, rounds) {
+    fillUniqueAdmission(qs, rounds, (i) => {
+      const mode = i % 8;
+      if (mode === 0) {
+        const n = 1 + Math.floor(Math.random() * 999);
+        return {
+          key: `after-${n}`,
+          question: {
+            promptUr: `${toUrduNum(n)} کے بعد کون سا عدد آتا ہے؟`,
+            promptEn: `What comes after ${n}?`,
+            visual: { type: "equation", text: `${n} , ?` },
+            answerId: String(n + 1),
+            options: numberOptions(n + 1, 4),
+          },
+        };
+      }
+      if (mode === 1) {
+        const n = 2 + Math.floor(Math.random() * 998);
+        return {
+          key: `before-${n}`,
+          question: {
+            promptUr: `${toUrduNum(n)} سے پہلے کون سا عدد آتا ہے؟`,
+            promptEn: `What comes before ${n}?`,
+            visual: { type: "equation", text: `? , ${n}` },
+            answerId: String(n - 1),
+            options: numberOptions(n - 1, 4),
+          },
+        };
+      }
+      if (mode === 2) {
+        const n = 2 + Math.floor(Math.random() * 997);
+        return {
+          key: `between-${n}`,
+          question: {
+            promptUr: `${toUrduNum(n - 1)} اور ${toUrduNum(n + 1)} کے درمیان کون سا عدد ہے؟`,
+            promptEn: `What comes between ${n - 1} and ${n + 1}?`,
+            visual: { type: "equation", text: `${n - 1} , ? , ${n + 1}` },
+            answerId: String(n),
+            options: numberOptions(n, 4),
+          },
+        };
+      }
+      if (mode === 3) {
+        let a = 10 + Math.floor(Math.random() * 990);
+        let b = 10 + Math.floor(Math.random() * 990);
+        if (a === b) b = Math.min(1000, a + 7);
+        const greater = Math.max(a, b);
+        const opts = new Set([a, b]);
+        while (opts.size < 4) opts.add(1 + Math.floor(Math.random() * 1000));
+        return {
+          key: `gt-${a}-${b}`,
+          question: {
+            promptUr: "کون سا عدد بڑا ہے؟",
+            promptEn: "Which number is greater?",
+            visual: { type: "equation", text: `${a}  ?  ${b}` },
+            answerId: String(greater),
+            options: shuffle([...opts]).map((num) => ({ id: String(num), ur: toUrduNum(num), en: String(num) })),
+          },
+        };
+      }
+      if (mode === 4) {
+        const n = 20 + Math.floor(Math.random() * 80);
+        return {
+          key: `back-${n}`,
+          question: {
+            promptUr: "الٹی گنتی میں اگلا عدد کیا ہے؟",
+            promptEn: "What comes next when counting backwards?",
+            visual: { type: "equation", text: `${n} , ${n - 1} , ${n - 2} , ?` },
+            answerId: String(n - 3),
+            options: numberOptions(n - 3, 3),
+          },
+        };
+      }
+      if (mode === 5) {
+        const n = 1 + Math.floor(Math.random() * 1000);
+        const even = n % 2 === 0;
+        return {
+          key: `even-${n}`,
+          question: {
+            promptUr: `${toUrduNum(n)} جفت ہے یا طاق؟`,
+            promptEn: `Is ${n} even or odd?`,
+            visual: { type: "equation", text: String(n) },
+            answerId: even ? "even" : "odd",
+            options: shuffle([
+              { id: "even", ur: "جفت", en: "Even" },
+              { id: "odd", ur: "طاق", en: "Odd" },
+              { id: "prime", ur: "صرف مفرد", en: "Only prime" },
+              { id: "zero", ur: "صفر", en: "Zero" },
+            ]),
+          },
+        };
+      }
+      if (mode === 6) {
+        const start = 10 + Math.floor(Math.random() * 40);
+        const asc = [start, start + 2, start + 5, start + 9];
+        return {
+          key: `asc-${start}`,
+          question: {
+            promptUr: "بڑھتی ترتیب کون سی ہے؟",
+            promptEn: "Which list is in ascending order?",
+            visual: { type: "word", ur: "چھوٹے سے بڑے", en: "Smallest to largest" },
+            answerId: "asc",
+            options: shuffle([
+              { id: "asc", ur: asc.join(" ، "), en: asc.join(", ") },
+              { id: "desc", ur: [...asc].reverse().join(" ، "), en: [...asc].reverse().join(", ") },
+              { id: "mix", ur: `${asc[1]} ، ${asc[0]} ، ${asc[3]} ، ${asc[2]}`, en: `${asc[1]}, ${asc[0]}, ${asc[3]}, ${asc[2]}` },
+              { id: "same", ur: `${asc[0]} ، ${asc[0]} ، ${asc[0]} ، ${asc[0]}`, en: `${asc[0]}, ${asc[0]}, ${asc[0]}, ${asc[0]}` },
+            ]),
+          },
+        };
+      }
+      const n = 50 + Math.floor(Math.random() * 200);
+      return {
+        key: `eq-${n}`,
+        question: {
+          promptUr: `${toUrduNum(n)} اور ${toUrduNum(n)} کا تعلق کیا ہے؟`,
+          promptEn: `How do ${n} and ${n} compare?`,
+          visual: { type: "equation", text: `${n}  ?  ${n}` },
+          answerId: "eq",
+          options: shuffle([
+            { id: "eq", ur: "برابر", en: "Equal to" },
+            { id: "gt", ur: "بڑا", en: "Greater than" },
+            { id: "lt", ur: "چھوٹا", en: "Less than" },
+            { id: "none", ur: "کوئی تعلق نہیں", en: "No relation" },
+          ]),
+        },
+      };
+    });
+  }
+
+  function buildAdmission2Tables(qs, rounds) {
+    fillUniqueAdmission(qs, rounds, () => {
+      const table = 2 + Math.floor(Math.random() * 4);
+      const n = 1 + Math.floor(Math.random() * 10);
+      const ans = table * n;
+      return {
+        key: `${table}x${n}`,
+        question: {
+          promptUr: `${toUrduNum(table)} کا پہاڑا: ${toUrduNum(table)} × ${toUrduNum(n)} = ؟`,
+          promptEn: `Table of ${table}: ${table} × ${n} = ?`,
+          visual: { type: "equation", text: `${table} × ${n}` },
+          answerId: String(ans),
+          options: numberOptions(ans, 6),
+        },
+      };
+    });
+  }
+
+  function buildAdmission2Ops(qs, rounds) {
+    fillUniqueAdmission(qs, rounds, (i) => {
+      if (i % 2 === 0) {
+        const a = 12 + Math.floor(Math.random() * 80);
+        const b = 8 + Math.floor(Math.random() * 60);
+        const ans = a + b;
+        return {
+          key: `add-${a}-${b}`,
+          question: {
+            promptUr: "جمع کریں۔ جواب کیا ہے؟",
+            promptEn: "Add. What is the answer?",
+            visual: { type: "equation", text: `${a} + ${b}` },
+            answerId: String(ans),
+            options: numberOptions(ans, 8),
+          },
+        };
+      }
+      const a = 40 + Math.floor(Math.random() * 80);
+      const b = 8 + Math.floor(Math.random() * 30);
+      const ans = a - b;
+      return {
+        key: `sub-${a}-${b}`,
+        question: {
+          promptUr: "تفریق کریں۔ جواب کیا ہے؟",
+          promptEn: "Subtract. What is the answer?",
+          visual: { type: "equation", text: `${a} − ${b}` },
+          answerId: String(ans),
+          options: numberOptions(ans, 8),
+        },
+      };
+    });
+  }
+
+  function buildAdmission2Multiply(qs, rounds) {
+    fillUniqueAdmission(qs, rounds, () => {
+      const a = 2 + Math.floor(Math.random() * 4);
+      const b = 2 + Math.floor(Math.random() * 8);
+      const ans = a * b;
+      return {
+        key: `mul-${a}-${b}`,
+        question: {
+          promptUr: `${toUrduNum(a)} گروہ، ہر گروہ میں ${toUrduNum(b)}۔ کل کتنے؟`,
+          promptEn: `${a} groups of ${b}. How many altogether?`,
+          visual: { type: "equation", text: `${a} × ${b}` },
+          answerId: String(ans),
+          options: numberOptions(ans, 5),
+        },
+      };
+    });
+  }
+
   function buildQuestions(gameId) {
     const rounds = currentClass().rounds;
     const qs = [];
@@ -2805,6 +3027,18 @@
     }
     if (gameId === "adm_area") {
       buildAdmissionArea(qs, rounds);
+    }
+    if (gameId === "adm2_numbers") {
+      buildAdmission2Numbers(qs, rounds);
+    }
+    if (gameId === "adm2_tables") {
+      buildAdmission2Tables(qs, rounds);
+    }
+    if (gameId === "adm2_ops") {
+      buildAdmission2Ops(qs, rounds);
+    }
+    if (gameId === "adm2_multiply") {
+      buildAdmission2Multiply(qs, rounds);
     }
 
     if (gameId === "opposites") {
@@ -4194,14 +4428,15 @@
     const idx = classIndex();
     const banner = $("admission-banner");
     if (banner) {
-      if (idx >= 7) {
+      const track = admissionTrack();
+      if (track) {
         const school = admissionData().SCHOOL || {};
         banner.hidden = false;
         banner.innerHTML = `
           <div class="admission-banner">
             <h3>داخلہ ٹیسٹ کی تیاری</h3>
-            <p class="school-en">${school.nameEn || "Admission Test Prep"} · Class 5 · ${school.session || ""}</p>
-            <p>${school.nameUr || ""} · جماعت پنجم</p>
+            <p class="school-en">${school.nameEn || "Admission Test Prep"} · ${track.classEn} · ${school.session || ""}</p>
+            <p>${school.nameUr || ""} · ${track.classUr}</p>
             <button class="btn btn-sun" id="btn-open-admission" type="button">
               <span class="ur">داخلہ ٹیسٹ کھولیں</span>
               <span class="en">Open admission prep</span>
@@ -4251,18 +4486,19 @@
   function renderAdmission() {
     const data = admissionData();
     const school = data.SCHOOL || {};
+    const track = admissionTrack() || { classEn: "", classUr: "" };
     const body = $("admission-body");
     if (!body) return;
     body.innerHTML = `
       <div class="admission-hero">
-        <h3>جماعت پنجم داخلہ ٹیسٹ</h3>
+        <h3>${track.classUr} داخلہ ٹیسٹ</h3>
         <p class="school-en">${school.nameEn || ""}</p>
         <p>${school.nameUr || ""}</p>
-        <p>Session ${school.session || ""} · English, Mathematics, Science, Urdu</p>
+        <p>Session ${school.session || ""} · ${track.classEn} · English, Mathematics, Science, Urdu</p>
       </div>
       ${(data.GROUPS || [])
         .map((group) => {
-          const games = (data.GAMES || []).filter((g) => g.group === group.id);
+          const games = admissionGames().filter((g) => g.group === group.id);
           if (!games.length) return "";
           return `<section class="game-section">
             <h3 class="section-title"><span dir="rtl">${group.ur}</span><span dir="ltr">${group.en}</span></h3>
@@ -4298,7 +4534,7 @@
     if (refreshDaily()) save();
     const cls = currentClass();
     const rows = GAMES.filter((g) => g.min <= classIndex())
-      .concat(classIndex() >= 7 ? admissionGames() : [])
+      .concat(admissionTrack() ? admissionGames() : [])
       .map((g) => {
         const plays = state.plays[g.id] || 0;
         const best = state.best[g.id] || 0;
@@ -4321,7 +4557,7 @@
       ${accountLine}
       <p>ستارے، جماعت اور ہر کھیل کا بہترین اسکور خود محفوظ ہو جاتا ہے۔</p>
       <h3>اس کھیل کے بارے میں</h3>
-      <p>ننھے ستارے پلے گروپ سے جماعت پنجم کے پاکستانی بچوں کے لیے ہے۔ جماعت دوم میں انگریزی، اردو، حساب، پیمائش، صحت، معلومات عامہ، وضو اور اسلامیات ہیں۔ جماعت سوم میں جملے، مسکن، حروف جار اور مزید حساب شامل ہیں۔ جماعت چہارم میں مترادف، متضاد، پانی کا چکر اور سائنس ہیں۔ جماعت پنجم میں اردو مترادف، متضاد، فیصد اور عاد بھی ہیں۔ جماعت پنجم میں پاکستان اسلامیہ ہائر سیکنڈری اسکول شارجہ کے داخلہ ٹیسٹ کی تیاری بھی ہے۔ آواز والے بٹن سے بچہ سوال سن سکتا ہے۔</p>
+      <p>ننھے ستارے پلے گروپ سے جماعت پنجم کے پاکستانی بچوں کے لیے ہے۔ جماعت دوم میں انگریزی، اردو، حساب، پیمائش، صحت، معلومات عامہ، وضو اور اسلامیات ہیں۔ جماعت سوم میں جملے، مسکن، حروف جار اور مزید حساب شامل ہیں۔ جماعت چہارم میں مترادف، متضاد، پانی کا چکر اور سائنس ہیں۔ جماعت پنجم میں اردو مترادف، متضاد، فیصد اور عاد بھی ہیں۔ جماعت دوم اور جماعت پنجم میں پاکستان اسلامیہ ہائر سیکنڈری اسکول شارجہ کے داخلہ ٹیسٹ کی تیاری بھی ہے۔ آواز والے بٹن سے بچہ سوال سن سکتا ہے۔</p>
       <h3>پیش رفت</h3>
       <ul>${rows}</ul>
       <h3>مشق کی ضرورت</h3>
