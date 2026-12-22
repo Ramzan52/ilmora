@@ -241,6 +241,121 @@
     { id: "sun", ur: "اتوار", en: "Sunday", emoji: "7️⃣" },
   ];
 
+  const FEELINGS = [
+    { id: "happy", ur: "خوش", en: "Happy", emoji: "😊" },
+    { id: "sad", ur: "اداس", en: "Sad", emoji: "😢" },
+    { id: "angry", ur: "غصہ", en: "Angry", emoji: "😠" },
+    { id: "scared", ur: "ڈرا ہوا", en: "Scared", emoji: "😨" },
+    { id: "tired", ur: "تھکا ہوا", en: "Tired", emoji: "😴" },
+    { id: "surprised", ur: "حیران", en: "Surprised", emoji: "😲" },
+    { id: "shy", ur: "شرمیلا", en: "Shy", emoji: "☺️" },
+  ];
+
+  const CLOTHES = [
+    { id: "shirt", ur: "قمیض", en: "Shirt", emoji: "👕" },
+    { id: "pants", ur: "پتلون", en: "Pants", emoji: "👖" },
+    { id: "shoes", ur: "جوتے", en: "Shoes", emoji: "👟" },
+    { id: "cap", ur: "ٹوپی", en: "Cap", emoji: "🧢" },
+    { id: "socks", ur: "جرابیں", en: "Socks", emoji: "🧦" },
+    { id: "dress", ur: "فراک", en: "Dress", emoji: "👗" },
+    { id: "sweater", ur: "سویٹر", en: "Sweater", emoji: "🧥" },
+    { id: "scarf", ur: "مفلر", en: "Scarf", emoji: "🧣" },
+  ];
+
+  const OPPOSITES = [
+    { id: "big", ur: "بڑا", en: "Big", emoji: "🐘", opposite: "small" },
+    { id: "small", ur: "چھوٹا", en: "Small", emoji: "🐜", opposite: "big" },
+    { id: "tall", ur: "لمبا", en: "Tall", emoji: "🌴", opposite: "short" },
+    { id: "short", ur: "چھوٹا قد", en: "Short", emoji: "🌱", opposite: "tall" },
+    { id: "hot", ur: "گرم", en: "Hot", emoji: "🔥", opposite: "cold" },
+    { id: "cold", ur: "ٹھنڈا", en: "Cold", emoji: "🧊", opposite: "hot" },
+    { id: "open", ur: "کھلا", en: "Open", emoji: "📂", opposite: "closed" },
+    { id: "closed", ur: "بند", en: "Closed", emoji: "📁", opposite: "open" },
+    { id: "up", ur: "اوپر", en: "Up", emoji: "⬆️", opposite: "down" },
+    { id: "down", ur: "نیچے", en: "Down", emoji: "⬇️", opposite: "up" },
+    { id: "fast", ur: "تیز", en: "Fast", emoji: "🐇", opposite: "slow" },
+    { id: "slow", ur: "آہستہ", en: "Slow", emoji: "🐢", opposite: "fast" },
+    { id: "full", ur: "بھرا", en: "Full", emoji: "🥛", opposite: "empty" },
+    { id: "empty", ur: "خالی", en: "Empty", emoji: "🫙", opposite: "full" },
+  ];
+
+  const VEHICLES = [
+    { id: "car", ur: "گاڑی", en: "Car", emoji: "🚗" },
+    { id: "bus", ur: "بس", en: "Bus", emoji: "🚌" },
+    { id: "bike", ur: "سائیکل", en: "Bicycle", emoji: "🚲" },
+    { id: "moto", ur: "موٹر سائیکل", en: "Motorbike", emoji: "🏍️" },
+    { id: "train", ur: "ریل", en: "Train", emoji: "🚆" },
+    { id: "plane", ur: "ہوائی جہاز", en: "Aeroplane", emoji: "✈️" },
+    { id: "boat", ur: "کشتی", en: "Boat", emoji: "⛵" },
+    { id: "rickshaw", ur: "رکشا", en: "Rickshaw", emoji: "🛺" },
+    { id: "tractor", ur: "ٹریکٹر", en: "Tractor", emoji: "🚜" },
+  ];
+
+  const HELPERS = [
+    { id: "doctor", ur: "ڈاکٹر", en: "Doctor", emoji: "👩‍⚕️" },
+    { id: "teacher", ur: "استاد", en: "Teacher", emoji: "👩‍🏫" },
+    { id: "farmer", ur: "کسان", en: "Farmer", emoji: "👨‍🌾" },
+    { id: "police", ur: "پولیس", en: "Police", emoji: "👮" },
+    { id: "fire", ur: "فائر بریگیڈ", en: "Firefighter", emoji: "👨‍🚒" },
+    { id: "driver", ur: "ڈرائیور", en: "Driver", emoji: "🚌" },
+    { id: "nurse", ur: "نرس", en: "Nurse", emoji: "🧑‍⚕️" },
+  ];
+
+  const MEALS = [
+    { id: "breakfast", ur: "ناشتہ", en: "Breakfast", emoji: "🍳" },
+    { id: "lunch", ur: "دوپہر کا کھانا", en: "Lunch", emoji: "🍛" },
+    { id: "dinner", ur: "رات کا کھانا", en: "Dinner", emoji: "🍲" },
+    { id: "milk", ur: "دودھ", en: "Milk", emoji: "🥛" },
+    { id: "roti", ur: "روٹی", en: "Roti", emoji: "🫓" },
+    { id: "rice", ur: "چاول", en: "Rice", emoji: "🍚" },
+    { id: "egg", ur: "انڈا", en: "Egg", emoji: "🥚" },
+    { id: "fruitmeal", ur: "پھل", en: "Fruit", emoji: "🍎" },
+  ];
+
+  const MONTHS = [
+    { id: "jan", ur: "جنوری", en: "January" },
+    { id: "feb", ur: "فروری", en: "February" },
+    { id: "mar", ur: "مارچ", en: "March" },
+    { id: "apr", ur: "اپریل", en: "April" },
+    { id: "may", ur: "مئی", en: "May" },
+    { id: "jun", ur: "جون", en: "June" },
+    { id: "jul", ur: "جولائی", en: "July" },
+    { id: "aug", ur: "اگست", en: "August" },
+    { id: "sep", ur: "ستمبر", en: "September" },
+    { id: "oct", ur: "اکتوبر", en: "October" },
+    { id: "nov", ur: "نومبر", en: "November" },
+    { id: "dec", ur: "دسمبر", en: "December" },
+  ];
+
+  const SEASONS = [
+    { id: "spring", ur: "بہار", en: "Spring", emoji: "🌸" },
+    { id: "summer", ur: "گرمی", en: "Summer", emoji: "☀️" },
+    { id: "autumn", ur: "خزاں", en: "Autumn", emoji: "🍂" },
+    { id: "winter", ur: "سردی", en: "Winter", emoji: "❄️" },
+  ];
+
+  const DAYTIME = [
+    { id: "morning", ur: "صبح", en: "Morning", emoji: "🌅" },
+    { id: "noon", ur: "دوپہر", en: "Noon", emoji: "🌞" },
+    { id: "evening", ur: "شام", en: "Evening", emoji: "🌆" },
+    { id: "night", ur: "رات", en: "Night", emoji: "🌙" },
+  ];
+
+  const CLOCKS = [
+    { id: "1", ur: "ایک بجے", en: "1 o'clock", emoji: "🕐" },
+    { id: "2", ur: "دو بجے", en: "2 o'clock", emoji: "🕑" },
+    { id: "3", ur: "تین بجے", en: "3 o'clock", emoji: "🕒" },
+    { id: "4", ur: "چار بجے", en: "4 o'clock", emoji: "🕓" },
+    { id: "5", ur: "پانچ بجے", en: "5 o'clock", emoji: "🕔" },
+    { id: "6", ur: "چھ بجے", en: "6 o'clock", emoji: "🕕" },
+    { id: "7", ur: "سات بجے", en: "7 o'clock", emoji: "🕖" },
+    { id: "8", ur: "آٹھ بجے", en: "8 o'clock", emoji: "🕗" },
+    { id: "9", ur: "نو بجے", en: "9 o'clock", emoji: "🕘" },
+    { id: "10", ur: "دس بجے", en: "10 o'clock", emoji: "🕙" },
+    { id: "11", ur: "گیارہ بجے", en: "11 o'clock", emoji: "🕚" },
+    { id: "12", ur: "بارہ بجے", en: "12 o'clock", emoji: "🕛" },
+  ];
+
   const PAKISTAN = [
     {
       promptUr: "ہمارے جھنڈے کا خاص رنگ کون سا ہے؟",
@@ -1411,6 +1526,15 @@
       habits: { pool: HABITS, promptUr: "یہ کون سی اچھی عادت ہے؟", promptEn: "Which good habit is this?" },
       veggies: { pool: VEGGIES, promptUr: "یہ کون سی سبزی ہے؟", promptEn: "Which vegetable is this?" },
       days: { pool: DAYS, promptUr: "یہ کون سا دن ہے؟", promptEn: "Which day is this?" },
+      feelings: { pool: FEELINGS, promptUr: "یہ بچہ کیسا محسوس کر رہا ہے؟", promptEn: "How does this child feel?" },
+      clothes: { pool: CLOTHES, promptUr: "یہ کون سا کپڑا ہے؟", promptEn: "Which clothing is this?" },
+      vehicles: { pool: VEHICLES, promptUr: "یہ کون سی سواری ہے؟", promptEn: "Which vehicle is this?" },
+      helpers: { pool: HELPERS, promptUr: "یہ کون ہے؟", promptEn: "Who is this helper?" },
+      meals: { pool: MEALS, promptUr: "یہ کیا ہے؟", promptEn: "What food or meal is this?" },
+      months: { pool: MONTHS, promptUr: "یہ کون سا مہینہ ہے؟", promptEn: "Which month is this?" },
+      seasons: { pool: SEASONS, promptUr: "یہ کون سا موسم ہے؟", promptEn: "Which season is this?" },
+      daytime: { pool: DAYTIME, promptUr: "یہ دن کا کون سا وقت ہے؟", promptEn: "What time of day is this?" },
+      clock: { pool: CLOCKS, promptUr: "گھڑی میں کتنے بجے ہیں؟", promptEn: "What time is it?" },
     };
     if (pictureGames[gameId]) {
       const { pool, promptUr, promptEn } = pictureGames[gameId];
@@ -1419,11 +1543,27 @@
           makeChoiceQuestion({
             promptUr,
             promptEn,
-            visual: gameId === "days"
+            visual: gameId === "days" || gameId === "months"
               ? { type: "word", ur: item.ur, en: item.en }
               : { type: "emoji", value: item.emoji },
             answer: item,
             pool,
+          })
+        );
+      });
+    }
+
+    if (gameId === "opposites") {
+      const pool = classIndex() === 0 ? OPPOSITES.slice(0, 8) : OPPOSITES;
+      uniqueItems(pool, Math.min(rounds, pool.length)).forEach((item) => {
+        const answer = OPPOSITES.find((x) => x.id === item.opposite);
+        qs.push(
+          makeChoiceQuestion({
+            promptUr: "اس کا الٹ کیا ہے؟",
+            promptEn: "What is the opposite?",
+            visual: { type: "emoji", value: item.emoji, captionUr: item.ur, captionEn: item.en },
+            answer,
+            pool: pool.filter((x) => x.id !== item.id),
           })
         );
       });
@@ -1602,6 +1742,31 @@
       });
     }
 
+    if (gameId === "moreless") {
+      const max = classIndex() >= 3 ? 8 : 5;
+      const pairs = [];
+      for (let a = 1; a <= max; a++) {
+        for (let b = 1; b <= max; b++) {
+          if (a !== b) pairs.push({ id: a + "v" + b, a, b });
+        }
+      }
+      uniqueItems(pairs, Math.min(rounds, pairs.length)).forEach(({ a, b }) => {
+        const askMore = Math.random() > 0.4;
+        const leftWins = askMore ? a > b : a < b;
+        qs.push({
+          promptUr: askMore ? "کس طرف زیادہ ہیں؟" : "کس طرف کم ہیں؟",
+          promptEn: askMore ? "Which side has more?" : "Which side has fewer?",
+          visual: { type: "compare", a, b, emoji: "⭐" },
+          answerId: leftWins ? "left" : "right",
+          ltr: true,
+          options: [
+            { id: "left", ur: "بائیں", en: "Left" },
+            { id: "right", ur: "دائیں", en: "Right" },
+          ],
+        });
+      });
+    }
+
     if (gameId === "subtract") {
       const max = 10;
       const pairs = [];
@@ -1748,7 +1913,7 @@
     if (visual.type === "emoji") {
       return `<div><div class="big-emoji">${visual.value}</div>${
         visual.captionUr ? `<div class="q-ur">${visual.captionUr}</div>` : ""
-      }</div>`;
+      }${visual.captionEn ? `<div class="q-en">${visual.captionEn}</div>` : ""}</div>`;
     }
     if (visual.type === "letter") return `<div class="big-letter">${visual.value}</div>`;
     if (visual.type === "word") {
@@ -1781,11 +1946,19 @@
         <span class="math-op">❓</span>
       </div>`;
     }
+    if (visual.type === "compare") {
+      const left = Array.from({ length: visual.a }, () => `<span>${visual.emoji}</span>`).join("");
+      const right = Array.from({ length: visual.b }, () => `<span>${visual.emoji}</span>`).join("");
+      return `<div class="compare-board">
+        <div class="compare-side"><div class="q-ur">بائیں</div><div class="q-en">Left</div><div class="math-group">${left}</div></div>
+        <div class="compare-side"><div class="q-ur">دائیں</div><div class="q-en">Right</div><div class="math-group">${right}</div></div>
+      </div>`;
+    }
     return "";
   }
 
   function renderOptions(q) {
-    return `<div class="options">${q.options
+    return `<div class="options${q.ltr ? " options-ltr" : ""}">${q.options
       .map((opt) => {
         const swatch = opt.hex ? `<span class="swatch" style="background:${opt.hex}"></span>` : "";
         const emoji = opt.emoji ? `<span class="o-emoji">${opt.emoji}</span>` : "";

@@ -673,6 +673,22 @@ button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
   background: #fff;
   border-radius: 18px;
 }
+.compare-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: min(520px, 100%);
+  direction: ltr;
+}
+.options-ltr { direction: ltr; }
+.compare-side {
+  background: #fff;
+  border-radius: 20px;
+  padding: 10px;
+  text-align: center;
+}
+.compare-side .q-ur { font-family: var(--font-ur); color: var(--leaf-deep); line-height: 1.7; }
+.compare-side .q-en { color: var(--muted); font-weight: 700; }
 
 .options {
   display: grid;
