@@ -4,14 +4,14 @@
   const SESSION_KEY = "nanhe-sitare-session-v1";
 
   const CLASSES = [
-    { id: "playgroup", ur: "پلے گروپ", en: "Playgroup", age: "3–4 سال", emoji: "🧸", rounds: 5 },
-    { id: "nursery", ur: "نرسری", en: "Nursery", age: "4–5 سال", emoji: "🌱", rounds: 6 },
-    { id: "kg", ur: "کے جی", en: "KG", age: "5–6 سال", emoji: "🌼", rounds: 7 },
-    { id: "class1", ur: "جماعت اول", en: "Class 1", age: "6–7 سال", emoji: "📘", rounds: 8 },
-    { id: "class2", ur: "جماعت دوم", en: "Class 2", age: "7–8 سال", emoji: "📗", rounds: 8 },
-    { id: "class3", ur: "جماعت سوم", en: "Class 3", age: "8–9 سال", emoji: "📙", rounds: 9 },
-    { id: "class4", ur: "جماعت چہارم", en: "Class 4", age: "9–10 سال", emoji: "📕", rounds: 10 },
-    { id: "class5", ur: "جماعت پنجم", en: "Class 5", age: "10–11 سال", emoji: "📓", rounds: 10 },
+    { id: "playgroup", ur: "پلے گروپ", en: "Playgroup", age: "3–4 years", emoji: "🧸", rounds: 5 },
+    { id: "nursery", ur: "نرسری", en: "Nursery", age: "4–5 years", emoji: "🌱", rounds: 6 },
+    { id: "kg", ur: "کے جی", en: "KG", age: "5–6 years", emoji: "🌼", rounds: 7 },
+    { id: "class1", ur: "جماعت اول", en: "Class 1", age: "6–7 years", emoji: "📘", rounds: 8 },
+    { id: "class2", ur: "جماعت دوم", en: "Class 2", age: "7–8 years", emoji: "📗", rounds: 8 },
+    { id: "class3", ur: "جماعت سوم", en: "Class 3", age: "8–9 years", emoji: "📙", rounds: 9 },
+    { id: "class4", ur: "جماعت چہارم", en: "Class 4", age: "9–10 years", emoji: "📕", rounds: 10 },
+    { id: "class5", ur: "جماعت پنجم", en: "Class 5", age: "10–11 years", emoji: "📓", rounds: 10 },
   ];
 
   const GAMES = [
@@ -1878,7 +1878,7 @@
 
   const defaultState = () => ({
     classId: "playgroup",
-    lang: "both",
+    lang: "en",
     sound: true,
     stars: 0,
     plays: {},
@@ -1897,6 +1897,8 @@
   let pendingChildName = "";
   let classPickMode = "play";
   let classPickFrom = "splash";
+  let admissionClassId = "class2";
+  let classPickedThisOpen = false;
 
   const $ = (id) => document.getElementById(id);
 
@@ -1910,7 +1912,7 @@
   }
 
   function loadGuest() {
-    return { ...defaultState(), ...readJson(STORE_KEY, {}) };
+    return { ...defaultState(), ...readJson(STORE_KEY, {}), lang: "en" };
   }
 
   function loadAccounts() {
@@ -1949,7 +1951,7 @@
     return {
       ...defaultState(),
       classId: child.classId || "playgroup",
-      lang: child.lang || "both",
+      lang: "en",
       sound: child.sound !== false,
       stars: child.stars || 0,
       plays: child.plays || {},
@@ -1982,7 +1984,7 @@
       const child = currentChild();
       if (child) return childToState(child);
     }
-    if (sess?.mode === "guest") return loadGuest();
+    if (sess?.mode === "guest") return { ...loadGuest(), lang: "en" };
     return defaultState();
   }
 
@@ -2048,13 +2050,28 @@
 
   function admissionTrack() {
     const tracks = admissionData().TRACKS || {};
-    return tracks[state.classId] || null;
+    return tracks[admissionClassId] || tracks.class2 || null;
   }
 
   function admissionGames() {
     const games = admissionData().GAMES || [];
-    if (!admissionTrack()) return [];
-    return games.filter((g) => (g.cls ? g.cls === state.classId : g.min === classIndex()));
+    return games.filter((g) => g.cls === admissionClassId);
+  }
+
+  function isUrduModule(game) {
+    if (!game) return false;
+    if (game.group === "urdu") return true;
+    return ["urdu", "urdunum"].includes(game.id);
+  }
+
+  function setUrduMode(game) {
+    document.body.classList.toggle("urdu-module", isUrduModule(game));
+  }
+
+  function openAdmission(trackId) {
+    if (trackId === "class2" || trackId === "class5") admissionClassId = trackId;
+    renderAdmission();
+    show("admission");
   }
 
   function allAdmissionGames() {
@@ -2125,7 +2142,7 @@
     }
     const before = state.dailyStars || 0;
     state.dailyStars = before + stars;
-    if (before < 9 && state.dailyStars >= 9) toast("آج کا ہدف پورا! Today's goal complete!");
+    if (before < 9 && state.dailyStars >= 9) toast("Today's goal complete!");
   }
 
   function show(name) {
@@ -2134,17 +2151,43 @@
       el.classList.toggle("active", on);
       el.hidden = !on;
     });
+    if (name !== "game" && name !== "result") document.body.classList.remove("urdu-module");
     window.scrollTo(0, 0);
   }
 
   function applyLang() {
+    state.lang = "en";
     document.body.classList.remove("lang-ur", "lang-en", "lang-both");
-    document.body.classList.add("lang-" + state.lang);
-    document.documentElement.lang = state.lang === "en" ? "en" : "ur";
-    document.documentElement.dir = state.lang === "en" ? "ltr" : "rtl";
-    document.querySelectorAll(".chip[data-lang]").forEach((chip) => {
-      chip.classList.toggle("active", chip.dataset.lang === state.lang);
-    });
+    document.body.classList.add("lang-en");
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+  }
+
+  function updateSoundButtons() {
+    const label = state.sound ? "🔊 Sound on" : "🔇 Sound off";
+    const short = state.sound ? "🔊" : "🔇";
+    const homeBtn = $("btn-sound");
+    const gameBtn = $("btn-sound-game");
+    if (homeBtn) {
+      homeBtn.textContent = label;
+      homeBtn.classList.toggle("off", !state.sound);
+      homeBtn.setAttribute("aria-label", state.sound ? "Turn sound off" : "Turn sound on");
+    }
+    if (gameBtn) {
+      gameBtn.textContent = short;
+      gameBtn.classList.toggle("off", !state.sound);
+      gameBtn.setAttribute("aria-label", state.sound ? "Turn sound off" : "Turn sound on");
+    }
+  }
+
+  function toggleSound() {
+    state.sound = !state.sound;
+    save();
+    updateSoundButtons();
+    if (!state.sound) {
+      speechSynthesis.cancel();
+      stopPoemMusic();
+    }
   }
 
   function mascot(id) {
@@ -2248,17 +2291,22 @@
         resolve();
         return;
       }
-      const wantsUrdu = /[\u0600-\u06FF]/.test(primary);
+      const urduModule = isUrduModule(session?.game);
+      const wantsUrdu = urduModule && /[\u0600-\u06FF]/.test(primary);
       const urduVoice = findVoice(["ur", "ar"]);
       const englishVoice = findVoice(["en"]);
-      let spoken = primary || fallback;
+      let spoken = urduModule ? primary || fallback : fallback || primary;
       let voice = wantsUrdu ? urduVoice : englishVoice;
+      if (!urduModule && /[\u0600-\u06FF]/.test(spoken) && fallback && !/[\u0600-\u06FF]/.test(fallback)) {
+        spoken = fallback;
+        voice = englishVoice;
+      }
       if (wantsUrdu && !urduVoice) {
         spoken = fallback || primary;
         voice = englishVoice;
         if (!warnedNoUrduVoice && fallback) {
           warnedNoUrduVoice = true;
-          toast("اردو آواز نہیں ملی، انگریزی میں سنایا جا رہا ہے۔");
+          toast("Urdu voice not found, playing English instead.");
         }
       }
       if (!spoken) {
@@ -2292,15 +2340,13 @@
   }
 
   function speakPair(urText, enText) {
-    if (state.lang === "en") speak(enText, enText);
-    else if (state.lang === "ur") speak(urText, enText);
-    else speak(urText + ". " + enText, enText);
+    if (isUrduModule(session?.game)) speak(urText || enText, enText);
+    else speak(enText || urText, enText || urText);
   }
 
   function promptSpeech(q) {
-    if (state.lang === "en") return { ur: q.promptEn, en: q.promptEn };
-    if (state.lang === "ur") return { ur: q.promptUr, en: q.promptEn };
-    return { ur: q.promptUr + ". " + q.promptEn, en: q.promptEn };
+    if (isUrduModule(session?.game)) return { ur: q.promptUr, en: q.promptEn };
+    return { ur: q.promptEn, en: q.promptEn };
   }
 
   function speakPrompt(q) {
@@ -2342,7 +2388,7 @@
 
   function playPoemSong(poem, options = {}) {
     if (!state.sound) {
-      toast("پہلے آواز چالو کریں۔ Turn sound on first.");
+      toast("Turn sound on first.");
       return;
     }
     speechSynthesis.cancel();
@@ -2358,7 +2404,7 @@
     });
     const musicBtn = $("btn-poem-music");
     if (musicBtn) {
-      musicBtn.textContent = poemAudio.music ? "موسیقی بند · Stop music" : "موسیقی چلائیں · Play music";
+      musicBtn.textContent = poemAudio.music ? "Stop music" : "Play music";
     }
   }
 
@@ -2908,6 +2954,17 @@
   }
 
   function buildQuestions(gameId) {
+    const game = findGame(gameId);
+    const previousClass = state.classId;
+    if (game && game.cls) state.classId = game.cls;
+    try {
+      return buildQuestionsForClass(gameId);
+    } finally {
+      state.classId = previousClass;
+    }
+  }
+
+  function buildQuestionsForClass(gameId) {
     const rounds = currentClass().rounds;
     const qs = [];
 
@@ -3849,6 +3906,7 @@
   function startGame(gameId) {
     const game = findGame(gameId);
     if (!game) return;
+    setUrduMode(game);
     if (gameId === "match") {
       startMatch(game);
       return;
@@ -3894,8 +3952,9 @@
       fromLearn,
       fromAdmission: isAdmissionGame(game.id),
     };
-    $("game-title").textContent = state.lang === "en" ? game.en : game.ur;
+    $("game-title").textContent = isUrduModule(game) ? game.ur : game.en;
     show("game");
+    setUrduMode(game);
     renderQuestion();
   }
 
@@ -3923,13 +3982,12 @@
               <div class="q-ur">${d.ur}</div>
               <div class="q-en">${d.en}</div>
               <p class="dua-meaning"><span class="q-ur" dir="rtl">${d.meaningUr}</span><span class="q-en" dir="ltr">${d.meaningEn}</span></p>
-              <button class="btn btn-leaf dua-listen" type="button" data-i="${i}">سنیں · Listen</button>
+              <button class="btn btn-leaf dua-listen" type="button" data-i="${i}">Listen</button>
             </article>`
           )
           .join("")}
       </div>
       <button class="btn btn-sun btn-xl" id="btn-dua-quiz" type="button">
-        <span class="ur">اب کھیل کھیلیں</span>
         <span class="en">Play the quiz</span>
       </button>
     `;
@@ -3968,13 +4026,12 @@
               <div class="q-ur">${d.ur}</div>
               <div class="q-en">${d.en}</div>
               <p class="dua-meaning"><span class="q-ur" dir="rtl">${d.meaningUr}</span><span class="q-en" dir="ltr">${d.meaningEn}</span></p>
-              <button class="btn btn-leaf dua-listen" type="button" data-i="${i}">سنیں · Listen</button>
+              <button class="btn btn-leaf dua-listen" type="button" data-i="${i}">Listen</button>
             </article>`
           )
           .join("")}
       </div>
       <button class="btn btn-sun btn-xl" id="btn-card-quiz" type="button">
-        <span class="ur">اب کھیل کھیلیں</span>
         <span class="en">Play the quiz</span>
       </button>
     `;
@@ -4017,13 +4074,12 @@
               <div class="story-emoji">${story.emoji}</div>
               <div class="q-ur">${story.titleUr}</div>
               <div class="q-en">${story.titleEn}</div>
-              <button class="btn btn-leaf story-open" type="button" data-i="${i}">پڑھیں · Read</button>
+              <button class="btn btn-leaf story-open" type="button" data-i="${i}">Read</button>
             </article>`
           )
           .join("")}
       </div>
       <button class="btn btn-sun btn-xl" id="btn-story-quiz" type="button">
-        <span class="ur">اب کھیل کھیلیں</span>
         <span class="en">Play the quiz</span>
       </button>
     `;
@@ -4056,9 +4112,9 @@
       </div>
       ${body}
       <div class="reader-actions">
-        <button class="btn btn-leaf" id="btn-story-listen" type="button">سنیں · Listen</button>
-        ${last ? "" : `<button class="btn btn-sun" id="btn-story-next" type="button">آگے · Next</button>`}
-        <button class="btn btn-coral" id="btn-story-back" type="button">کہانیاں · Stories</button>
+        <button class="btn btn-leaf" id="btn-story-listen" type="button">Listen</button>
+        ${last ? "" : `<button class="btn btn-sun" id="btn-story-next" type="button">Next</button>`}
+        <button class="btn btn-coral" id="btn-story-back" type="button">Stories</button>
       </div>
     `;
     const spokenUr = last ? story.moralUr : story.pages[page].ur;
@@ -4100,13 +4156,12 @@
               <div class="story-emoji">${poem.emoji}</div>
               <div class="q-ur">${poem.titleUr}</div>
               <div class="q-en">${poem.titleEn}</div>
-              <button class="btn btn-leaf poem-open" type="button" data-i="${i}">گائیں · Sing</button>
+              <button class="btn btn-leaf poem-open" type="button" data-i="${i}">Sing</button>
             </article>`
           )
           .join("")}
       </div>
       <button class="btn btn-sun btn-xl" id="btn-poem-quiz" type="button">
-        <span class="ur">اب کھیل کھیلیں</span>
         <span class="en">Play the quiz</span>
       </button>
     `;
@@ -4133,10 +4188,10 @@
         <div class="q-en">${poem.titleEn}</div>
       </div>
       <div class="reader-actions">
-        <button class="btn btn-sun" id="btn-poem-sing" type="button">گانا · Sing</button>
-        <button class="btn btn-leaf" id="btn-poem-listen" type="button">سنیں · Listen</button>
-        <button class="btn btn-leaf" id="btn-poem-music" type="button">موسیقی · Music</button>
-        <button class="btn btn-coral" id="btn-poem-back" type="button">نظمیں · Poems</button>
+        <button class="btn btn-sun" id="btn-poem-sing" type="button">Sing</button>
+        <button class="btn btn-leaf" id="btn-poem-listen" type="button">Listen</button>
+        <button class="btn btn-leaf" id="btn-poem-music" type="button">Music</button>
+        <button class="btn btn-coral" id="btn-poem-back" type="button">Poems</button>
       </div>
       <div class="poem-lines">
         ${poem.linesUr.map((line, i) => `<p><span class="q-ur" dir="rtl">${line}</span><span class="q-en" dir="ltr">${poem.linesEn[i]}</span></p>`).join("")}
@@ -4150,22 +4205,22 @@
     $("btn-poem-listen").addEventListener("click", () => playPoemSong(poem));
     $("btn-poem-music").addEventListener("click", () => {
       if (!state.sound) {
-        toast("پہلے آواز چالو کریں۔ Turn sound on first.");
+        toast("Turn sound on first.");
         return;
       }
       if (poemAudio.playing && poemAudio.music) {
         poemAudio.music = false;
         window.PoemSongs.setMusic(false);
-        $("btn-poem-music").textContent = "موسیقی چلائیں · Play music";
+        $("btn-poem-music").textContent = "Play music";
       } else if (poemAudio.playing) {
         poemAudio.music = true;
         window.PoemSongs.setMusic(true);
-        $("btn-poem-music").textContent = "موسیقی بند · Stop music";
+        $("btn-poem-music").textContent = "Stop music";
       } else {
         playPoemSong(poem, { voice: false, music: true });
       }
     });
-    $("btn-poem-music").textContent = "موسیقی بند · Stop music";
+    $("btn-poem-music").textContent = "Stop music";
     $("btn-poem-back").addEventListener("click", () => renderPoemList(poems, game));
   }
 
@@ -4225,10 +4280,11 @@
     const source = shuffle(pool).slice(0, pairCount);
     const cards = shuffle([...source, ...source].map((item, i) => ({ ...item, key: item.id + "-" + i })));
     session = { game, match: { cards, open: [], done: 0, pairCount, lock: false, moves: 0 }, score: 0 };
-    $("game-title").textContent = state.lang === "en" ? game.en : game.ur;
+    $("game-title").textContent = game.en;
     $("progress-bar").style.width = "0%";
     $("progress-label").textContent = `0 / ${pairCount}`;
     show("game");
+    setUrduMode(game);
     $("game-stage").innerHTML = `
       <div class="prompt">
         <div class="q-ur">ایک جیسی تصویروں کی جوڑی ملاؤ۔</div>
@@ -4303,6 +4359,7 @@
     state.plays[session.game.id] = (state.plays[session.game.id] || 0) + 1;
     state.best[session.game.id] = Math.max(state.best[session.game.id] || 0, score);
     save();
+    if (session.fromAdmission && session.game.cls) admissionClassId = session.game.cls;
     const admissionList = admissionGames();
     const next = session.fromAdmission
       ? admissionList[(admissionList.findIndex((g) => g.id === session.game.id) + 1) % admissionList.length]
@@ -4311,15 +4368,12 @@
     if (nextBtn && next) {
       nextBtn.hidden = false;
       nextBtn.dataset.game = next.id;
-      nextBtn.querySelector("span[dir='rtl']").textContent = `اگلا سبق: ${next.ur}`;
-      nextBtn.querySelector("span[dir='ltr']").textContent = `Next: ${next.en}`;
+      const nextLabel = nextBtn.querySelector("span[dir='ltr']") || nextBtn.querySelector("span");
+      if (nextLabel) nextLabel.textContent = `Next: ${isUrduModule(next) ? next.ur : next.en}`;
     }
     $("star-count").textContent = state.stars;
-    $("result-title").textContent = ratio === 1 ? "زبردست!" : "شاباش!";
-    $("result-sub").innerHTML =
-      ratio === 1
-        ? '<span dir="rtl">آپ نے سب درست کیے</span><span dir="ltr">Perfect!</span>'
-        : '<span dir="rtl">اچھی کوشش</span><span dir="ltr">Good try!</span>';
+    $("result-title").textContent = ratio === 1 ? "Perfect!" : "Well done!";
+    $("result-sub").textContent = ratio === 1 ? "You got them all right." : "Good try!";
     $("result-stars").textContent = "⭐".repeat(stars);
     $("result-score").textContent = `${score} / ${total}`;
     show("result");
@@ -4360,10 +4414,13 @@
 
   function renderClassGrid() {
     $("class-grid").innerHTML = CLASSES.map(
-      (c) => `<button class="class-card" type="button" data-class="${c.id}">
+      (c, i) => `<button class="class-card${c.id === state.classId ? " current" : ""}" type="button" data-class="${c.id}">
+        <span class="step">${i + 1}</span>
         <span class="emoji">${c.emoji}</span>
-        <h3>${c.ur}</h3>
-        <p>${c.en} · ${c.age}</p>
+        <span>
+          <h3>${c.en}</h3>
+          <p>${c.age}</p>
+        </span>
       </button>`
     ).join("");
     $("class-grid").querySelectorAll("[data-class]").forEach((btn) => {
@@ -4374,10 +4431,17 @@
           return;
         }
         state.classId = btn.dataset.class;
+        classPickedThisOpen = true;
         save();
         renderHome();
         show("home");
       });
+    });
+    document.querySelectorAll("#admission-pick [data-admission]").forEach((btn) => {
+      btn.onclick = () => {
+        beep("tap");
+        openAdmission(btn.dataset.admission);
+      };
     });
   }
 
@@ -4389,15 +4453,12 @@
       childLabel.textContent = state.childName
         ? state.childName
         : sess?.mode === "guest"
-          ? state.lang === "en"
-            ? "Guest"
-            : "مہمان"
+          ? "Guest"
           : "";
     }
-    $("home-class-label").textContent =
-      state.lang === "en" ? `${cls.en} · ${cls.age}` : `${cls.ur} · ${cls.age}`;
+    $("home-class-label").textContent = `${cls.en} · ${cls.age}`;
     $("star-count").textContent = state.stars;
-    $("btn-sound").textContent = state.sound ? "🔊" : "🔇";
+    updateSoundButtons();
     if (refreshDaily()) save();
     const goal = 9;
     const daily = Math.min(goal, state.dailyStars || 0);
@@ -4415,8 +4476,7 @@
       ${
         lesson
           ? `<button class="btn btn-sun" id="btn-today-lesson" type="button" data-game="${lesson.id}">
-              <span class="ur">آج کا سبق: ${lesson.ur}</span>
-              <span class="en">Today's lesson: ${lesson.en}</span>
+              <span class="en">Today's lesson: ${isUrduModule(lesson) ? lesson.ur : lesson.en}</span>
             </button>`
           : ""
       }
@@ -4428,29 +4488,24 @@
     const idx = classIndex();
     const banner = $("admission-banner");
     if (banner) {
-      const track = admissionTrack();
-      if (track) {
-        const school = admissionData().SCHOOL || {};
-        banner.hidden = false;
-        banner.innerHTML = `
-          <div class="admission-banner">
-            <h3>داخلہ ٹیسٹ کی تیاری</h3>
-            <p class="school-en">${school.nameEn || "Admission Test Prep"} · ${track.classEn} · ${school.session || ""}</p>
-            <p>${school.nameUr || ""} · ${track.classUr}</p>
-            <button class="btn btn-sun" id="btn-open-admission" type="button">
-              <span class="ur">داخلہ ٹیسٹ کھولیں</span>
-              <span class="en">Open admission prep</span>
-            </button>
-          </div>`;
-        $("btn-open-admission")?.addEventListener("click", () => {
+      const school = admissionData().SCHOOL || {};
+      banner.hidden = false;
+      banner.innerHTML = `
+        <div class="admission-banner">
+          <h3>Admission Test Prep</h3>
+          <p class="school-en">${school.nameEn || "Pakistan Islamia Higher Secondary School, Sharjah"} · ${school.session || ""}</p>
+          <p>Open Class 2 or Class 5 admission from any class.</p>
+          <div class="admission-pick-grid">
+            <button class="btn btn-sun" type="button" data-admission="class2">Class 2 Admission</button>
+            <button class="btn btn-leaf" type="button" data-admission="class5">Class 5 Admission</button>
+          </div>
+        </div>`;
+      banner.querySelectorAll("[data-admission]").forEach((btn) => {
+        btn.addEventListener("click", () => {
           beep("tap");
-          renderAdmission();
-          show("admission");
+          openAdmission(btn.dataset.admission);
         });
-      } else {
-        banner.hidden = true;
-        banner.innerHTML = "";
-      }
+      });
     }
     $("game-sections").innerHTML = GAME_GROUPS.map((group) => {
       const games = GAMES.filter((g) => g.min <= idx && g.group === group.id);
@@ -4463,11 +4518,12 @@
               const best = state.best[g.id] || 0;
               const plays = state.plays[g.id] || 0;
               const badge = plays ? `<span class="badge">⭐ ${best}</span>` : "";
+              const urdu = isUrduModule(g);
               return `<button class="game-card" type="button" data-game="${g.id}" style="background:${g.tint}">
                 ${badge}
                 <span class="emoji">${g.emoji}</span>
-                <h3>${g.ur}</h3>
-                <p>${g.en}</p>
+                <h3>${urdu ? g.ur : g.en}</h3>
+                <p>${urdu ? g.en : ""}</p>
               </button>`;
             })
             .join("")}
@@ -4490,10 +4546,13 @@
     const body = $("admission-body");
     if (!body) return;
     body.innerHTML = `
+      <div class="admission-switch">
+        <button class="btn btn-sun${admissionClassId === "class2" ? " active" : ""}" type="button" data-admission="class2">Class 2</button>
+        <button class="btn btn-leaf${admissionClassId === "class5" ? " active" : ""}" type="button" data-admission="class5">Class 5</button>
+      </div>
       <div class="admission-hero">
-        <h3>${track.classUr} داخلہ ٹیسٹ</h3>
+        <h3>${track.classEn} Admission Test</h3>
         <p class="school-en">${school.nameEn || ""}</p>
-        <p>${school.nameUr || ""}</p>
         <p>Session ${school.session || ""} · ${track.classEn} · English, Mathematics, Science, Urdu</p>
       </div>
       ${(data.GROUPS || [])
@@ -4501,18 +4560,19 @@
           const games = admissionGames().filter((g) => g.group === group.id);
           if (!games.length) return "";
           return `<section class="game-section">
-            <h3 class="section-title"><span dir="rtl">${group.ur}</span><span dir="ltr">${group.en}</span></h3>
+            <h3 class="section-title"><span dir="ltr">${group.en}</span></h3>
             <div class="game-grid">
               ${games
                 .map((g) => {
                   const best = state.best[g.id] || 0;
                   const plays = state.plays[g.id] || 0;
                   const badge = plays ? `<span class="badge">⭐ ${best}</span>` : "";
+                  const urdu = isUrduModule(g);
                   return `<button class="game-card" type="button" data-game="${g.id}" style="background:${g.tint}">
                     ${badge}
                     <span class="emoji">${g.emoji}</span>
-                    <h3>${g.ur}</h3>
-                    <p>${g.en}</p>
+                    <h3>${urdu ? g.ur : g.en}</h3>
+                    <p>${urdu ? g.en : ""}</p>
                   </button>`;
                 })
                 .join("")}
@@ -4521,6 +4581,12 @@
         })
         .join("")}
     `;
+    body.querySelectorAll("[data-admission]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        beep("tap");
+        openAdmission(btn.dataset.admission);
+      });
+    });
     body.querySelectorAll("[data-game]").forEach((btn) => {
       btn.addEventListener("click", () => {
         beep("tap");
@@ -4534,53 +4600,53 @@
     if (refreshDaily()) save();
     const cls = currentClass();
     const rows = GAMES.filter((g) => g.min <= classIndex())
-      .concat(admissionTrack() ? admissionGames() : [])
+      .concat(allAdmissionGames())
       .map((g) => {
         const plays = state.plays[g.id] || 0;
         const best = state.best[g.id] || 0;
-        return `<li><b dir="rtl">${g.ur}</b><span dir="ltr">${g.en} · ${plays} plays · best ${best}</span></li>`;
+        return `<li><b>${isUrduModule(g) ? g.ur : g.en}</b><span>${plays} plays · best ${best}</span></li>`;
       })
       .join("");
     const sess = loadSession();
     const accountLine =
       sess?.mode === "user"
-        ? `<p>اکاؤنٹ: <b dir="ltr">${sess.username}</b>${state.childName ? ` · بچہ: <b>${state.childName}</b>` : ""}</p>`
-        : `<p>آپ مہمان کے طور پر کھیل رہے ہیں۔ پیش رفت صرف اسی فون یا کمپیوٹر پر محفوظ ہے۔</p>`;
+        ? `<p>Account: <b>${sess.username}</b>${state.childName ? ` · Child: <b>${state.childName}</b>` : ""}</p>`
+        : `<p>You are playing as a guest. Progress is saved on this device only.</p>`;
     $("parent-card").innerHTML = `
       <div class="stat-row">
-        <div class="stat"><b>${state.stars}</b><span>کل ستارے</span></div>
-        <div class="stat"><b>${cls.ur}</b><span>${cls.en}</span></div>
-        <div class="stat"><b>${state.dailyStars || 0}</b><span>آج کے ستارے</span></div>
-        <div class="stat"><b>${state.streak || 0}</b><span>دن کی لڑی</span></div>
+        <div class="stat"><b>${state.stars}</b><span>Total stars</span></div>
+        <div class="stat"><b>${cls.en}</b><span>Class</span></div>
+        <div class="stat"><b>${state.dailyStars || 0}</b><span>Stars today</span></div>
+        <div class="stat"><b>${state.streak || 0}</b><span>Day streak</span></div>
       </div>
-      <h3>اکاؤنٹ اور پیش رفت</h3>
+      <h3>Account and progress</h3>
       ${accountLine}
-      <p>ستارے، جماعت اور ہر کھیل کا بہترین اسکور خود محفوظ ہو جاتا ہے۔</p>
-      <h3>اس کھیل کے بارے میں</h3>
-      <p>ننھے ستارے پلے گروپ سے جماعت پنجم کے پاکستانی بچوں کے لیے ہے۔ جماعت دوم میں انگریزی، اردو، حساب، پیمائش، صحت، معلومات عامہ، وضو اور اسلامیات ہیں۔ جماعت سوم میں جملے، مسکن، حروف جار اور مزید حساب شامل ہیں۔ جماعت چہارم میں مترادف، متضاد، پانی کا چکر اور سائنس ہیں۔ جماعت پنجم میں اردو مترادف، متضاد، فیصد اور عاد بھی ہیں۔ جماعت دوم اور جماعت پنجم میں پاکستان اسلامیہ ہائر سیکنڈری اسکول شارجہ کے داخلہ ٹیسٹ کی تیاری بھی ہے۔ آواز والے بٹن سے بچہ سوال سن سکتا ہے۔</p>
-      <h3>پیش رفت</h3>
+      <p>Stars, class, and best scores save automatically.</p>
+      <h3>About this game</h3>
+      <p>Nanhe Sitare is for Pakistani children from Playgroup to Class 5. Class 2 and Class 5 also have admission test prep for Pakistan Islamia Higher Secondary School, Sharjah. Those admission modules stay available from every class. Use Sound on or Sound off to control audio.</p>
+      <h3>Progress</h3>
       <ul>${rows}</ul>
-      <h3>مشق کی ضرورت</h3>
+      <h3>Needs practice</h3>
       <p>${
         unlockedGames()
           .slice()
           .sort((a, b) => (state.plays[a.id] || 0) - (state.plays[b.id] || 0) || (state.best[a.id] || 0) - (state.best[b.id] || 0))
           .slice(0, 3)
-          .map((g) => `${g.ur} · ${g.en}`)
-          .join(" ، ")
+          .map((g) => (isUrduModule(g) ? g.ur : g.en))
+          .join(", ")
       }</p>
       <div class="auth-actions">
         ${
           sess?.mode === "user"
-            ? `<button class="btn btn-leaf" id="btn-switch-child" type="button">بچہ بدلیں · Switch child</button>
-               <button class="btn btn-sun" id="btn-logout" type="button">لاگ آؤٹ · Log out</button>`
-            : `<button class="btn btn-leaf" id="btn-parent-login" type="button">اکاؤنٹ بنائیں / لاگ ان · Account</button>`
+            ? `<button class="btn btn-leaf" id="btn-switch-child" type="button">Switch child</button>
+               <button class="btn btn-sun" id="btn-logout" type="button">Log out</button>`
+            : `<button class="btn btn-leaf" id="btn-parent-login" type="button">Account</button>`
         }
-        <button class="btn btn-coral" id="btn-reset" type="button">پیش رفت مٹائیں · Reset progress</button>
+        <button class="btn btn-coral" id="btn-reset" type="button">Reset progress</button>
       </div>
     `;
     $("btn-reset").addEventListener("click", () => {
-      if (confirm("ساری پیش رفت مٹانی ہے؟")) {
+      if (confirm("Reset all progress?")) {
         const keep = { classId: state.classId, lang: state.lang, sound: state.sound, childName: state.childName };
         state = { ...defaultState(), ...keep };
         save();
@@ -4604,72 +4670,72 @@
     const card = $("auth-card");
     const title = $("auth-title");
     if (view === "login") {
-      title.innerHTML = "لاگ ان<br /><small>Log in</small>";
+      title.textContent = "Log in";
       card.innerHTML = `
-        <h3>واپس خوش آمدید</h3>
-        <p class="auth-lead"><span dir="rtl">اپنا اکاؤنٹ کھولیں اور پیش رفت جاری رکھیں۔</span><span dir="ltr">Open your account and keep the saved progress.</span></p>
+        <h3>Welcome back</h3>
+        <p class="auth-lead"><span dir="ltr">Open your account and keep the saved progress.</span></p>
         <form class="auth-form" id="login-form">
           <div class="field">
-            <label>یوزر نیم<small>Username</small></label>
+            <label>Username</label>
             <input id="login-user" name="username" autocomplete="username" maxlength="20" />
           </div>
           <div class="field">
-            <label>پاس ورڈ<small>Password</small></label>
+            <label>Password</label>
             <input id="login-pass" name="password" type="password" autocomplete="current-password" maxlength="40" />
           </div>
           <p class="auth-error" id="auth-error"></p>
           <div class="auth-actions">
-            <button class="btn btn-sun" type="submit">لاگ ان · Log in</button>
+            <button class="btn btn-sun" type="submit">Log in</button>
           </div>
         </form>
-        <button class="text-btn auth-switch" id="btn-go-signup" type="button"><span dir="rtl">نیا اکاؤنٹ بنائیں</span><span dir="ltr">Create an account</span></button>
+        <button class="text-btn auth-switch" id="btn-go-signup" type="button"><span dir="ltr">Create an account</span></button>
       `;
       $("login-form").addEventListener("submit", onLogin);
       $("btn-go-signup").addEventListener("click", () => renderAuth("signup"));
       return;
     }
     if (view === "signup") {
-      title.innerHTML = "نیا اکاؤنٹ<br /><small>Create account</small>";
+      title.textContent = "Create account";
       card.innerHTML = `
-        <h3>خاندانی اکاؤنٹ</h3>
-        <p class="auth-lead"><span dir="rtl">والدین اکاؤنٹ بنائیں، پھر بچے کا نام لکھیں۔</span><span dir="ltr">A parent creates the account, then adds the child.</span></p>
+        <h3>Family account</h3>
+        <p class="auth-lead"><span dir="ltr">A parent creates the account, then adds the child.</span></p>
         <form class="auth-form" id="signup-form">
           <div class="field">
-            <label>یوزر نیم<small>Username, 3 to 20 letters or numbers</small></label>
+            <label>Username, 3 to 20 letters or numbers</label>
             <input id="signup-user" name="username" autocomplete="username" maxlength="20" />
           </div>
           <div class="field">
-            <label>پاس ورڈ<small>Password, at least 4 characters</small></label>
+            <label>Password, at least 4 characters</label>
             <input id="signup-pass" name="password" type="password" autocomplete="new-password" maxlength="40" />
           </div>
           <div class="field">
-            <label>بچے کا نام<small>Child name</small></label>
+            <label>Child name</label>
             <input id="signup-child" name="child" maxlength="20" dir="auto" />
           </div>
           <p class="auth-error" id="auth-error"></p>
           <div class="auth-actions">
-            <button class="btn btn-leaf" type="submit">اکاؤنٹ بنائیں · Create account</button>
+            <button class="btn btn-leaf" type="submit">Create account</button>
           </div>
         </form>
-        <button class="text-btn auth-switch" id="btn-go-login" type="button"><span dir="rtl">پہلے سے اکاؤنٹ ہے؟ لاگ ان</span><span dir="ltr">Already have an account? Log in</span></button>
+        <button class="text-btn auth-switch" id="btn-go-login" type="button"><span dir="ltr">Already have an account? Log in</span></button>
       `;
       $("signup-form").addEventListener("submit", onSignup);
       $("btn-go-login").addEventListener("click", () => renderAuth("login"));
       return;
     }
     if (view === "add-child") {
-      title.innerHTML = "نیا بچہ<br /><small>Add a child</small>";
+      title.textContent = "Add a child";
       card.innerHTML = `
-        <h3>بچے کا نام</h3>
-        <p class="auth-lead"><span dir="rtl">ہر بچے کی اپنی پیش رفت الگ محفوظ ہوگی۔</span><span dir="ltr">Each child keeps separate saved progress.</span></p>
+        <h3>Child name</h3>
+        <p class="auth-lead"><span dir="ltr">Each child keeps separate saved progress.</span></p>
         <form class="auth-form" id="child-form">
           <div class="field">
-            <label>بچے کا نام<small>Child name</small></label>
+            <label>Child name</label>
             <input id="new-child-name" maxlength="20" dir="auto" />
           </div>
           <p class="auth-error" id="auth-error"></p>
           <div class="auth-actions">
-            <button class="btn btn-leaf" type="submit">جماعت چنیں · Choose class</button>
+            <button class="btn btn-leaf" type="submit">Choose class</button>
           </div>
         </form>
       `;
@@ -4677,7 +4743,7 @@
         event.preventDefault();
         const name = $("new-child-name").value.trim();
         if (name.length < 1) {
-          showAuthError("بچے کا نام لکھیں۔ Write the child name.");
+          showAuthError("Write the child name.");
           return;
         }
         pendingChildName = name;
@@ -4686,14 +4752,14 @@
       });
       return;
     }
-    title.innerHTML = "اکاؤنٹ<br /><small>Account</small>";
+    title.textContent = "Account";
     card.innerHTML = `
-      <h3>پیش رفت محفوظ کریں</h3>
-      <p class="auth-lead"><span dir="rtl">اکاؤنٹ بنائیں تاکہ ستارے اور اسکور محفوظ رہیں۔</span><span dir="ltr">Create an account so stars and scores stay saved.</span></p>
+      <h3>Save progress</h3>
+      <p class="auth-lead"><span dir="ltr">Create an account so stars and scores stay saved.</span></p>
       <div class="auth-actions">
-        <button class="btn btn-leaf" id="btn-open-signup" type="button">نیا اکاؤنٹ · Create account</button>
-        <button class="btn btn-sun" id="btn-open-login" type="button">لاگ ان · Log in</button>
-        <button class="btn btn-coral" id="btn-guest" type="button">بغیر اکاؤنٹ کھیلیں · Play as guest</button>
+        <button class="btn btn-leaf" id="btn-open-signup" type="button">Create account</button>
+        <button class="btn btn-sun" id="btn-open-login" type="button">Log in</button>
+        <button class="btn btn-coral" id="btn-guest" type="button">Play as guest</button>
       </div>
     `;
     $("btn-open-signup").addEventListener("click", () => renderAuth("signup"));
@@ -4716,7 +4782,7 @@
         return `<button class="kid-card" type="button" data-child="${child.id}">
           <span class="emoji">${cls.emoji}</span>
           <h3>${child.name}</h3>
-          <p>${cls.ur} · ⭐ ${child.stars || 0}</p>
+          <p>${cls.en} · ⭐ ${child.stars || 0}</p>
         </button>`;
       })
       .join("");
@@ -4730,14 +4796,7 @@
     state = loadGuest();
     applyLang();
     beep("tap");
-    if (localStorage.getItem(STORE_KEY)) {
-      renderHome();
-      show("home");
-    } else {
-      classPickMode = "play";
-      classPickFrom = "splash";
-      show("class");
-    }
+    askClass("splash");
   }
 
   async function onSignup(event) {
@@ -4746,20 +4805,20 @@
     const password = $("signup-pass").value;
     const childName = $("signup-child").value.trim();
     if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-      showAuthError("یوزر نیم 3 سے 20 حروف یا نمبر کا ہو۔ Use 3-20 letters or numbers.");
+      showAuthError("Use 3-20 letters or numbers.");
       return;
     }
     if (password.length < 4) {
-      showAuthError("پاس ورڈ کم از کم 4 حروف کا ہو۔ Password needs at least 4 characters.");
+      showAuthError("Password needs at least 4 characters.");
       return;
     }
     if (!childName) {
-      showAuthError("بچے کا نام لکھیں۔ Write the child name.");
+      showAuthError("Write the child name.");
       return;
     }
     const data = loadAccounts();
     if (data.users[username]) {
-      showAuthError("یہ یوزر نیم پہلے سے موجود ہے۔ That username is already taken.");
+      showAuthError("That username is already taken.");
       return;
     }
     const salt = randomSalt();
@@ -4779,12 +4838,12 @@
     const password = $("login-pass").value;
     const user = loadAccounts().users[username];
     if (!user) {
-      showAuthError("اکاؤنٹ نہیں ملا۔ Account not found.");
+      showAuthError("Account not found.");
       return;
     }
     const hash = await sha256(user.salt + password);
     if (hash !== user.hash) {
-      showAuthError("پاس ورڈ غلط ہے۔ Wrong password.");
+      showAuthError("Wrong password.");
       return;
     }
     saveSession({ mode: "user", username, childId: null });
@@ -4814,7 +4873,7 @@
       id: makeId(),
       name,
       classId,
-      lang: importGuest ? guest.lang : "both",
+      lang: "en",
       sound: importGuest ? guest.sound : true,
       stars: importGuest ? guest.stars || 0 : 0,
       plays: importGuest ? guest.plays || {} : {},
@@ -4830,11 +4889,19 @@
     if (importGuest) localStorage.removeItem(STORE_KEY);
     pendingChildName = "";
     classPickMode = "play";
-    selectChild(child.id);
-    if (importGuest) toast("پرانی پیش رفت اس بچے کے ساتھ محفوظ ہو گئی۔");
+    selectChild(child.id, true);
+    if (importGuest) toast("Old progress was saved with this child.");
   }
 
-  function selectChild(childId) {
+  function askClass(from) {
+    classPickMode = "play";
+    classPickFrom = from || "splash";
+    classPickedThisOpen = false;
+    renderClassGrid();
+    show("class");
+  }
+
+  function selectChild(childId, skipClassPick) {
     const sess = loadSession();
     if (!sess || sess.mode !== "user") return;
     saveSession({ ...sess, childId });
@@ -4842,9 +4909,14 @@
     if (!child) return;
     state = childToState(child);
     applyLang();
-    renderHome();
-    show("home");
     beep("tap");
+    if (skipClassPick) {
+      classPickedThisOpen = true;
+      renderHome();
+      show("home");
+      return;
+    }
+    askClass("kids");
   }
 
   function logoutAccount() {
@@ -4854,7 +4926,7 @@
     applyLang();
     renderAuth("welcome");
     show("auth");
-    toast("لاگ آؤٹ ہو گیا۔ پیش رفت محفوظ ہے۔");
+    toast("Logged out. Progress is saved.");
   }
 
   function continueFromSplash() {
@@ -4870,8 +4942,7 @@
       if (sess.childId && currentChild()) {
         state = load();
         applyLang();
-        renderHome();
-        show("home");
+        askClass("splash");
         return;
       }
       if ((user.children || []).length) {
@@ -4886,14 +4957,7 @@
     if (sess?.mode === "guest") {
       state = loadGuest();
       applyLang();
-      if (localStorage.getItem(STORE_KEY)) {
-        renderHome();
-        show("home");
-      } else {
-        classPickMode = "play";
-        classPickFrom = "splash";
-        show("class");
-      }
+      askClass("splash");
       return;
     }
     renderAuth("welcome");
@@ -4925,6 +4989,7 @@
     }
     classPickMode = "play";
     classPickFrom = "home";
+    renderClassGrid();
     show("class");
   }
 
@@ -5006,6 +5071,7 @@
     $("btn-change-class").addEventListener("click", () => {
       classPickMode = "play";
       classPickFrom = "home";
+      renderClassGrid();
       show("class");
     });
     $("btn-auth-back").addEventListener("click", () => {
@@ -5016,9 +5082,11 @@
       } else renderAuth("welcome");
     });
     $("btn-kids-back").addEventListener("click", () => {
-      if (currentChild()) {
+      if (currentChild() && classPickedThisOpen) {
         renderHome();
         show("home");
+      } else if (currentChild()) {
+        askClass("kids");
       } else show("splash");
     });
     $("btn-add-child").addEventListener("click", () => {
@@ -5038,6 +5106,10 @@
     });
     $("btn-admission-back").addEventListener("click", () => {
       beep("tap");
+      if (!classPickedThisOpen) {
+        askClass(classPickFrom);
+        return;
+      }
       renderHome();
       show("home");
     });
@@ -5077,15 +5149,8 @@
       const btn = $("game-stage")?.querySelectorAll(".opt")[n - 1];
       btn?.click();
     });
-    $("btn-sound").addEventListener("click", () => {
-      state.sound = !state.sound;
-      save();
-      $("btn-sound").textContent = state.sound ? "🔊" : "🔇";
-      if (!state.sound) {
-        speechSynthesis.cancel();
-        stopPoemMusic();
-      }
-    });
+    $("btn-sound").addEventListener("click", toggleSound);
+    $("btn-sound-game")?.addEventListener("click", toggleSound);
     $("btn-parent").addEventListener("click", () => {
       renderParent();
       show("parent");
