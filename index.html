@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f8a4c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>ننھے ستارے | Nanhe Sitare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="kite k1">🪁</div>
+    <div class="kite k2">🪁</div>
+    <div class="hill h1"></div>
+    <div class="hill h2"></div>
+    <div class="sparkles" id="sparkles"></div>
+  </div>
+
+  <div id="app">
+    <!-- SPLASH -->
+    <section class="screen active" id="screen-splash" data-screen="splash">
+      <div class="splash-card">
+        <div class="mascot-wrap" id="mascot-splash"></div>
+        <p class="eyebrow">پلے گروپ سے جماعت اول</p>
+        <h1 class="brand">ننھے ستارے</h1>
+        <p class="brand-en">Nanhe Sitare</p>
+        <p class="tagline"><span dir="rtl">کھیلو · سیکھو · مسکراؤ</span><span dir="ltr">Play · Learn · Smile</span></p>
+        <button class="btn btn-sun btn-xl" id="btn-start" type="button">
+          <span class="ur">شروع کریں</span>
+          <span class="en">Start</span>
+        </button>
+        <p class="splash-note"><span dir="rtl">اکاؤنٹ بنا کر پیش رفت محفوظ کریں</span><span dir="ltr">Create an account to save progress</span></p>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section class="screen" id="screen-auth" data-screen="auth" hidden>
+      <header class="topbar">
+        <button class="icon-btn" id="btn-auth-back" type="button" aria-label="واپس">↩</button>
+        <h2 id="auth-title">اکاؤنٹ<br /><small>Account</small></h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="auth-card" id="auth-card"></div>
+    </section>
+
+    <!-- CHILDREN -->
+    <section class="screen" id="screen-kids" data-screen="kids" hidden>
+      <header class="topbar">
+        <button class="icon-btn" id="btn-kids-back" type="button" aria-label="واپس">↩</button>
+        <h2>بچہ چنیں<br /><small>Choose a child</small></h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="kid-grid" id="kid-grid"></div>
+      <button class="btn btn-leaf btn-xl" id="btn-add-child" type="button">
+        <span class="ur">نیا بچہ شامل کریں</span>
+        <span class="en">Add a child</span>
+      </button>
+      <button class="text-btn" id="btn-logout-kids" type="button"><span dir="rtl">لاگ آؤٹ</span><span dir="ltr">Log out</span></button>
+    </section>
+
+    <!-- CLASS PICK -->
+    <section class="screen" id="screen-class" data-screen="class" hidden>
+      <header class="topbar">
+        <button class="icon-btn" id="btn-back-splash" type="button" aria-label="واپس">↩</button>
+        <h2>اپنی جماعت چنیں<br /><small>Choose your class</small></h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="class-grid" id="class-grid"></div>
+      <p class="hint"><span dir="rtl">بعد میں بھی بدل سکتے ہیں</span><span dir="ltr">You can change this later</span></p>
+    </section>
+
+    <!-- HOME -->
+    <section class="screen" id="screen-home" data-screen="home" hidden>
+      <header class="home-head">
+        <div class="home-brand">
+          <div class="mascot-mini" id="mascot-home"></div>
+          <div>
+            <h2>ننھے ستارے</h2>
+            <p id="home-child-label"></p>
+            <p id="home-class-label">پلے گروپ</p>
+          </div>
+        </div>
+        <div class="home-actions">
+          <div class="star-pill" title="Stars">⭐ <span id="star-count">0</span></div>
+          <button class="icon-btn" id="btn-sound" type="button" aria-label="آواز">🔊</button>
+          <button class="icon-btn" id="btn-parent" type="button" aria-label="والدین">👪</button>
+        </div>
+      </header>
+
+      <div class="lang-row" role="group" aria-label="Language">
+        <button class="chip" data-lang="both" type="button">دونوں · Both</button>
+        <button class="chip" data-lang="ur" type="button">اردو</button>
+        <button class="chip" data-lang="en" type="button">English</button>
+      </div>
+
+      <p class="home-hello" id="home-hello"><span dir="rtl">آج کیا سیکھیں؟</span><span dir="ltr">What shall we learn today?</span></p>
+      <div class="game-grid" id="game-grid"></div>
+      <button class="text-btn" id="btn-change-class" type="button"><span dir="rtl">جماعت بدلیں</span><span dir="ltr">Change class</span></button>
+    </section>
+
+    <!-- GAME -->
+    <section class="screen" id="screen-game" data-screen="game" hidden>
+      <header class="topbar game-top">
+        <button class="icon-btn" id="btn-quit" type="button" aria-label="گھر">🏠</button>
+        <div class="game-meta">
+          <h2 id="game-title">کھیل</h2>
+          <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+          <p class="progress-label" id="progress-label">1 / 5</p>
+        </div>
+        <button class="icon-btn listen-btn" id="btn-listen" type="button" aria-label="سنیں">🔈</button>
+      </header>
+      <div class="game-stage" id="game-stage"></div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="screen" id="screen-result" data-screen="result" hidden>
+      <div class="result-card">
+        <div class="mascot-wrap small" id="mascot-result"></div>
+        <h2 id="result-title">شاباش!</h2>
+        <p id="result-sub">بہت اچھا کام</p>
+        <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+        <p class="result-score" id="result-score">5 / 5</p>
+        <div class="result-actions">
+          <button class="btn btn-leaf" id="btn-again" type="button"><span dir="rtl">پھر کھیلیں</span><span dir="ltr">Play again</span></button>
+          <button class="btn btn-sun" id="btn-home" type="button"><span dir="rtl">باغ</span><span dir="ltr">Garden</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARENT -->
+    <section class="screen" id="screen-parent" data-screen="parent" hidden>
+      <header class="topbar">
+        <button class="icon-btn" id="btn-parent-back" type="button" aria-label="واپس">↩</button>
+        <h2>والدین کا گوشہ<br /><small>Parent corner</small></h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="parent-card" id="parent-card"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="poems-audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
