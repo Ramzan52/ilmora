@@ -369,19 +369,44 @@
 
   const byId = Object.fromEntries(TOPICS.map((item) => [item.id, item]));
 
+  function remember(item) {
+    const index = TOPICS.findIndex((row) => row.id === item.id);
+    if (index >= 0) TOPICS[index] = item;
+    else TOPICS.push(item);
+    byId[item.id] = item;
+  }
+
   window.NanheCatalog = {
     topics: TOPICS,
+    question: Q,
+    teachStep: step,
     has(id) {
       return Boolean(byId[id]);
     },
     game(id) {
       return byId[id] || null;
     },
+    registerMany(items) {
+      (items || []).forEach((item) => {
+        if (item && item.id) remember(item);
+      });
+    },
+    clearCustom() {
+      for (let i = TOPICS.length - 1; i >= 0; i -= 1) {
+        if (TOPICS[i].track === "custom") {
+          delete byId[TOPICS[i].id];
+          TOPICS.splice(i, 1);
+        }
+      }
+    },
     gamesFor(track, classId) {
       return TOPICS.filter((item) => item.track === track && (!classId || item.classId === classId || item.track === "course" || item.track === "olevel" || item.track === "alevel"));
     },
     schoolGames(classId) {
       return TOPICS.filter((item) => item.track === "school" && item.classId === classId);
+    },
+    customGames(classId) {
+      return TOPICS.filter((item) => item.track === "custom" && item.classId === classId);
     },
     trackGames(track) {
       return TOPICS.filter((item) => item.track === track);

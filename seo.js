@@ -1,22 +1,22 @@
 (() => {
   const PAGES = {
     splash: {
-      title: "Nanhe Sitare | Classes, O Level, A Level, Courses and Admission Prep",
-      description: "A parent adds each child with a name and class. Lessons run from Playgroup to Class 10, O Level, A Level, computer courses and admission prep, with a certificate after a topic quiz score of at least 80%.",
+      title: "Ilmora | Classes, O Level, A Level, Courses and Admission Prep",
+      description: "Save a learner with a name and class. Lessons run from Playgroup to Class 10, O Level, A Level, computer courses and admission prep, with a certificate after a topic quiz score of at least 80%.",
       path: "/",
     },
     class: {
-      title: "Choose a Class, Course or Admission Track | Nanhe Sitare",
+      title: "Choose a Class, Course or Admission Track | Ilmora",
       description: "Start Playgroup to Class 10, O Level, A Level, computer courses, or Sharjah Class 2 and Class 5 admission prep from one simple hub.",
       path: "/#/start",
     },
     home: {
-      title: "Today's Lessons | Nanhe Sitare",
+      title: "Today's Lessons | Ilmora",
       description: "Open syllabus topics, learn the lesson in English or Urdu, take the quiz, and download a certificate after scoring at least 80%.",
       path: "/#/lessons",
     },
     admission: {
-      title: "Class 2 and Class 5 Admission Test Prep | Nanhe Sitare",
+      title: "Class 2 and Class 5 Admission Test Prep | Ilmora",
       description: "Prepare for Pakistan Islamia Higher Secondary School Sharjah admission tests for Class 2 and Class 5, Session 2024-25.",
       path: "/#/admission",
     },
@@ -26,33 +26,33 @@
       path: "/#/ask-islam",
     },
     certificate: {
-      title: "Download Your Certificate | Nanhe Sitare",
-      description: "Download a named Nanhe Sitare certificate after scoring at least 80% on a class, course, or admission topic quiz.",
+      title: "Download Your Certificate | Ilmora",
+      description: "Download a named Ilmora certificate after scoring at least 80% on a class, course, or admission topic quiz.",
       path: "/#/certificate",
     },
     result: {
-      title: "Quiz Result | Nanhe Sitare",
+      title: "Quiz Result | Ilmora",
       description: "See the quiz score and download a certificate after scoring at least 80%.",
       path: "/#/result",
     },
     game: {
-      title: "Lesson and Quiz | Nanhe Sitare",
+      title: "Lesson and Quiz | Ilmora",
       description: "Learn the topic in English or Urdu, then take the quiz.",
       path: "/#/lesson",
     },
     auth: {
-      title: "Account | Nanhe Sitare",
+      title: "Account | Ilmora",
       description: "Create an account or continue as a guest to save learning progress.",
       path: "/#/account",
     },
     kids: {
-      title: "Child Profiles | Nanhe Sitare",
-      description: "Add a child with a name and class, including Class 2 or Class 5 admission. Profiles stay saved and open those topics.",
+      title: "Learner Profiles | Ilmora",
+      description: "Add a learner with a name and class, including computer courses, O Level, A Level, admission prep, or a custom class. Profiles stay saved and open those topics.",
       path: "/#/children",
     },
     parent: {
-      title: "Parent Corner | Nanhe Sitare",
-      description: "Review a child profile, switch children, check progress, and open Ask Islam.",
+      title: "Progress | Ilmora",
+      description: "Review a learner profile, check progress, view certificates, and open Ask Islam.",
       path: "/#/parent",
     },
   };
@@ -92,7 +92,7 @@
     schema.textContent = JSON.stringify({
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
-      name: "Nanhe Sitare",
+      name: "Ilmora",
       url: origin + "/",
       description: page.description,
       educationalLevel: ["Playgroup", "Class 10", "O Level", "A Level"],

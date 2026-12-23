@@ -1,15 +1,15 @@
 {
-  "name": "Nanhe Sitare",
-  "short_name": "Nanhe Sitare",
-  "description": "Saved child profiles, classes, O Level, A Level, computer courses, admission prep and certificates.",
+  "name": "Ilmora",
+  "short_name": "Ilmora",
+  "description": "Saved learner profiles, classes, O Level, A Level, computer courses, admission prep and certificates.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#eef8ff",
-  "theme_color": "#1f8a4c",
+  "background_color": "#0b1f1d",
+  "theme_color": "#0f3d3a",
   "lang": "en",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>",
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%230f3d3a'/><path d='M24 54 L40 18 L56 54' fill='none' stroke='%23d4b06a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='40' cy='58' r='5' fill='%237ddec0'/></svg>",
       "sizes": "any",
       "type": "image/svg+xml"
     }

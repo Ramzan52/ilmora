@@ -4,6 +4,7 @@
   const SESSION_KEY = "nanhe-sitare-session-v1";
   const PROFILES_KEY = "nanhe-sitare-profiles-v1";
   const ACTIVE_KEY = "nanhe-sitare-active-profile-v1";
+  const CUSTOM_KEY = "nanhe-sitare-custom-classes-v1";
 
   const CLASSES = [
     { id: "playgroup", ur: "پلے گروپ", en: "Playgroup", age: "3–4 years", emoji: "🧸", rounds: 5 },
@@ -118,6 +119,7 @@
     { id: "data", ur: "ڈیٹا", en: "Data" },
     { id: "cloud", ur: "کلاؤڈ", en: "Cloud" },
     { id: "ai", ur: "اے آئی", en: "AI" },
+    { id: "custom", ur: "آپ کی جماعت", en: "Your class" },
   ];
 
   const COLORS = [
@@ -1864,19 +1866,10 @@
   ];
 
   const MASCOT = `
-    <svg class="mascot-svg" viewBox="0 0 200 200" aria-hidden="true">
-      <ellipse cx="100" cy="178" rx="48" ry="10" fill="rgba(15,92,50,0.18)"/>
-      <circle cx="100" cy="108" r="62" fill="#ffcc4d" stroke="#f0b429" stroke-width="4"/>
-      <polygon points="100,16 113,48 146,48 120,68 130,100 100,80 70,100 80,68 54,48 87,48" fill="#ffe08a" stroke="#e0a100" stroke-width="3"/>
-      <circle cx="78" cy="104" r="11" fill="#1c3328" class="blink"/>
-      <circle cx="122" cy="104" r="11" fill="#1c3328" class="blink"/>
-      <circle cx="82" cy="100" r="3.4" fill="#fff"/>
-      <circle cx="126" cy="100" r="3.4" fill="#fff"/>
-      <ellipse cx="68" cy="122" rx="11" ry="7" fill="#ff8f8f"/>
-      <ellipse cx="132" cy="122" rx="11" ry="7" fill="#ff8f8f"/>
-      <path d="M80 132 Q100 150 120 132" fill="none" stroke="#b85a1a" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M56 150 Q100 178 144 150" fill="#1f8a4c"/>
-      <circle cx="100" cy="158" r="8" fill="#ffe08a" stroke="#e0a100" stroke-width="2"/>
+    <svg class="brand-mark" viewBox="0 0 80 80" aria-hidden="true">
+      <rect width="80" height="80" rx="20" fill="#0f3d3a"/>
+      <path d="M24 54 L40 18 L56 54" fill="none" stroke="#d4b06a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="40" cy="58" r="5" fill="#7ddec0"/>
     </svg>`;
 
   const FLAG_SVG = `
@@ -1917,6 +1910,8 @@
   let askFrom = "splash";
   let pendingCertificate = null;
   let hubQuery = "";
+  let certFrom = "result";
+  let parentFrom = "home";
 
   const $ = (id) => document.getElementById(id);
 
@@ -2022,6 +2017,171 @@
 
   function classById(id) {
     return CLASSES.find((item) => item.id === id) || CLASSES[0];
+  }
+
+  const CUSTOM_STOP = new Set(
+    "the a an and or of to in on for with from is are was were be this that these those your you they their them into about after before then than also only just more most some any each other such will can should lesson topic class syllabus".split(" ")
+  );
+  const CUSTOM_EMOJIS = ["📘", "📗", "📙", "📕", "📒", "✏️", "🧠", "📝", "🔤", "🔢", "🔬", "🌍"];
+  const CUSTOM_TINTS = ["#dcecff", "#fff0c2", "#ffe8d6", "#d9f5ea", "#e7f8ea", "#f3e8ff", "#ffe0ea", "#d9f3ff"];
+  const CUSTOM_FILLERS = ["poetry", "cooking", "driving", "painting", "music notes", "sports rules", "weather maps", "shop prices"];
+
+  function loadCustomClasses() {
+    try {
+      const list = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]");
+      return Array.isArray(list) ? list.filter((item) => item && item.id && item.name && item.syllabus) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCustomClasses(list) {
+    try {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+    } catch {
+      toast("Could not save the custom class on this device.");
+    }
+  }
+
+  function customClassById(id) {
+    return loadCustomClasses().find((item) => item.id === id) || null;
+  }
+
+  function parseSyllabus(text) {
+    const raw = String(text || "").trim();
+    if (!raw) return [];
+    let lines = raw
+      .split(/\r?\n/)
+      .map((line) => line.replace(/^[\s\-\*\u2022\d\.\)\:]+/, "").trim())
+      .filter(Boolean);
+    if (lines.length === 1) {
+      const parts = lines[0]
+        .split(/\s*[;•]\s*|,\s+(?=[A-Z])/)
+        .map((part) => part.trim())
+        .filter((part) => part.length > 2);
+      if (parts.length > 1) lines = parts;
+      else {
+        const sentences = lines[0]
+          .split(/(?<=[.!?])\s+/)
+          .map((part) => part.trim())
+          .filter((part) => part.length > 8);
+        if (sentences.length > 1) lines = sentences;
+      }
+    }
+    return lines.slice(0, 16).map((line) => {
+      const match = line.match(/^([^:]{2,48}):\s*(.+)$/);
+      if (match) return { title: match[1].trim(), body: match[2].trim() };
+      const title = line.length > 52 ? `${line.slice(0, 49).trim()}…` : line;
+      return { title, body: line };
+    });
+  }
+
+  function customWords(text) {
+    const seen = new Set();
+    const words = [];
+    String(text || "")
+      .replace(/[^A-Za-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .forEach((word) => {
+        const key = word.toLowerCase();
+        if (key.length > 3 && !CUSTOM_STOP.has(key) && !seen.has(key)) {
+          seen.add(key);
+          words.push(word);
+        }
+      });
+    return words;
+  }
+
+  function uniqueList(list) {
+    return [...new Set(list.filter(Boolean))];
+  }
+
+  function pickWrong(pool, answer, count = 3) {
+    const wrong = uniqueList(pool).filter((item) => String(item).toLowerCase() !== String(answer).toLowerCase());
+    CUSTOM_FILLERS.forEach((item) => {
+      if (wrong.length < count && item.toLowerCase() !== String(answer).toLowerCase() && !wrong.includes(item)) wrong.push(item);
+    });
+    return wrong.slice(0, count);
+  }
+
+  function makeCustomQuestion(prompt, answer, wrong) {
+    if (window.NanheCatalog?.question) return window.NanheCatalog.question(prompt, answer, wrong);
+    const options = [answer, ...wrong].map((text, i) => ({ id: "c" + i, ur: String(text), en: String(text) }));
+    return { promptEn: prompt, promptUr: prompt, visual: { type: "emoji", value: "📘" }, answerId: "c0", options };
+  }
+
+  function buildCustomQuiz(className, topic, allTopics) {
+    const otherTitles = allTopics.filter((item) => item.title !== topic.title).map((item) => item.title);
+    const otherBodies = allTopics.filter((item) => item.title !== topic.title).map((item) => item.body);
+    const words = uniqueList(customWords(`${topic.title} ${topic.body}`));
+    const otherWords = uniqueList(allTopics.filter((item) => item.title !== topic.title).flatMap((item) => customWords(`${item.title} ${item.body}`)));
+    const keyWord = words[0] || topic.title;
+    const secondWord = words[1] || words[0] || topic.title;
+    const sentence = topic.body.split(/(?<=[.!?])\s+/)[0] || topic.body;
+    const quiz = [
+      makeCustomQuestion("This lesson is about", topic.title, pickWrong(otherTitles.concat(CUSTOM_FILLERS), topic.title)),
+      makeCustomQuestion("This class is called", className, pickWrong(["Class 2 Admission", "Computer Courses", "O Level", "Playgroup"], className)),
+      makeCustomQuestion("Which statement matches this lesson?", sentence, pickWrong(otherBodies.concat(["This lesson is about cooking.", "This lesson is about driving.", "This lesson is about painting."]), sentence)),
+      makeCustomQuestion("Which idea belongs to this syllabus topic?", keyWord, pickWrong(otherWords.concat(CUSTOM_FILLERS), keyWord)),
+      makeCustomQuestion("A learner should study this topic by", "reading the lesson, then taking the quiz", ["skipping the lesson", "guessing every answer", "closing the app"]),
+      makeCustomQuestion(`Which word is part of ${topic.title}?`, secondWord, pickWrong(otherWords.concat(CUSTOM_FILLERS), secondWord)),
+      makeCustomQuestion("The topic you just learned is", topic.title, pickWrong(otherTitles.concat(CUSTOM_FILLERS), topic.title)),
+      makeCustomQuestion("After the lesson, the quiz checks", "the same syllabus idea", ["a random song", "a cooking recipe", "a driving test"]),
+    ];
+    words.slice(2, 4).forEach((word) => {
+      quiz.push(makeCustomQuestion(`Which term is taught in ${topic.title}?`, word, pickWrong(otherWords.concat(CUSTOM_FILLERS), word)));
+    });
+    return quiz.slice(0, 8);
+  }
+
+  function buildCustomTopics(custom) {
+    const parsed = parseSyllabus(custom.syllabus);
+    const units = parsed.length ? parsed : [{ title: custom.name, body: custom.syllabus }];
+    return units.map((unit, index) => {
+      const id = `${custom.id}_t${index + 1}`;
+      const teach = [
+        ["What this topic covers", "یہ موضوع کیا پڑھاتا ہے", unit.body, unit.body, `${custom.name} includes ${unit.title}.`, `${custom.name} میں ${unit.title} شامل ہے۔`],
+        ["Key points", "اہم نکات", unit.body, unit.body, `Say the main idea of ${unit.title} in your own words.`, `${unit.title} کا مرکزی خیال اپنے الفاظ میں کہیں۔`],
+        ["How to prepare", "تیاری کیسے کریں", "Read the syllabus point carefully. Repeat the key words. Then answer the quiz from this same lesson.", "نصاب کا نکتہ غور سے پڑھیں۔ اہم الفاظ دہرائیں۔ پھر اسی سبق سے کوئز دیں۔", "Learn first, then check.", "پہلے سیکھیں، پھر جانچیں۔"],
+        ["Recap", "خلاصہ", `Finish ${unit.title}, then take the quiz. A certificate is available after a score of at least 80%.`, `${unit.title} مکمل کریں، پھر کوئز دیں۔ کم از کم ۸۰٪ کے بعد سرٹیفکیٹ مل سکتا ہے۔`, unit.title, unit.title],
+      ];
+      return {
+        id,
+        track: "custom",
+        classId: custom.id,
+        group: "custom",
+        en: unit.title,
+        ur: unit.title,
+        emoji: CUSTOM_EMOJIS[index % CUSTOM_EMOJIS.length],
+        min: 0,
+        tint: CUSTOM_TINTS[index % CUSTOM_TINTS.length],
+        cls: custom.id,
+        teach,
+        quiz: buildCustomQuiz(custom.name, unit, units),
+      };
+    });
+  }
+
+  function registerCustomCatalog() {
+    if (!window.NanheCatalog) return;
+    window.NanheCatalog.clearCustom();
+    loadCustomClasses().forEach((custom) => {
+      window.NanheCatalog.registerMany(buildCustomTopics(custom));
+    });
+  }
+
+  function createCustomClass(name, syllabus) {
+    const custom = {
+      id: `custom_${makeId()}`,
+      name: name.trim(),
+      syllabus: syllabus.trim(),
+      createdAt: Date.now(),
+    };
+    const list = loadCustomClasses();
+    list.push(custom);
+    saveCustomClasses(list);
+    registerCustomCatalog();
+    return custom;
   }
 
   function childToState(child) {
@@ -2190,6 +2350,17 @@
         rounds: 8,
       };
     }
+    if (track === "custom") {
+      const custom = customClassById(state.classId);
+      return {
+        id: custom?.id || state.classId || "custom",
+        ur: custom?.name || "Custom class",
+        en: custom?.name || "Custom class",
+        age: "Parent syllabus",
+        emoji: "📘",
+        rounds: 8,
+      };
+    }
     return CLASSES[classIndex()] || CLASSES[0];
   }
 
@@ -2237,6 +2408,9 @@
     if (track === "olevel" || track === "alevel" || track === "course") {
       return window.NanheCatalog ? window.NanheCatalog.trackGames(track) : [];
     }
+    if (track === "custom") {
+      return window.NanheCatalog ? window.NanheCatalog.customGames(state.classId) : [];
+    }
     if (classIndex() >= 8) {
       return window.NanheCatalog ? window.NanheCatalog.schoolGames(state.classId) : [];
     }
@@ -2274,16 +2448,16 @@
     window.NanheAskIslam?.showChrome(name === "ask");
     const extra = {};
     if (name === "home") {
-      extra.title = `${currentClass().en} lessons | Nanhe Sitare`;
+      extra.title = `${currentClass().en} lessons | Ilmora`;
       extra.description = `Learn ${currentClass().en} syllabus topics, take the quiz, and download a completion certificate.`;
-      extra.path = `/#/${currentTrack() === "school" ? "class/" + state.classId : currentTrack() === "course" ? "courses" : currentTrack() === "admission" ? "admission/" + state.classId : currentTrack()}`;
+      extra.path = `/#/${currentTrack() === "school" ? "class/" + state.classId : currentTrack() === "course" ? "courses" : currentTrack() === "admission" ? "admission/" + state.classId : currentTrack() === "custom" ? "custom/" + state.classId : currentTrack()}`;
     }
     if (name === "admission") extra.path = `/#/admission/${admissionClassId}`;
     window.NanheSEO?.apply(name, extra);
     const hashMap = {
       splash: "",
       class: "#/start",
-      home: currentTrack() === "school" ? `#/class/${state.classId}` : currentTrack() === "course" ? "#/courses" : currentTrack() === "admission" ? `#/admission/${state.classId}` : `#/${currentTrack()}`,
+      home: currentTrack() === "school" ? `#/class/${state.classId}` : currentTrack() === "course" ? "#/courses" : currentTrack() === "admission" ? `#/admission/${state.classId}` : currentTrack() === "custom" ? `#/custom/${state.classId}` : `#/${currentTrack()}`,
       admission: `#/admission/${admissionClassId}`,
       ask: "#/ask-islam",
       certificate: "#/certificate",
@@ -2295,6 +2469,25 @@
     };
     if (history.replaceState) history.replaceState(null, "", hashMap[name] || location.pathname);
     window.scrollTo(0, 0);
+    const active = document.querySelector(`.screen[data-screen="${name}"]`);
+    if (active) {
+      active.classList.remove("screen-enter");
+      void active.offsetWidth;
+      active.classList.add("screen-enter");
+      requestAnimationFrame(() => staggerMotion(active));
+    }
+  }
+
+  function staggerMotion(root) {
+    const nodes = (root || document).querySelectorAll(
+      ".kid-card, .game-card, .class-card, .track-card, .class-chip, .hub-section, .opt, .teach-step, .lesson-card, .cert-item, .stat"
+    );
+    nodes.forEach((el, i) => {
+      el.style.setProperty("--stagger", `${Math.min(i, 16) * 45}ms`);
+      el.classList.remove("motion-in");
+      void el.offsetWidth;
+      el.classList.add("motion-in");
+    });
   }
 
   function applyLang() {
@@ -4731,12 +4924,35 @@
   function startTrack(track) {
     if (classPickMode === "new-child" && track === "school") return;
     state.track = track;
-    if (track === "olevel") state.classId = state.classId || "class9";
-    if (track === "alevel") state.classId = state.classId || "class10";
+    if (track === "olevel") state.classId = "olevel";
+    if (track === "alevel") state.classId = "alevel";
+    if (track === "course") state.classId = "courses";
     classPickedThisOpen = true;
     save();
     renderHome();
     show("home");
+  }
+
+  function startCustomClass(classId) {
+    state.track = "custom";
+    state.classId = classId;
+    classPickedThisOpen = true;
+    save();
+    renderHome();
+    show("home");
+  }
+
+  function openParentProgress(from) {
+    parentFrom = from || "home";
+    renderParent();
+    show("parent");
+  }
+
+  function openCertificates(from) {
+    certFrom = from || "home";
+    pendingCertificate = from === "result" ? pendingCertificate : null;
+    renderCertificate();
+    show("certificate");
   }
 
   function classCard(c, i) {
@@ -4814,6 +5030,22 @@
           : ""
       }
       ${
+        loadCustomClasses().filter((item) => !q || `${item.name} ${item.syllabus}`.toLowerCase().includes(q)).length
+          ? `<section class="hub-section">
+              <h3>Your own classes</h3>
+              ${loadCustomClasses()
+                .filter((item) => !q || `${item.name} ${item.syllabus}`.toLowerCase().includes(q))
+                .map(
+                  (item) => `<button class="track-card" type="button" data-custom="${escapeHtml(item.id)}">
+                    <span class="emoji">📘</span>
+                    <span><h3>${escapeHtml(item.name)}</h3><p>Parent syllabus · teach first, then quiz</p></span>
+                  </button>`
+                )
+                .join("")}
+            </section>`
+          : ""
+      }
+      ${
         !q || q.includes("admission") || q.includes("class 2") || q.includes("class 5") || q.includes("sharjah")
           ? `<section class="hub-section admission-pick">
               <h3>Admission Test Prep</h3>
@@ -4858,6 +5090,12 @@
         startTrack(btn.dataset.track);
       });
     });
+    host.querySelectorAll("[data-custom]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        beep("tap");
+        startCustomClass(btn.dataset.custom);
+      });
+    });
     host.querySelectorAll("[data-admission]").forEach((btn) => {
       btn.addEventListener("click", () => {
         beep("tap");
@@ -4871,6 +5109,9 @@
         if (track === "school") {
           state.classId = btn.dataset.topicClass;
           state.track = "school";
+        } else if (track === "custom") {
+          state.track = "custom";
+          state.classId = btn.dataset.topicClass;
         } else {
           state.track = track;
         }
@@ -4887,10 +5128,9 @@
     });
     $("btn-open-certs")?.addEventListener("click", () => {
       beep("tap");
-      pendingCertificate = null;
-      renderCertificate();
-      show("certificate");
+      openCertificates("class");
     });
+    staggerMotion(host);
   }
 
   function renderCertificate() {
@@ -4927,7 +5167,7 @@
               </article>`
             )
             .join("")
-        : `<p class="hint">Score at least 80% on a topic quiz to earn a certificate for this child.</p>`;
+        : `<p class="hint">Score at least 80% on a topic quiz to earn a certificate for this learner.</p>`;
       box.querySelectorAll("[data-cert]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const record = list.find((item) => item.id === btn.dataset.cert);
@@ -5022,6 +5262,7 @@
       });
     });
     applyLang();
+    staggerMotion($("screen-home"));
   }
 
   function renderAdmission() {
@@ -5040,7 +5281,11 @@
                 <h3>${escapeHtml(currentClass().en)}</h3>
                 <p>These topics stay with this profile.</p>
               </div>
-              <button class="btn btn-sun" id="btn-switch-admission" type="button">Switch child</button>
+              <div class="kid-tools">
+                <button class="btn btn-leaf" id="btn-admission-progress" type="button">Progress</button>
+                <button class="btn btn-sun" id="btn-admission-certs" type="button">Certificates</button>
+                <button class="btn btn-sun" id="btn-switch-admission" type="button">Switch learner</button>
+              </div>
             </div>`
           : `<div class="admission-switch">
               <button class="btn btn-sun${admissionClassId === "class2" ? " active" : ""}" type="button" data-admission="class2">Class 2</button>
@@ -5084,6 +5329,14 @@
       renderKids();
       show("kids");
     });
+    $("btn-admission-progress")?.addEventListener("click", () => {
+      beep("tap");
+      openParentProgress("admission");
+    });
+    $("btn-admission-certs")?.addEventListener("click", () => {
+      beep("tap");
+      openCertificates("admission");
+    });
     body.querySelectorAll("[data-admission]").forEach((btn) => {
       btn.addEventListener("click", () => {
         beep("tap");
@@ -5100,34 +5353,38 @@
     applyLang();
   }
 
+  function profileCertificates() {
+    const profileId = currentChild()?.id || "";
+    return (window.NanheCertificates?.list() || []).filter((item) => {
+      if (item.profileId) return item.profileId === profileId;
+      return !state.childName || item.name === state.childName;
+    });
+  }
+
   function renderParent() {
     if (refreshDaily()) save();
     const cls = currentClass();
     const rows = unlockedGames()
-      .concat(allAdmissionGames())
+      .concat(currentTrack() === "admission" ? allAdmissionGames() : [])
       .map((g) => {
         const plays = state.plays[g.id] || 0;
         const best = state.best[g.id] || 0;
         return `<li><b>${isUrduModule(g) ? g.ur : g.en}</b><span>${plays} plays · best ${best}</span></li>`;
       })
       .join("");
+    const certs = profileCertificates();
     $("parent-card").innerHTML = `
       <div class="stat-row">
         <div class="stat"><b>${state.stars}</b><span>Total stars</span></div>
-        <div class="stat"><b>${cls.en}</b><span>Class</span></div>
+        <div class="stat"><b>${escapeHtml(cls.en)}</b><span>Class</span></div>
         <div class="stat"><b>${state.dailyStars || 0}</b><span>Stars today</span></div>
         <div class="stat"><b>${state.streak || 0}</b><span>Day streak</span></div>
       </div>
-      <h3>Child profile</h3>
-      <p>${state.childName ? `<b>${escapeHtml(state.childName)}</b> · ${escapeHtml(cls.en)}` : "No child selected."}</p>
+      <h3>Learner profile</h3>
+      <p>${state.childName ? `<b>${escapeHtml(state.childName)}</b> · ${escapeHtml(cls.en)}` : "No learner selected."}</p>
       <p>Profiles, class, stars, and best scores stay saved on this device after the app is closed.</p>
-      <h3>Ask Islam</h3>
-      <p>This parent section is for Islamic questions. It is not shown on the child screens.</p>
-      <button class="btn btn-leaf" id="btn-ask-parent" type="button">Open Ask Islam</button>
-      <h3>About this game</h3>
-      <p>Nanhe Sitare covers Playgroup to Class 10, Cambridge O Level and A Level, computer and AI courses, and Class 2 and Class 5 admission prep. Each topic is taught first, then quizzed. A named certificate is issued after a topic quiz score of at least 80%. Use Sound on or Sound off to control audio.</p>
       <h3>Progress</h3>
-      <ul>${rows}</ul>
+      <ul>${rows || "<li>No topics yet.</li>"}</ul>
       <h3>Needs practice</h3>
       <p>${
         unlockedGames()
@@ -5135,16 +5392,42 @@
           .sort((a, b) => (state.plays[a.id] || 0) - (state.plays[b.id] || 0) || (state.best[a.id] || 0) - (state.best[b.id] || 0))
           .slice(0, 3)
           .map((g) => (isUrduModule(g) ? g.ur : g.en))
-          .join(", ")
+          .join(", ") || "Open a topic to start tracking practice."
       }</p>
+      <h3>Certificates</h3>
+      <div class="parent-cert-list">
+        ${
+          certs.length
+            ? certs
+                .map(
+                  (item) => `<article class="cert-item">
+                    <div>
+                      <h3>${escapeHtml(item.topic)}</h3>
+                      <p>${escapeHtml(item.name)} · ${escapeHtml(item.track)} · ${escapeHtml(item.date)}</p>
+                    </div>
+                    <button class="btn btn-leaf" type="button" data-parent-cert="${escapeHtml(item.id)}">Download</button>
+                  </article>`
+                )
+                .join("")
+            : `<p class="hint">Score at least 80% on a topic quiz to earn a certificate for this learner.</p>`
+        }
+      </div>
+      <button class="btn btn-sun" id="btn-parent-certs" type="button">Open certificates</button>
+      <h3>Ask Islam</h3>
+      <p>Ask Islamic questions with ayat, hadith and fatwa. This family section stays off the lesson screens.</p>
+      <button class="btn btn-leaf" id="btn-ask-parent" type="button">Open Ask Islam</button>
+      <h3>Your own class</h3>
+      <p>Add a named class and syllabus from the learner profile form. Each syllabus topic becomes a lesson and quiz.</p>
+      <h3>About Ilmora</h3>
+      <p>Ilmora covers Playgroup to Class 10, Cambridge O Level and A Level, computer and AI courses, Class 2 and Class 5 admission prep, and custom classes. Each topic is taught first, then quizzed. A named certificate is issued after a topic quiz score of at least 80%.</p>
       <div class="auth-actions">
-        <button class="btn btn-leaf" id="btn-switch-child" type="button">Switch child</button>
-        <button class="btn btn-sun" id="btn-add-child-parent" type="button">Add another child</button>
-        <button class="btn btn-coral" id="btn-reset" type="button">Reset this child progress</button>
+        <button class="btn btn-leaf" id="btn-switch-child" type="button">Switch learner</button>
+        <button class="btn btn-sun" id="btn-add-child-parent" type="button">Add another learner</button>
+        <button class="btn btn-coral" id="btn-reset" type="button">Reset this learner progress</button>
       </div>
     `;
     $("btn-reset").addEventListener("click", () => {
-      if (confirm("Reset progress for this child?")) {
+      if (confirm("Reset progress for this learner?")) {
         const keep = { classId: state.classId, track: state.track, lang: state.lang, sound: state.sound, childName: state.childName };
         state = { ...defaultState(), ...keep };
         save();
@@ -5163,6 +5446,16 @@
     $("btn-ask-parent")?.addEventListener("click", () => {
       beep("tap");
       openAskIslam("parent");
+    });
+    $("btn-parent-certs")?.addEventListener("click", () => {
+      beep("tap");
+      openCertificates("parent");
+    });
+    $("parent-card").querySelectorAll("[data-parent-cert]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const record = certs.find((item) => item.id === btn.dataset.parentCert);
+        if (record) window.NanheCertificates.download(record);
+      });
     });
   }
 
@@ -5199,7 +5492,7 @@
       title.textContent = "Create account";
       card.innerHTML = `
         <h3>Family account</h3>
-        <p class="auth-lead"><span dir="ltr">A parent creates the account, then adds the child.</span></p>
+        <p class="auth-lead"><span dir="ltr">Create the account, then add a learner profile.</span></p>
         <form class="auth-form" id="signup-form">
           <div class="field">
             <label>Username, 3 to 20 letters or numbers</label>
@@ -5210,7 +5503,7 @@
             <input id="signup-pass" name="password" type="password" autocomplete="new-password" maxlength="40" />
           </div>
           <div class="field">
-            <label>Child name</label>
+            <label>Learner name</label>
             <input id="signup-child" name="child" maxlength="20" dir="auto" />
           </div>
           <p class="auth-error" id="auth-error"></p>
@@ -5225,13 +5518,13 @@
       return;
     }
     if (view === "add-child") {
-      title.textContent = "Add a child";
+      title.textContent = "Add a learner";
       card.innerHTML = `
-        <h3>Child name</h3>
-        <p class="auth-lead"><span dir="ltr">Each child keeps separate saved progress.</span></p>
+        <h3>Learner name</h3>
+        <p class="auth-lead"><span dir="ltr">Each learner keeps separate saved progress.</span></p>
         <form class="auth-form" id="child-form">
           <div class="field">
-            <label>Child name</label>
+            <label>Learner name</label>
             <input id="new-child-name" maxlength="20" dir="auto" />
           </div>
           <p class="auth-error" id="auth-error"></p>
@@ -5244,7 +5537,7 @@
         event.preventDefault();
         const name = $("new-child-name").value.trim();
         if (name.length < 1) {
-          showAuthError("Write the child name.");
+          showAuthError("Write the learner name.");
           return;
         }
         pendingChildName = name;
@@ -5274,6 +5567,7 @@
     if (child.track === "alevel") return "A Level";
     if (child.track === "course") return "Computer Courses";
     if (child.track === "admission") return child.classId === "class5" ? "Class 5 Admission" : "Class 2 Admission";
+    if (child.track === "custom") return customClassById(child.classId)?.name || "Custom class";
     return classById(child.classId).en;
   }
 
@@ -5282,6 +5576,7 @@
     if (child.track === "olevel") return "🎓";
     if (child.track === "alevel") return "🏛️";
     if (child.track === "course") return "💻";
+    if (child.track === "custom") return "📘";
     return classById(child.classId).emoji;
   }
 
@@ -5304,9 +5599,10 @@
       { title: "Middle and matric", ids: ["class6", "class7", "class8", "class9", "class10"] },
     ];
     const chip = (id, emoji, label) =>
-      `<button class="class-chip${pendingProfileClass === id ? " selected" : ""}" type="button" data-profile-class="${id}">
-        <span>${emoji} ${label}</span>
+      `<button class="class-chip${pendingProfileClass === id ? " selected" : ""}" type="button" data-profile-class="${escapeHtml(id)}">
+        <span>${emoji} ${escapeHtml(label)}</span>
       </button>`;
+    const custom = loadCustomClasses();
     host.innerHTML = `
       ${groups
         .map(
@@ -5318,11 +5614,34 @@
           </div>`
         )
         .join("")}
+      <div class="chip-group">
+        <p class="chip-group-title">Computer and IT courses</p>
+        <div class="class-chip-grid">
+          ${chip("courses", "💻", "Computer Courses")}
+        </div>
+      </div>
+      <div class="chip-group">
+        <p class="chip-group-title">Cambridge</p>
+        <div class="class-chip-grid">
+          ${chip("olevel", "🎓", "O Level")}
+          ${chip("alevel", "🏛️", "A Level")}
+        </div>
+      </div>
       <div class="chip-group admission-chip-group">
         <p class="chip-group-title">Admission prep</p>
         <div class="class-chip-grid">
           ${chip("admission2", "📝", "Class 2 Admission")}
           ${chip("admission5", "🎓", "Class 5 Admission")}
+        </div>
+      </div>
+      <div class="chip-group">
+        <p class="chip-group-title">Your own class</p>
+        <div class="class-chip-grid">
+          ${
+            custom.length
+              ? custom.map((item) => chip(item.id, "📘", item.name)).join("")
+              : `<p class="hint">No custom class yet. Create one below.</p>`
+          }
         </div>
       </div>
     `;
@@ -5332,6 +5651,29 @@
         renderProfileClasses();
       });
     });
+  }
+
+  function submitCustomClass() {
+    const name = ($("custom-class-name")?.value || "").trim();
+    const syllabus = ($("custom-class-syllabus")?.value || "").trim();
+    const error = $("custom-class-error");
+    if (name.length < 3) {
+      if (error) error.textContent = "Write a class name with at least 3 letters.";
+      $("custom-class-name")?.focus();
+      return;
+    }
+    if (syllabus.length < 20 || !parseSyllabus(syllabus).length) {
+      if (error) error.textContent = "Add a syllabus with the topics this class should teach.";
+      $("custom-class-syllabus")?.focus();
+      return;
+    }
+    if (error) error.textContent = "";
+    const custom = createCustomClass(name, syllabus);
+    pendingProfileClass = custom.id;
+    if ($("custom-class-name")) $("custom-class-name").value = "";
+    if ($("custom-class-syllabus")) $("custom-class-syllabus").value = "";
+    renderProfileClasses();
+    toast(`${custom.name} is ready. Save the learner profile to open it.`);
   }
 
   function showProfileForm(force) {
@@ -5345,8 +5687,10 @@
     if (grid) grid.hidden = adding && !profiles.length;
     if (addBtn) addBtn.hidden = adding;
     if (hint) hint.hidden = adding;
-    if ($("kids-title")) $("kids-title").textContent = adding ? "Add a child" : "Choose a child";
-    if ($("kids-hero-title")) $("kids-hero-title").textContent = adding ? "Add a child" : "Choose a child";
+    const strip = document.querySelector(".parent-strip");
+    if (strip) strip.hidden = adding && !profiles.length;
+    if ($("kids-title")) $("kids-title").textContent = adding ? "Add a learner" : "Choose a learner";
+    if ($("kids-hero-title")) $("kids-hero-title").textContent = adding ? "Add a learner" : "Choose a learner";
     if (adding) {
       pendingProfileClass = pendingProfileClass || "";
       renderProfileClasses();
@@ -5360,19 +5704,32 @@
     if (!grid) return;
     grid.innerHTML = profiles
       .map((child) => {
-        return `<button class="kid-card" type="button" data-child="${escapeHtml(child.id)}">
-          <span class="kid-avatar">${escapeHtml(profileInitials(child.name))}</span>
-          <span class="emoji">${profileEmoji(child)}</span>
-          <h3>${escapeHtml(child.name)}</h3>
-          <p>${escapeHtml(profileTrackLabel(child))} · ⭐ ${child.stars || 0}</p>
-          <span class="kid-open">Open topics</span>
-        </button>`;
+        return `<article class="kid-card">
+          <button class="kid-open-btn" type="button" data-child="${escapeHtml(child.id)}">
+            <span class="kid-avatar">${escapeHtml(profileInitials(child.name))}</span>
+            <span class="emoji">${profileEmoji(child)}</span>
+            <h3>${escapeHtml(child.name)}</h3>
+            <p>${escapeHtml(profileTrackLabel(child))} · ⭐ ${child.stars || 0}</p>
+            <span class="kid-open">Open topics</span>
+          </button>
+          <div class="kid-tools">
+            <button class="btn btn-leaf" type="button" data-progress="${escapeHtml(child.id)}">Progress</button>
+            <button class="btn btn-sun" type="button" data-certs="${escapeHtml(child.id)}">Certificates</button>
+          </div>
+        </article>`;
       })
       .join("");
     grid.querySelectorAll("[data-child]").forEach((btn) => {
       btn.addEventListener("click", () => selectChild(btn.dataset.child));
     });
+    grid.querySelectorAll("[data-progress]").forEach((btn) => {
+      btn.addEventListener("click", () => openChildTools(btn.dataset.progress, "progress"));
+    });
+    grid.querySelectorAll("[data-certs]").forEach((btn) => {
+      btn.addEventListener("click", () => openChildTools(btn.dataset.certs, "certs"));
+    });
     showProfileForm(adding || !profiles.length);
+    staggerMotion($("screen-kids"));
   }
 
   function submitProfileForm(event) {
@@ -5380,12 +5737,12 @@
     const name = ($("profile-name")?.value || "").trim();
     const error = $("profile-error");
     if (name.length < 1) {
-      if (error) error.textContent = "Write the child name.";
+      if (error) error.textContent = "Write the learner name.";
       $("profile-name")?.focus();
       return;
     }
     if (!pendingProfileClass) {
-      if (error) error.textContent = "Choose a class or admission track.";
+      if (error) error.textContent = "Choose a class, course, admission track, or your own class.";
       return;
     }
     if (error) error.textContent = "";
@@ -5414,7 +5771,7 @@
       return;
     }
     if (!childName) {
-      showAuthError("Write the child name.");
+      showAuthError("Write the learner name.");
       return;
     }
     const data = loadAccounts();
@@ -5465,12 +5822,26 @@
   function createChildProfile(name, classId) {
     const profiles = loadProfiles();
     const admission = classId === "admission2" || classId === "admission5";
-    const savedClassId = admission ? (classId === "admission5" ? "class5" : "class2") : classId;
+    const custom = String(classId || "").startsWith("custom_");
+    let track = "school";
+    let savedClassId = classId;
+    if (admission) {
+      track = "admission";
+      savedClassId = classId === "admission5" ? "class5" : "class2";
+    } else if (classId === "courses") {
+      track = "course";
+      savedClassId = "courses";
+    } else if (classId === "olevel" || classId === "alevel") {
+      track = classId;
+      savedClassId = classId;
+    } else if (custom) {
+      track = "custom";
+    }
     const child = {
       id: makeId(),
       name,
       classId: savedClassId,
-      track: admission ? "admission" : "school",
+      track,
       lang: "en",
       sound: true,
       stars: 0,
@@ -5502,14 +5873,20 @@
     show("class");
   }
 
-  function selectChild(childId) {
+  function activateChild(childId) {
     const child = loadProfiles().find((item) => item.id === childId);
-    if (!child) return;
+    if (!child) return null;
     save();
     setActiveProfile(childId);
     state = childToState(child);
     applyLang();
     classPickedThisOpen = true;
+    return child;
+  }
+
+  function selectChild(childId) {
+    const child = activateChild(childId);
+    if (!child) return;
     beep("tap");
     if (currentTrack() === "admission") {
       openAdmission(state.classId === "class5" ? "class5" : "class2");
@@ -5517,6 +5894,17 @@
     }
     renderHome();
     show("home");
+  }
+
+  function openChildTools(childId, tool) {
+    const child = activateChild(childId);
+    if (!child) return;
+    beep("tap");
+    if (tool === "certs") {
+      openCertificates("kids");
+      return;
+    }
+    openParentProgress("kids");
   }
 
   function logoutAccount() {
@@ -5543,10 +5931,12 @@
 
   function addSparkles() {
     const box = $("sparkles");
-    box.innerHTML = Array.from({ length: 12 }, (_, i) => {
-      const top = 8 + Math.random() * 40;
+    if (!box) return;
+    box.innerHTML = Array.from({ length: 18 }, (_, i) => {
+      const top = Math.random() * 100;
       const left = Math.random() * 100;
-      return `<span class="spark" style="top:${top}%;left:${left}%;animation-delay:${i * 0.2}s">✨</span>`;
+      const size = 3 + Math.random() * 5;
+      return `<span class="spark" style="top:${top}%;left:${left}%;width:${size}px;height:${size}px;animation-delay:${i * 0.18}s"></span>`;
     }).join("");
   }
 
@@ -5652,13 +6042,22 @@
     });
     $("btn-certificate")?.addEventListener("click", () => {
       beep("tap");
+      certFrom = "result";
       renderCertificate();
       show("certificate");
     });
     $("btn-cert-back")?.addEventListener("click", () => {
       beep("tap");
-      if (pendingCertificate) show("result");
-      else if (currentChild()) {
+      if (pendingCertificate && certFrom === "result") show("result");
+      else if (certFrom === "parent") {
+        renderParent();
+        show("parent");
+      } else if (certFrom === "kids") {
+        renderKids();
+        show("kids");
+      } else if (certFrom === "admission" || currentTrack() === "admission") {
+        openAdmission(state.classId === "class5" ? "class5" : "class2");
+      } else if (currentChild()) {
         goHome();
       } else {
         renderKids();
@@ -5669,7 +6068,7 @@
     $("btn-cert-download")?.addEventListener("click", () => {
       const name = (state.childName || currentChild()?.name || $("cert-name")?.value || "").trim();
       if (!name) {
-        toast("Save a child profile name before downloading a certificate.");
+        toast("Save a learner profile name before downloading a certificate.");
         return;
       }
       if ($("cert-name")) $("cert-name").value = name;
@@ -5688,10 +6087,6 @@
       if (askFrom === "parent") {
         renderParent();
         show("parent");
-        return;
-      }
-      if (currentChild()) {
-        goHome();
         return;
       }
       renderKids();
@@ -5736,6 +6131,22 @@
       renderKids(true);
     });
     $("profile-form")?.addEventListener("submit", submitProfileForm);
+    $("btn-save-custom-class")?.addEventListener("click", () => {
+      beep("tap");
+      submitCustomClass();
+    });
+    $("btn-kids-ask")?.addEventListener("click", () => {
+      beep("tap");
+      openAskIslam("kids");
+    });
+    $("btn-home-progress")?.addEventListener("click", () => {
+      beep("tap");
+      openParentProgress("home");
+    });
+    $("btn-home-certs")?.addEventListener("click", () => {
+      beep("tap");
+      openCertificates("home");
+    });
     $("btn-switch-home")?.addEventListener("click", () => {
       beep("tap");
       save();
@@ -5808,14 +6219,17 @@
     $("btn-sound").addEventListener("click", toggleSound);
     $("btn-sound-game")?.addEventListener("click", toggleSound);
     $("btn-parent").addEventListener("click", () => {
-      renderParent();
-      show("parent");
+      openParentProgress("home");
     });
     $("btn-parent-admission")?.addEventListener("click", () => {
-      renderParent();
-      show("parent");
+      openParentProgress("admission");
     });
     $("btn-parent-back").addEventListener("click", () => {
+      if (parentFrom === "kids") {
+        renderKids();
+        show("kids");
+        return;
+      }
       goHome();
     });
     document.querySelectorAll(".chip[data-lang]").forEach((chip) => {
@@ -5831,8 +6245,10 @@
     mascot("mascot-splash");
     mascot("mascot-home");
     mascot("mascot-result");
+    mascot("mascot-kids");
     addSparkles();
     state = load();
+    registerCustomCatalog();
     if (refreshDaily()) save();
     renderClassGrid();
     renderHome();
