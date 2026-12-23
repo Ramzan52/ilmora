@@ -5030,34 +5030,6 @@
           : ""
       }
       ${
-        loadCustomClasses().filter((item) => !q || `${item.name} ${item.syllabus}`.toLowerCase().includes(q)).length
-          ? `<section class="hub-section">
-              <h3>Your own classes</h3>
-              ${loadCustomClasses()
-                .filter((item) => !q || `${item.name} ${item.syllabus}`.toLowerCase().includes(q))
-                .map(
-                  (item) => `<button class="track-card" type="button" data-custom="${escapeHtml(item.id)}">
-                    <span class="emoji">📘</span>
-                    <span><h3>${escapeHtml(item.name)}</h3><p>Parent syllabus · teach first, then quiz</p></span>
-                  </button>`
-                )
-                .join("")}
-            </section>`
-          : ""
-      }
-      ${
-        !q || q.includes("admission") || q.includes("class 2") || q.includes("class 5") || q.includes("sharjah")
-          ? `<section class="hub-section admission-pick">
-              <h3>Admission Test Prep</h3>
-              <p>Open Class 2 or Class 5 admission without changing class.</p>
-              <div class="admission-pick-grid">
-                <button class="btn btn-sun" type="button" data-admission="class2">Class 2 Admission</button>
-                <button class="btn btn-leaf" type="button" data-admission="class5">Class 5 Admission</button>
-              </div>
-            </section>`
-          : ""
-      }
-      ${
         topicHits.length
           ? `<section class="hub-section">
               <h3>Matching topics</h3>
@@ -5210,27 +5182,6 @@
       beep("tap");
       startGame(lesson.id);
     });
-    const banner = $("admission-banner");
-    if (banner) {
-      const school = admissionData().SCHOOL || {};
-      banner.hidden = false;
-      banner.innerHTML = `
-        <div class="admission-banner">
-          <h3>Admission Test Prep</h3>
-          <p class="school-en">${school.nameEn || "Pakistan Islamia Higher Secondary School, Sharjah"} · ${school.session || ""}</p>
-          <p>Open Class 2 or Class 5 admission from any class.</p>
-          <div class="admission-pick-grid">
-            <button class="btn btn-sun" type="button" data-admission="class2">Class 2 Admission</button>
-            <button class="btn btn-leaf" type="button" data-admission="class5">Class 5 Admission</button>
-          </div>
-        </div>`;
-      banner.querySelectorAll("[data-admission]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          beep("tap");
-          openAdmission(btn.dataset.admission);
-        });
-      });
-    }
     const homeGames = unlockedGames();
     $("game-sections").innerHTML = GAME_GROUPS.map((group) => {
       const games = homeGames.filter((g) => g.group === group.id);
@@ -5416,10 +5367,8 @@
       <h3>Ask Islam</h3>
       <p>Ask Islamic questions with ayat, hadith and fatwa. This family section stays off the lesson screens.</p>
       <button class="btn btn-leaf" id="btn-ask-parent" type="button">Open Ask Islam</button>
-      <h3>Your own class</h3>
-      <p>Add a named class and syllabus from the learner profile form. Each syllabus topic becomes a lesson and quiz.</p>
       <h3>About Ilmora</h3>
-      <p>Ilmora covers Playgroup to Class 10, Cambridge O Level and A Level, computer and AI courses, Class 2 and Class 5 admission prep, and custom classes. Each topic is taught first, then quizzed. A named certificate is issued after a topic quiz score of at least 80%.</p>
+      <p>Ilmora covers Playgroup to Class 10, Cambridge O Level and A Level, computer and AI courses, and Class 2 and Class 5 admission prep. Each topic is taught first, then quizzed. A named certificate is issued after a topic quiz score of at least 80%.</p>
       <div class="auth-actions">
         <button class="btn btn-leaf" id="btn-switch-child" type="button">Switch learner</button>
         <button class="btn btn-sun" id="btn-add-child-parent" type="button">Add another learner</button>
@@ -5602,7 +5551,6 @@
       `<button class="class-chip${pendingProfileClass === id ? " selected" : ""}" type="button" data-profile-class="${escapeHtml(id)}">
         <span>${emoji} ${escapeHtml(label)}</span>
       </button>`;
-    const custom = loadCustomClasses();
     host.innerHTML = `
       ${groups
         .map(
@@ -5634,16 +5582,6 @@
           ${chip("admission5", "🎓", "Class 5 Admission")}
         </div>
       </div>
-      <div class="chip-group">
-        <p class="chip-group-title">Your own class</p>
-        <div class="class-chip-grid">
-          ${
-            custom.length
-              ? custom.map((item) => chip(item.id, "📘", item.name)).join("")
-              : `<p class="hint">No custom class yet. Create one below.</p>`
-          }
-        </div>
-      </div>
     `;
     host.querySelectorAll("[data-profile-class]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -5651,29 +5589,6 @@
         renderProfileClasses();
       });
     });
-  }
-
-  function submitCustomClass() {
-    const name = ($("custom-class-name")?.value || "").trim();
-    const syllabus = ($("custom-class-syllabus")?.value || "").trim();
-    const error = $("custom-class-error");
-    if (name.length < 3) {
-      if (error) error.textContent = "Write a class name with at least 3 letters.";
-      $("custom-class-name")?.focus();
-      return;
-    }
-    if (syllabus.length < 20 || !parseSyllabus(syllabus).length) {
-      if (error) error.textContent = "Add a syllabus with the topics this class should teach.";
-      $("custom-class-syllabus")?.focus();
-      return;
-    }
-    if (error) error.textContent = "";
-    const custom = createCustomClass(name, syllabus);
-    pendingProfileClass = custom.id;
-    if ($("custom-class-name")) $("custom-class-name").value = "";
-    if ($("custom-class-syllabus")) $("custom-class-syllabus").value = "";
-    renderProfileClasses();
-    toast(`${custom.name} is ready. Save the learner profile to open it.`);
   }
 
   function showProfileForm(force) {
@@ -5742,7 +5657,7 @@
       return;
     }
     if (!pendingProfileClass) {
-      if (error) error.textContent = "Choose a class, course, admission track, or your own class.";
+      if (error) error.textContent = "Choose a class, course, or admission track.";
       return;
     }
     if (error) error.textContent = "";
@@ -6131,10 +6046,6 @@
       renderKids(true);
     });
     $("profile-form")?.addEventListener("submit", submitProfileForm);
-    $("btn-save-custom-class")?.addEventListener("click", () => {
-      beep("tap");
-      submitCustomClass();
-    });
     $("btn-kids-ask")?.addEventListener("click", () => {
       beep("tap");
       openAskIslam("kids");

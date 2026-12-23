@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0f3d3a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ilmora" />
+  <meta name="application-name" content="Ilmora" />
   <meta name="description" content="Ilmora saves each learner profile with a name and class. Learn from Playgroup to Class 10, O Level, A Level, computer courses and admission prep, then download a certificate after scoring at least 80% on a topic quiz." />
   <meta name="robots" content="index,follow" />
   <meta name="author" content="Ilmora" />
@@ -19,12 +21,15 @@
   <meta name="twitter:description" content="Teach-first lessons, quizzes and downloadable certificates for school, Cambridge and computer courses." />
   <link rel="canonical" href="https://nanhesitare.app/" />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%230f3d3a'/><path d='M24 54 L40 18 L56 54' fill='none' stroke='%23d4b06a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='40' cy='58' r='5' fill='%237ddec0'/></svg>" />
+  <meta property="og:image" content="https://nanhesitare.app/og.svg" />
+  <meta name="twitter:image" content="https://nanhesitare.app/og.svg" />
   <link rel="sitemap" type="application/xml" href="sitemap.xml" />
   <title>Ilmora | Classes, O Level, A Level, Courses and Admission Prep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=prod11" />
+  <link rel="stylesheet" href="styles.css?v=prod12" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' rx='20' fill='%230f3d3a'/><path d='M24 54 L40 18 L56 54' fill='none' stroke='%23d4b06a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/><circle cx='40' cy='58' r='5' fill='%237ddec0'/></svg>" />
   <script type="application/ld+json" id="seo-schema">
     {
@@ -103,22 +108,8 @@
           <span>Learner name</span>
           <input id="profile-name" type="text" maxlength="40" autocomplete="name" placeholder="Learner name" />
         </label>
-        <p class="field-label">Class, course, admission or your own class</p>
+        <p class="field-label">Class, course or admission</p>
         <div class="class-chip-grid" id="profile-classes"></div>
-        <div class="custom-class-box">
-          <p class="chip-group-title">Create your own class</p>
-          <p class="hint">Name a class such as Prep for Punjab school admission, then paste the syllabus. Ilmora builds a teach-then-quiz module for each syllabus topic.</p>
-          <label class="field">
-            <span>Class name</span>
-            <input id="custom-class-name" type="text" maxlength="60" placeholder="Prep for Punjab school admission" />
-          </label>
-          <label class="field">
-            <span>Syllabus</span>
-            <textarea id="custom-class-syllabus" maxlength="4000" rows="6" placeholder="English: reading and grammar&#10;Mathematics: fractions and percentages&#10;Science: plants and the human body&#10;Urdu: reading and writing&#10;Islamiat: basic beliefs"></textarea>
-          </label>
-          <p class="auth-error" id="custom-class-error"></p>
-          <button class="btn btn-sun" id="btn-save-custom-class" type="button">Save custom class</button>
-        </div>
         <p class="auth-error" id="profile-error"></p>
         <button class="btn btn-leaf btn-xl" type="submit">Save and open class</button>
       </form>
@@ -133,7 +124,7 @@
         <h2>Start learning</h2>
         <span class="topbar-spacer"></span>
       </header>
-      <p class="hint">Open a class, course, or admission track from here.</p>
+      <p class="hint">Open a class or course from here.</p>
       <label class="hub-search">
         <span class="sr-only">Search classes and courses</span>
         <input id="hub-search" type="search" maxlength="80" placeholder="Search Class 6, O Level, C language, admission..." />
@@ -168,7 +159,6 @@
       </div>
 
       <div class="daily-card" id="daily-card"></div>
-      <div id="admission-banner"></div>
       <p class="home-hello" id="home-hello"><span dir="ltr">What shall we learn today?</span></p>
       <div id="game-sections"></div>
     </section>
@@ -276,7 +266,6 @@
         <li>Cambridge: O Level and A Level topics and quizzes</li>
         <li>Courses: C language, HTML, CSS, JavaScript, frontend, backend, databases, cloud and AI</li>
         <li>Admission: Class 2 and Class 5 Sharjah admission test prep</li>
-        <li>Custom classes: a parent can add a named class and syllabus</li>
       </ul>
     </main>
   </noscript>
@@ -298,16 +287,16 @@
       <button class="btn btn-leaf" type="submit">Send</button>
     </form>
   </aside>
-  <script src="poems-audio.js?v=prod11"></script>
-  <script src="admission.js?v=prod11"></script>
-  <script src="fatwas.js?v=prod11"></script>
-  <script src="ask-islam.js?v=prod11"></script>
-  <script src="lessons.js?v=prod11"></script>
-  <script src="catalog.js?v=prod11"></script>
-  <script src="teach.js?v=prod11"></script>
-  <script src="class-quiz.js?v=prod11"></script>
-  <script src="certificates.js?v=prod11"></script>
-  <script src="seo.js?v=prod11"></script>
-  <script src="game.js?v=prod11"></script>
+  <script src="poems-audio.js?v=prod12"></script>
+  <script src="admission.js?v=prod12"></script>
+  <script src="fatwas.js?v=prod12"></script>
+  <script src="ask-islam.js?v=prod12"></script>
+  <script src="lessons.js?v=prod12"></script>
+  <script src="catalog.js?v=prod12"></script>
+  <script src="teach.js?v=prod12"></script>
+  <script src="class-quiz.js?v=prod12"></script>
+  <script src="certificates.js?v=prod12"></script>
+  <script src="seo.js?v=prod12"></script>
+  <script src="game.js?v=prod12"></script>
 </body>
 </html>

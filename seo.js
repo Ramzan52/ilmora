@@ -47,7 +47,7 @@
     },
     kids: {
       title: "Learner Profiles | Ilmora",
-      description: "Add a learner with a name and class, including computer courses, O Level, A Level, admission prep, or a custom class. Profiles stay saved and open those topics.",
+      description: "Add a learner with a name and class, including computer courses, O Level, A Level, or admission prep. Profiles stay saved and open those topics.",
       path: "/#/children",
     },
     parent: {
@@ -78,6 +78,8 @@
     upsert('meta[property="og:description"]', { property: "og:description", content: page.description });
     upsert('meta[property="og:type"]', { property: "og:type", content: "website" });
     upsert('meta[property="og:url"]', { property: "og:url", content: url });
+    upsert('meta[property="og:image"]', { property: "og:image", content: origin + "/og.svg" });
+    upsert('meta[name="twitter:image"]', { name: "twitter:image", content: origin + "/og.svg" });
     upsert('meta[name="twitter:card"]', { name: "twitter:card", content: "summary" });
     upsert('meta[name="twitter:title"]', { name: "twitter:title", content: page.title });
     upsert('meta[name="twitter:description"]', { name: "twitter:description", content: page.description });
