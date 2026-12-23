@@ -69,18 +69,25 @@
 
   function apply(name, extra) {
     const page = { ...(PAGES[name] || PAGES.splash), ...(extra || {}) };
-    const origin = location.origin && location.origin !== "null" ? location.origin : "https://nanhesitare.app";
+    const origin = location.origin && location.origin !== "null" ? location.origin : "";
     const url = origin + (page.path || "/");
+    const image = origin + "/og.svg";
     document.title = page.title;
     upsert('meta[name="description"]', { name: "description", content: page.description });
     upsert('meta[name="robots"]', { name: "robots", content: "index,follow" });
+    upsert('meta[name="author"]', { name: "author", content: "Ilmora" });
+    upsert('meta[name="application-name"]', { name: "application-name", content: "Ilmora" });
+    upsert('meta[name="apple-mobile-web-app-title"]', { name: "apple-mobile-web-app-title", content: "Ilmora" });
+    upsert('meta[property="og:site_name"]', { property: "og:site_name", content: "Ilmora" });
     upsert('meta[property="og:title"]', { property: "og:title", content: page.title });
     upsert('meta[property="og:description"]', { property: "og:description", content: page.description });
     upsert('meta[property="og:type"]', { property: "og:type", content: "website" });
     upsert('meta[property="og:url"]', { property: "og:url", content: url });
-    upsert('meta[property="og:image"]', { property: "og:image", content: origin + "/og.svg" });
-    upsert('meta[name="twitter:image"]', { name: "twitter:image", content: origin + "/og.svg" });
-    upsert('meta[name="twitter:card"]', { name: "twitter:card", content: "summary" });
+    upsert('meta[property="og:image"]', { property: "og:image", content: image });
+    upsert('meta[property="og:image:alt"]', { property: "og:image:alt", content: "Ilmora" });
+    upsert('meta[name="twitter:image"]', { name: "twitter:image", content: image });
+    upsert('meta[name="twitter:image:alt"]', { name: "twitter:image:alt", content: "Ilmora" });
+    upsert('meta[name="twitter:card"]', { name: "twitter:card", content: "summary_large_image" });
     upsert('meta[name="twitter:title"]', { name: "twitter:title", content: page.title });
     upsert('meta[name="twitter:description"]', { name: "twitter:description", content: page.description });
     upsert('link[rel="canonical"]', { rel: "canonical", href: url });
@@ -95,6 +102,7 @@
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
       name: "Ilmora",
+      alternateName: "Ilmora Learning",
       url: origin + "/",
       description: page.description,
       educationalLevel: ["Playgroup", "Class 10", "O Level", "A Level"],
