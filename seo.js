@@ -69,7 +69,7 @@
 
   function apply(name, extra) {
     const page = { ...(PAGES[name] || PAGES.splash), ...(extra || {}) };
-    const origin = location.origin && location.origin !== "null" ? location.origin : "";
+    const origin = location.origin && location.origin !== "null" ? location.origin : "https://ilmora-sigma.vercel.app";
     const url = origin + (page.path || "/");
     const image = origin + "/og.svg";
     document.title = page.title;
