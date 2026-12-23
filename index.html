@@ -5,12 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#1f8a4c" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Nanhe Sitare</title>
+  <meta name="description" content="Nanhe Sitare saves each child profile with a name and class. Learn from Playgroup to Class 10, O Level, A Level, computer courses and admission prep, then download a certificate after scoring at least 80% on a topic quiz." />
+  <meta name="robots" content="index,follow" />
+  <meta name="author" content="Nanhe Sitare" />
+  <meta property="og:site_name" content="Nanhe Sitare" />
+  <meta property="og:title" content="Nanhe Sitare | Classes, O Level, A Level, Courses and Admission Prep" />
+  <meta property="og:description" content="Learn from Playgroup to Class 10, Cambridge O Level and A Level, computer and AI courses, and Class 2 and Class 5 admission prep." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_PK" />
+  <meta property="og:url" content="https://nanhesitare.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Nanhe Sitare | Classes, O Level, A Level, Courses and Admission Prep" />
+  <meta name="twitter:description" content="Teach-first lessons, quizzes and downloadable certificates for school, Cambridge and computer courses." />
+  <link rel="canonical" href="https://nanhesitare.app/" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+  <title>Nanhe Sitare | Classes, O Level, A Level, Courses and Admission Prep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=askislam1" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=prod8" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>" />
+  <script type="application/ld+json" id="seo-schema">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Nanhe Sitare",
+      "url": "https://nanhesitare.app/",
+      "description": "Bilingual learning app for Playgroup to Class 10, O Level, A Level, computer courses and admission prep.",
+      "educationalLevel": ["Playgroup", "Class 10", "O Level", "A Level"]
+    }
+  </script>
 </head>
 <body class="lang-en">
   <div class="sky" aria-hidden="true">
@@ -26,23 +51,20 @@
   </div>
 
   <div id="app">
-    <!-- SPLASH -->
     <section class="screen active" id="screen-splash" data-screen="splash">
       <div class="splash-card">
         <div class="mascot-wrap" id="mascot-splash"></div>
-        <p class="eyebrow">Playgroup to Class 5</p>
+        <p class="eyebrow">Playgroup to Class 10 · Admission · Courses</p>
         <h1 class="brand">Nanhe Sitare</h1>
         <p class="brand-en">Little Stars</p>
-        <p class="tagline"><span dir="ltr">Play · Learn · Smile</span></p>
+        <p class="tagline"><span dir="ltr">Learn · Practise · Grow</span></p>
         <button class="btn btn-leaf btn-xl" id="btn-start" type="button">
           <span class="en">Start</span>
         </button>
-        <button class="btn btn-sun btn-xl splash-ask" id="btn-ask-splash" type="button">Ask Islam</button>
-        <p class="splash-note"><span dir="ltr">Ask Islam is for everyone. Start is the kids game.</span></p>
+        <p class="splash-note"><span dir="ltr">A parent adds each child once. The profile and class stay saved on this device.</span></p>
       </div>
     </section>
 
-    <!-- AUTH -->
     <section class="screen" id="screen-auth" data-screen="auth" hidden>
       <header class="topbar">
         <button class="back-btn" id="btn-auth-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
@@ -52,45 +74,51 @@
       <div class="auth-card" id="auth-card"></div>
     </section>
 
-    <!-- CHILDREN -->
     <section class="screen" id="screen-kids" data-screen="kids" hidden>
       <header class="topbar">
         <button class="back-btn" id="btn-kids-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
-        <h2>Choose a child</h2>
+        <h2 id="kids-title">Choose a child</h2>
         <span class="topbar-spacer"></span>
       </header>
+      <div class="kids-hero">
+        <p class="eyebrow">Family profiles</p>
+        <h3 id="kids-hero-title">Choose a child</h3>
+        <p class="hint" id="kids-hint">Tap a child to open the class saved with that profile.</p>
+      </div>
       <div class="kid-grid" id="kid-grid"></div>
-      <button class="btn btn-leaf btn-xl" id="btn-add-child" type="button">
-        <span class="en">Add a child</span>
+      <form class="profile-form" id="profile-form" hidden>
+        <p class="eyebrow">New profile</p>
+        <h3>Add a child</h3>
+        <p>The name and class are saved on this device. Certificates use this same name.</p>
+        <label class="field">
+          <span>Child name</span>
+          <input id="profile-name" type="text" maxlength="40" autocomplete="name" placeholder="Child name" />
+        </label>
+        <p class="field-label">Class or admission track</p>
+        <div class="class-chip-grid" id="profile-classes"></div>
+        <p class="auth-error" id="profile-error"></p>
+        <button class="btn btn-leaf btn-xl" type="submit">Save and open class</button>
+      </form>
+      <button class="btn btn-sun btn-xl" id="btn-add-child" type="button">
+        <span class="en">Add another child</span>
       </button>
-      <button class="text-btn" id="btn-logout-kids" type="button"><span dir="ltr">Log out</span></button>
     </section>
 
-    <!-- CLASS PICK -->
     <section class="screen" id="screen-class" data-screen="class" hidden>
       <header class="topbar">
         <button class="back-btn" id="btn-back-splash" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
-        <h2>Choose your class</h2>
+        <h2>Start learning</h2>
         <span class="topbar-spacer"></span>
       </header>
-      <p class="hint">Classes are listed in order. Tap one to start.</p>
-      <div class="class-grid" id="class-grid"></div>
-      <section class="admission-pick" id="admission-pick">
-        <h3>Admission Test Prep</h3>
-        <p>Open Class 2 or Class 5 admission without changing class.</p>
-        <div class="admission-pick-grid">
-          <button class="btn btn-sun" type="button" data-admission="class2">Class 2 Admission</button>
-          <button class="btn btn-leaf" type="button" data-admission="class5">Class 5 Admission</button>
-        </div>
-      </section>
-      <section class="admission-pick ask-pick" id="ask-pick">
-        <h3>Ask Islam</h3>
-        <p>For everyone, not only children. Ask any Islamic question and see ayat, hadith, and fatwa.</p>
-        <button class="btn btn-leaf" id="btn-ask-class" type="button">Open Ask Islam</button>
-      </section>
+      <p class="hint">A child or parent can open a class, course, or admission track from here.</p>
+      <label class="hub-search">
+        <span class="sr-only">Search classes and courses</span>
+        <input id="hub-search" type="search" maxlength="80" placeholder="Search Class 6, O Level, C language, admission..." />
+      </label>
+      <div id="hub-body"></div>
+      <div class="class-grid" id="class-grid" hidden></div>
     </section>
 
-    <!-- HOME -->
     <section class="screen" id="screen-home" data-screen="home" hidden>
       <header class="home-head">
         <button class="back-btn" id="btn-home-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
@@ -109,16 +137,17 @@
         </div>
       </header>
 
-      <button class="btn btn-leaf change-class-btn" id="btn-change-class" type="button">Change class</button>
+      <div class="home-switch">
+        <button class="btn btn-sun" id="btn-switch-home" type="button">Switch child</button>
+        <button class="btn btn-leaf" id="btn-change-class" type="button">Change class or course</button>
+      </div>
 
       <div class="daily-card" id="daily-card"></div>
       <div id="admission-banner"></div>
-      <div id="ask-banner"></div>
       <p class="home-hello" id="home-hello"><span dir="ltr">What shall we learn today?</span></p>
       <div id="game-sections"></div>
     </section>
 
-    <!-- ASK ISLAM -->
     <section class="screen" id="screen-ask" data-screen="ask" hidden>
       <header class="topbar">
         <button class="back-btn" id="btn-ask-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
@@ -137,17 +166,15 @@
       <p class="ask-disclaimer">Answers show published sources. Personal cases such as marriage, divorce, or inheritance need a qualified scholar.</p>
     </section>
 
-    <!-- ADMISSION TEST PREP -->
     <section class="screen" id="screen-admission" data-screen="admission" hidden>
       <header class="topbar">
         <button class="back-btn" id="btn-admission-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
         <h2>Admission Test</h2>
-        <span class="topbar-spacer"></span>
+        <button class="icon-btn" id="btn-parent-admission" type="button" aria-label="Parent corner">☰</button>
       </header>
       <div id="admission-body"></div>
     </section>
 
-    <!-- GAME -->
     <section class="screen" id="screen-game" data-screen="game" hidden>
       <header class="topbar game-top">
         <button class="back-btn" id="btn-quit" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
@@ -164,7 +191,6 @@
       <div class="game-stage" id="game-stage"></div>
     </section>
 
-    <!-- RESULT -->
     <section class="screen" id="screen-result" data-screen="result" hidden>
       <header class="topbar">
         <button class="back-btn" id="btn-result-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
@@ -181,11 +207,31 @@
           <button class="btn btn-leaf" id="btn-again" type="button"><span dir="ltr">Play again</span></button>
           <button class="btn btn-sun" id="btn-home" type="button"><span dir="ltr">Home</span></button>
           <button class="btn btn-coral" id="btn-next-game" type="button"><span dir="ltr">Next lesson</span></button>
+          <button class="btn btn-leaf" id="btn-certificate" type="button" hidden>Get certificate</button>
         </div>
       </div>
     </section>
 
-    <!-- PARENT -->
+    <section class="screen" id="screen-certificate" data-screen="certificate" hidden>
+      <header class="topbar">
+        <button class="back-btn" id="btn-cert-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
+        <h2>Certificate</h2>
+        <span class="topbar-spacer"></span>
+      </header>
+      <div class="cert-card">
+        <h3>Name on the certificate</h3>
+        <p>A certificate is issued after a topic quiz score of at least 80%. The name saved on this profile is printed on the certificate.</p>
+        <label class="field">
+          <span>Profile name</span>
+          <input id="cert-name" type="text" maxlength="60" autocomplete="name" placeholder="Learner name" readonly />
+        </label>
+        <canvas id="cert-preview" width="1200" height="620" hidden></canvas>
+        <button class="btn btn-leaf btn-xl" id="btn-cert-download" type="button" hidden>Download certificate</button>
+        <h3>Saved certificates</h3>
+        <div id="cert-list"></div>
+      </div>
+    </section>
+
     <section class="screen" id="screen-parent" data-screen="parent" hidden>
       <header class="topbar">
         <button class="back-btn" id="btn-parent-back" type="button" aria-label="Back"><span class="back-arrow">↩</span><span class="back-label"><span dir="ltr">Back</span></span></button>
@@ -195,6 +241,19 @@
       <div class="parent-card" id="parent-card"></div>
     </section>
   </div>
+
+  <noscript>
+    <main>
+      <h1>Nanhe Sitare</h1>
+      <p>A parent adds each child with a name and class. Profiles stay saved. Learning covers Playgroup to Class 10, Cambridge O Level and A Level, computer and AI courses, and Class 2 and Class 5 admission prep.</p>
+      <ul>
+        <li>School classes: Playgroup, Nursery, KG, Class 1 to Class 10</li>
+        <li>Cambridge: O Level and A Level topics and quizzes</li>
+        <li>Courses: C language, HTML, CSS, JavaScript, frontend, backend, databases, cloud and AI</li>
+        <li>Admission: Class 2 and Class 5 Sharjah admission test prep</li>
+      </ul>
+    </main>
+  </noscript>
 
   <div class="toast" id="toast" hidden></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
@@ -213,10 +272,16 @@
       <button class="btn btn-leaf" type="submit">Send</button>
     </form>
   </aside>
-  <script src="poems-audio.js?v=askislam1"></script>
-  <script src="admission.js?v=askislam1"></script>
-  <script src="fatwas.js?v=askislam2"></script>
-  <script src="ask-islam.js?v=askislam5"></script>
-  <script src="game.js?v=askislam1"></script>
+  <script src="poems-audio.js?v=prod8"></script>
+  <script src="admission.js?v=prod8"></script>
+  <script src="fatwas.js?v=prod8"></script>
+  <script src="ask-islam.js?v=prod8"></script>
+  <script src="lessons.js?v=prod8"></script>
+  <script src="catalog.js?v=prod8"></script>
+  <script src="teach.js?v=prod8"></script>
+  <script src="class-quiz.js?v=prod8"></script>
+  <script src="certificates.js?v=prod8"></script>
+  <script src="seo.js?v=prod8"></script>
+  <script src="game.js?v=prod8"></script>
 </body>
 </html>

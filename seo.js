@@ -1,0 +1,103 @@
+(() => {
+  const PAGES = {
+    splash: {
+      title: "Nanhe Sitare | Classes, O Level, A Level, Courses and Admission Prep",
+      description: "A parent adds each child with a name and class. Lessons run from Playgroup to Class 10, O Level, A Level, computer courses and admission prep, with a certificate after a topic quiz score of at least 80%.",
+      path: "/",
+    },
+    class: {
+      title: "Choose a Class, Course or Admission Track | Nanhe Sitare",
+      description: "Start Playgroup to Class 10, O Level, A Level, computer courses, or Sharjah Class 2 and Class 5 admission prep from one simple hub.",
+      path: "/#/start",
+    },
+    home: {
+      title: "Today's Lessons | Nanhe Sitare",
+      description: "Open syllabus topics, learn the lesson in English or Urdu, take the quiz, and download a certificate after scoring at least 80%.",
+      path: "/#/lessons",
+    },
+    admission: {
+      title: "Class 2 and Class 5 Admission Test Prep | Nanhe Sitare",
+      description: "Prepare for Pakistan Islamia Higher Secondary School Sharjah admission tests for Class 2 and Class 5, Session 2024-25.",
+      path: "/#/admission",
+    },
+    ask: {
+      title: "Ask Islam | Ayat, Hadith and Fatwa Search",
+      description: "Ask Islamic questions and read answers with Quran ayat, hadith and published fatwa sources.",
+      path: "/#/ask-islam",
+    },
+    certificate: {
+      title: "Download Your Certificate | Nanhe Sitare",
+      description: "Download a named Nanhe Sitare certificate after scoring at least 80% on a class, course, or admission topic quiz.",
+      path: "/#/certificate",
+    },
+    result: {
+      title: "Quiz Result | Nanhe Sitare",
+      description: "See the quiz score and download a certificate after scoring at least 80%.",
+      path: "/#/result",
+    },
+    game: {
+      title: "Lesson and Quiz | Nanhe Sitare",
+      description: "Learn the topic in English or Urdu, then take the quiz.",
+      path: "/#/lesson",
+    },
+    auth: {
+      title: "Account | Nanhe Sitare",
+      description: "Create an account or continue as a guest to save learning progress.",
+      path: "/#/account",
+    },
+    kids: {
+      title: "Child Profiles | Nanhe Sitare",
+      description: "Add a child with a name and class, including Class 2 or Class 5 admission. Profiles stay saved and open those topics.",
+      path: "/#/children",
+    },
+    parent: {
+      title: "Parent Corner | Nanhe Sitare",
+      description: "Review a child profile, switch children, check progress, and open Ask Islam.",
+      path: "/#/parent",
+    },
+  };
+
+  function upsert(selector, attrs) {
+    let el = document.head.querySelector(selector);
+    if (!el) {
+      el = document.createElement(selector.startsWith("link") ? "link" : "meta");
+      document.head.appendChild(el);
+    }
+    Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+    return el;
+  }
+
+  function apply(name, extra) {
+    const page = { ...(PAGES[name] || PAGES.splash), ...(extra || {}) };
+    const origin = location.origin && location.origin !== "null" ? location.origin : "https://nanhesitare.app";
+    const url = origin + (page.path || "/");
+    document.title = page.title;
+    upsert('meta[name="description"]', { name: "description", content: page.description });
+    upsert('meta[name="robots"]', { name: "robots", content: "index,follow" });
+    upsert('meta[property="og:title"]', { property: "og:title", content: page.title });
+    upsert('meta[property="og:description"]', { property: "og:description", content: page.description });
+    upsert('meta[property="og:type"]', { property: "og:type", content: "website" });
+    upsert('meta[property="og:url"]', { property: "og:url", content: url });
+    upsert('meta[name="twitter:card"]', { name: "twitter:card", content: "summary" });
+    upsert('meta[name="twitter:title"]', { name: "twitter:title", content: page.title });
+    upsert('meta[name="twitter:description"]', { name: "twitter:description", content: page.description });
+    upsert('link[rel="canonical"]', { rel: "canonical", href: url });
+    let schema = document.getElementById("seo-schema");
+    if (!schema) {
+      schema = document.createElement("script");
+      schema.type = "application/ld+json";
+      schema.id = "seo-schema";
+      document.head.appendChild(schema);
+    }
+    schema.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      name: "Nanhe Sitare",
+      url: origin + "/",
+      description: page.description,
+      educationalLevel: ["Playgroup", "Class 10", "O Level", "A Level"],
+    });
+  }
+
+  window.NanheSEO = { apply };
+})();

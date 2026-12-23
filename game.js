@@ -2,6 +2,8 @@
   const STORE_KEY = "nanhe-sitare-v1";
   const ACCOUNTS_KEY = "nanhe-sitare-accounts-v1";
   const SESSION_KEY = "nanhe-sitare-session-v1";
+  const PROFILES_KEY = "nanhe-sitare-profiles-v1";
+  const ACTIVE_KEY = "nanhe-sitare-active-profile-v1";
 
   const CLASSES = [
     { id: "playgroup", ur: "پلے گروپ", en: "Playgroup", age: "3–4 years", emoji: "🧸", rounds: 5 },
@@ -12,6 +14,11 @@
     { id: "class3", ur: "جماعت سوم", en: "Class 3", age: "8–9 years", emoji: "📙", rounds: 9 },
     { id: "class4", ur: "جماعت چہارم", en: "Class 4", age: "9–10 years", emoji: "📕", rounds: 10 },
     { id: "class5", ur: "جماعت پنجم", en: "Class 5", age: "10–11 years", emoji: "📓", rounds: 10 },
+    { id: "class6", ur: "جماعت ششم", en: "Class 6", age: "11–12 years", emoji: "📒", rounds: 8 },
+    { id: "class7", ur: "جماعت ہفتم", en: "Class 7", age: "12–13 years", emoji: "📔", rounds: 8 },
+    { id: "class8", ur: "جماعت ہشتم", en: "Class 8", age: "13–14 years", emoji: "📚", rounds: 8 },
+    { id: "class9", ur: "جماعت نہم", en: "Class 9", age: "14–15 years", emoji: "🎓", rounds: 8 },
+    { id: "class10", ur: "جماعت دہم", en: "Class 10", age: "15–16 years", emoji: "🏅", rounds: 8 },
   ];
 
   const GAMES = [
@@ -105,6 +112,12 @@
     { id: "islam", ur: "اسلامیات", en: "Islamic" },
     { id: "songs", ur: "نظمیں اور گیت", en: "Poems and songs" },
     { id: "play", ur: "کھیل", en: "Play" },
+    { id: "computer", ur: "کمپیوٹر", en: "Computer" },
+    { id: "code", ur: "پروگرامنگ", en: "Programming" },
+    { id: "web", ur: "ویب", en: "Web" },
+    { id: "data", ur: "ڈیٹا", en: "Data" },
+    { id: "cloud", ur: "کلاؤڈ", en: "Cloud" },
+    { id: "ai", ur: "اے آئی", en: "AI" },
   ];
 
   const COLORS = [
@@ -1878,6 +1891,7 @@
 
   const defaultState = () => ({
     classId: "playgroup",
+    track: "school",
     lang: "en",
     sound: true,
     stars: 0,
@@ -1895,11 +1909,14 @@
   let audioCtx = null;
   let authView = "welcome";
   let pendingChildName = "";
+  let pendingProfileClass = "";
   let classPickMode = "play";
   let classPickFrom = "splash";
   let admissionClassId = "class2";
   let classPickedThisOpen = false;
   let askFrom = "splash";
+  let pendingCertificate = null;
+  let hubQuery = "";
 
   const $ = (id) => document.getElementById(id);
 
@@ -1942,16 +1959,76 @@
   }
 
   function currentChild() {
-    const user = currentUser();
+    const id = localStorage.getItem(ACTIVE_KEY);
+    if (!id) return null;
+    return loadProfiles().find((child) => child.id === id) || null;
+  }
+
+  function loadProfiles() {
+    const raw = localStorage.getItem(PROFILES_KEY);
+    if (raw == null) return migrateProfiles();
+    try {
+      const list = JSON.parse(raw);
+      return Array.isArray(list) ? list.filter((child) => child && child.id && child.name) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveProfiles(list) {
+    try {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
+    } catch {
+      toast("Could not save the profile on this device.");
+    }
+  }
+
+  function migrateProfiles() {
+    const profiles = [];
+    const seen = new Set();
+    const accounts = loadAccounts();
+    Object.values(accounts.users || {}).forEach((user) => {
+      (user.children || []).forEach((child) => {
+        if (!child?.id || !child?.name || seen.has(child.id)) return;
+        seen.add(child.id);
+        profiles.push({
+          id: child.id,
+          name: child.name,
+          classId: child.classId || "playgroup",
+          track: child.track || "school",
+          sound: child.sound !== false,
+          stars: child.stars || 0,
+          plays: child.plays || {},
+          best: child.best || {},
+          dailyDate: child.dailyDate || "",
+          dailyStars: child.dailyStars || 0,
+          streak: child.streak || 0,
+          lastPlayDate: child.lastPlayDate || "",
+        });
+      });
+    });
+    saveProfiles(profiles);
     const sess = loadSession();
-    if (!user || !sess?.childId) return null;
-    return (user.children || []).find((child) => child.id === sess.childId) || null;
+    if (sess?.childId && profiles.some((child) => child.id === sess.childId)) {
+      localStorage.setItem(ACTIVE_KEY, sess.childId);
+    }
+    return profiles;
+  }
+
+  function setActiveProfile(id) {
+    if (id) localStorage.setItem(ACTIVE_KEY, id);
+    else localStorage.removeItem(ACTIVE_KEY);
+  }
+
+  function classById(id) {
+    return CLASSES.find((item) => item.id === id) || CLASSES[0];
   }
 
   function childToState(child) {
     return {
       ...defaultState(),
       classId: child.classId || "playgroup",
+      track: child.track || "school",
       lang: "en",
       sound: child.sound !== false,
       stars: child.stars || 0,
@@ -1967,6 +2044,7 @@
 
   function applyStateToChild(child) {
     child.classId = state.classId;
+    child.track = state.track || "school";
     child.lang = state.lang;
     child.sound = state.sound;
     child.stars = state.stars;
@@ -1980,28 +2058,19 @@
   }
 
   function load() {
-    const sess = loadSession();
-    if (sess?.mode === "user") {
-      const child = currentChild();
-      if (child) return childToState(child);
-    }
-    if (sess?.mode === "guest") return { ...loadGuest(), lang: "en" };
+    const child = currentChild();
+    if (child) return childToState(child);
     return defaultState();
   }
 
   function save() {
-    const sess = loadSession();
-    if (sess?.mode === "user") {
-      const data = loadAccounts();
-      const user = data.users[sess.username];
-      const child = user?.children?.find((item) => item.id === sess.childId);
-      if (child) {
-        applyStateToChild(child);
-        saveAccounts(data);
-      }
-      return;
-    }
-    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    const id = localStorage.getItem(ACTIVE_KEY);
+    if (!id) return;
+    const profiles = loadProfiles();
+    const child = profiles.find((item) => item.id === id);
+    if (!child) return;
+    applyStateToChild(child);
+    saveProfiles(profiles);
   }
 
   function makeId() {
@@ -2089,16 +2158,52 @@
     return allAdmissionGames().some((g) => g.id === gameId);
   }
 
+  function catalogGame(gameId) {
+    return window.NanheCatalog && window.NanheCatalog.has(gameId) ? window.NanheCatalog.game(gameId) : null;
+  }
+
   function findGame(gameId) {
-    return GAMES.find((g) => g.id === gameId) || allAdmissionGames().find((g) => g.id === gameId);
+    return GAMES.find((g) => g.id === gameId) || allAdmissionGames().find((g) => g.id === gameId) || catalogGame(gameId);
   }
 
   function classIndex() {
     return Math.max(0, CLASSES.findIndex((c) => c.id === state.classId));
   }
 
+  function currentTrack() {
+    return state.track || "school";
+  }
+
   function currentClass() {
+    const track = currentTrack();
+    if (track === "olevel") return { id: "olevel", ur: "او لیول", en: "O Level", age: "Cambridge", emoji: "🎓", rounds: 8 };
+    if (track === "alevel") return { id: "alevel", ur: "اے لیول", en: "A Level", age: "Cambridge", emoji: "🏛️", rounds: 8 };
+    if (track === "course") return { id: "courses", ur: "کمپیوٹر کورسز", en: "Computer Courses", age: "Basic to advanced", emoji: "💻", rounds: 8 };
+    if (track === "admission") {
+      const cls5 = state.classId === "class5";
+      return {
+        id: cls5 ? "class5" : "class2",
+        ur: cls5 ? "جماعت پنجم داخلہ" : "جماعت دوم داخلہ",
+        en: cls5 ? "Class 5 Admission" : "Class 2 Admission",
+        age: "Sharjah admission",
+        emoji: cls5 ? "🎓" : "📝",
+        rounds: 8,
+      };
+    }
     return CLASSES[classIndex()] || CLASSES[0];
+  }
+
+  function trackLabel() {
+    const cls = currentClass();
+    return `${cls.en} · ${cls.age}`;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function todayKey() {
@@ -2128,6 +2233,13 @@
   }
 
   function unlockedGames() {
+    const track = currentTrack();
+    if (track === "olevel" || track === "alevel" || track === "course") {
+      return window.NanheCatalog ? window.NanheCatalog.trackGames(track) : [];
+    }
+    if (classIndex() >= 8) {
+      return window.NanheCatalog ? window.NanheCatalog.schoolGames(state.classId) : [];
+    }
     return GAMES.filter((g) => g.min <= classIndex());
   }
 
@@ -2160,6 +2272,28 @@
     });
     if (name !== "game" && name !== "result") document.body.classList.remove("urdu-module");
     window.NanheAskIslam?.showChrome(name === "ask");
+    const extra = {};
+    if (name === "home") {
+      extra.title = `${currentClass().en} lessons | Nanhe Sitare`;
+      extra.description = `Learn ${currentClass().en} syllabus topics, take the quiz, and download a completion certificate.`;
+      extra.path = `/#/${currentTrack() === "school" ? "class/" + state.classId : currentTrack() === "course" ? "courses" : currentTrack() === "admission" ? "admission/" + state.classId : currentTrack()}`;
+    }
+    if (name === "admission") extra.path = `/#/admission/${admissionClassId}`;
+    window.NanheSEO?.apply(name, extra);
+    const hashMap = {
+      splash: "",
+      class: "#/start",
+      home: currentTrack() === "school" ? `#/class/${state.classId}` : currentTrack() === "course" ? "#/courses" : currentTrack() === "admission" ? `#/admission/${state.classId}` : `#/${currentTrack()}`,
+      admission: `#/admission/${admissionClassId}`,
+      ask: "#/ask-islam",
+      certificate: "#/certificate",
+      result: "#/result",
+      auth: "#/account",
+      kids: "#/children",
+      game: "#/lesson",
+      parent: "#/parent",
+    };
+    if (history.replaceState) history.replaceState(null, "", hashMap[name] || location.pathname);
     window.scrollTo(0, 0);
   }
 
@@ -2310,12 +2444,13 @@
         return;
       }
       const urduModule = isUrduModule(session?.game);
-      const wantsUrdu = urduModule && /[\u0600-\u06FF]/.test(primary);
+      const teachUrdu = session?.learnKind === "topic" && session.teachLang === "ur";
+      const wantsUrdu = (urduModule || teachUrdu) && /[\u0600-\u06FF]/.test(primary);
       const urduVoice = findVoice(["ur", "ar"]);
       const englishVoice = findVoice(["en"]);
-      let spoken = urduModule ? primary || fallback : fallback || primary;
+      let spoken = urduModule || teachUrdu ? primary || fallback : fallback || primary;
       let voice = wantsUrdu ? urduVoice : englishVoice;
-      if (!urduModule && /[\u0600-\u06FF]/.test(spoken) && fallback && !/[\u0600-\u06FF]/.test(fallback)) {
+      if (!urduModule && !teachUrdu && /[\u0600-\u06FF]/.test(spoken) && fallback && !/[\u0600-\u06FF]/.test(fallback)) {
         spoken = fallback;
         voice = englishVoice;
       }
@@ -2986,6 +3121,20 @@
   function buildQuestionsForClass(gameId) {
     const rounds = currentClass().rounds;
     const qs = [];
+
+    if (window.NanheCatalog && window.NanheCatalog.has(gameId)) {
+      return window.NanheCatalog.questions(gameId, rounds);
+    }
+
+    if (
+      classIndex() >= 3 &&
+      !isAdmissionGame(gameId) &&
+      window.NanheClassQuiz &&
+      window.NanheClassQuiz.has(gameId) &&
+      window.NanheClassQuiz.push(qs, gameId, classIndex(), rounds)
+    ) {
+      return qs;
+    }
 
     if (gameId === "colors") {
       const pool = classIndex() === 0 ? COLORS.slice(0, 6) : COLORS;
@@ -3913,10 +4062,10 @@
         const swatch = opt.hex ? `<span class="swatch" style="background:${opt.hex}"></span>` : "";
         const emoji = opt.emoji ? `<span class="o-emoji">${opt.emoji}</span>` : "";
         const same = !opt.en || opt.en === opt.ur;
-        return `<button class="opt ${opt.hex ? "color-opt" : ""}" type="button" data-id="${opt.id}">
+        return `<button class="opt ${opt.hex ? "color-opt" : ""}" type="button" data-id="${escapeHtml(opt.id)}">
           ${swatch}${emoji}
-          <span class="o-ur">${opt.ur}</span>
-          <span class="o-en${same ? " o-en-same" : ""}">${opt.en || opt.ur}</span>
+          <span class="o-ur">${escapeHtml(opt.ur)}</span>
+          <span class="o-en${same ? " o-en-same" : ""}">${escapeHtml(opt.en || opt.ur)}</span>
         </button>`;
       })
       .join("")}</div>`;
@@ -3927,7 +4076,7 @@
     if (!game) return;
     setUrduMode(game);
     if (gameId === "match") {
-      startMatch(game);
+      startTopicLesson(game);
       return;
     }
     if (gameId === "dua") {
@@ -3954,7 +4103,120 @@
       startPoemLearn(game);
       return;
     }
-    beginQuiz(game);
+    startTopicLesson(game);
+  }
+
+  function teachClassIndex(game) {
+    if (game?.cls === "class5") return 7;
+    if (game?.cls === "class2") return 4;
+    return classIndex();
+  }
+
+  function speakTeach(urText, enText) {
+    if (session?.teachLang === "ur") speak(urText || enText, enText);
+    else speak(enText || urText, enText || urText);
+  }
+
+  function startTopicLesson(game, teachLang) {
+    const pack = window.NanheTeach
+      ? window.NanheTeach.sessionFor(game, teachClassIndex(game))
+      : { titleEn: game.en, titleUr: game.ur, steps: [] };
+    session = {
+      game,
+      learn: true,
+      learnKind: "topic",
+      teachLang: teachLang || null,
+      teachPack: pack,
+      step: 0,
+      fromAdmission: isAdmissionGame(game.id),
+      questions: { length: pack.steps.length },
+      index: 0,
+      score: 0,
+    };
+    $("game-title").textContent = isUrduModule(game) ? game.ur : game.en;
+    show("game");
+    setUrduMode(game);
+    if (!session.teachLang) renderTeachLang();
+    else renderTeachStep(0);
+  }
+
+  function renderTeachLang() {
+    const game = session.game;
+    $("progress-bar").style.width = "0%";
+    $("progress-label").textContent = "Choose language";
+    $("game-stage").innerHTML = `
+      <div class="teach-lang">
+        <div class="teach-emoji">${game.emoji || "📘"}</div>
+        <h3>Choose the lesson language</h3>
+        <p>Learn this topic in detail, then take the quiz.</p>
+        <button class="btn btn-leaf btn-xl" id="btn-teach-en" type="button">English</button>
+        <button class="btn btn-sun btn-xl" id="btn-teach-ur" type="button"><span class="teach-ur-label">اردو</span></button>
+      </div>
+    `;
+    session.listenUr = "سبق کی زبان چنیں۔ اردو یا انگریزی۔";
+    session.listenEn = "Choose the lesson language. English or Urdu.";
+    speakPair(session.listenUr, session.listenEn);
+    $("btn-teach-en").addEventListener("click", () => {
+      session.teachLang = "en";
+      renderTeachStep(0);
+    });
+    $("btn-teach-ur").addEventListener("click", () => {
+      session.teachLang = "ur";
+      renderTeachStep(0);
+    });
+  }
+
+  function renderTeachStep(index) {
+    const pack = session.teachPack || { steps: [] };
+    const steps = pack.steps || [];
+    const total = Math.max(1, steps.length);
+    const i = Math.max(0, Math.min(index, total - 1));
+    session.step = i;
+    const item = steps[i] || {
+      emoji: session.game.emoji || "📘",
+      headingEn: session.game.en,
+      headingUr: session.game.ur,
+      bodyEn: "Read this topic, then start the quiz.",
+      bodyUr: "یہ موضوع پڑھیں، پھر کوئز شروع کریں۔",
+      exampleEn: "",
+      exampleUr: "",
+    };
+    const ur = session.teachLang === "ur";
+    const last = i >= total - 1;
+    $("progress-bar").style.width = `${((i + 1) / total) * 100}%`;
+    $("progress-label").textContent = ur ? `سبق ${i + 1} / ${total}` : `Lesson ${i + 1} / ${total}`;
+    $("game-stage").innerHTML = `
+      <article class="teach-step ${ur ? "teach-ur" : ""}">
+        <div class="teach-kicker">${ur ? "تفصیلی سبق" : "Detailed lesson"}</div>
+        <div class="teach-emoji">${item.emoji}</div>
+        <h3>${ur ? item.headingUr : item.headingEn}</h3>
+        <p class="teach-body">${ur ? item.bodyUr : item.bodyEn}</p>
+        ${
+          (ur ? item.exampleUr : item.exampleEn)
+            ? `<div class="teach-example"><strong>${ur ? "مثال" : "Example"}</strong><p>${ur ? item.exampleUr : item.exampleEn}</p></div>`
+            : ""
+        }
+        <button class="btn btn-leaf" id="btn-teach-listen" type="button">${ur ? "سنیں" : "Listen"}</button>
+      </article>
+      <div class="teach-nav">
+        <button class="btn btn-ghost" id="btn-teach-prev" type="button" ${i === 0 ? "disabled" : ""}>${ur ? "پچھلا" : "Previous"}</button>
+        ${
+          last
+            ? `<button class="btn btn-sun btn-xl" id="btn-topic-quiz" type="button">${ur ? "کوئز شروع کریں" : "Start the quiz"}</button>`
+            : `<button class="btn btn-sun" id="btn-teach-next" type="button">${ur ? "اگلا" : "Next"}</button>`
+        }
+      </div>
+    `;
+    session.listenUr = `${item.headingUr}. ${item.bodyUr}. ${item.exampleUr || ""}`;
+    session.listenEn = `${item.headingEn}. ${item.bodyEn}. ${item.exampleEn || ""}`;
+    speakTeach(session.listenUr, session.listenEn);
+    $("btn-teach-listen").addEventListener("click", () => speakTeach(session.listenUr, session.listenEn));
+    $("btn-teach-prev")?.addEventListener("click", () => renderTeachStep(i - 1));
+    $("btn-teach-next")?.addEventListener("click", () => renderTeachStep(i + 1));
+    $("btn-topic-quiz")?.addEventListener("click", () => {
+      if (session.game.id === "match") startMatch(session.game);
+      else beginQuiz(session.game);
+    });
   }
 
   function beginQuiz(game) {
@@ -3962,6 +4224,7 @@
     const fromLearn = session && session.game && session.game.id === game.id && session.learn
       ? (session.learnKind || (game.id === "dua" ? "dua" : null))
       : null;
+    const teachLang = session && session.game && session.game.id === game.id ? session.teachLang : null;
     session = {
       game,
       questions: buildQuestions(game.id),
@@ -3969,6 +4232,7 @@
       score: 0,
       locked: false,
       fromLearn,
+      teachLang,
       fromAdmission: isAdmissionGame(game.id),
     };
     $("game-title").textContent = isUrduModule(game) ? game.ur : game.en;
@@ -4298,7 +4562,9 @@
     const pool = classIndex() >= 2 ? [...ANIMALS, ...FRUITS, ...VEGGIES] : classIndex() === 1 ? [...ANIMALS, ...FRUITS] : ANIMALS;
     const source = shuffle(pool).slice(0, pairCount);
     const cards = shuffle([...source, ...source].map((item, i) => ({ ...item, key: item.id + "-" + i })));
-    session = { game, match: { cards, open: [], done: 0, pairCount, lock: false, moves: 0 }, score: 0 };
+    const fromLearn = session && session.game && session.game.id === game.id && session.learn ? "topic" : null;
+    const teachLang = session && session.game && session.game.id === game.id ? session.teachLang : null;
+    session = { game, match: { cards, open: [], done: 0, pairCount, lock: false, moves: 0 }, score: 0, fromLearn, teachLang };
     $("game-title").textContent = game.en;
     $("progress-bar").style.width = "0%";
     $("progress-label").textContent = `0 / ${pairCount}`;
@@ -4392,9 +4658,27 @@
     }
     $("star-count").textContent = state.stars;
     $("result-title").textContent = ratio === 1 ? "Perfect!" : "Well done!";
-    $("result-sub").textContent = ratio === 1 ? "You got them all right." : "Good try!";
+    $("result-sub").textContent = ratio >= 0.8 ? (ratio === 1 ? "You got them all right." : "You earned a certificate.") : "Score at least 80% to earn a certificate.";
     $("result-stars").textContent = "⭐".repeat(stars);
     $("result-score").textContent = `${score} / ${total}`;
+    const certBtn = $("btn-certificate");
+    if (certBtn) {
+      const eligible = total > 0 && ratio >= 0.8;
+      certBtn.hidden = !eligible;
+      pendingCertificate = eligible
+        ? {
+            topicId: session.game.id,
+            topic: isUrduModule(session.game) ? session.game.ur : session.game.en,
+            track: trackLabel(),
+            score: `${score} / ${total}`,
+            profileId: currentChild()?.id || "",
+          }
+        : null;
+      if (eligible && state.childName && window.NanheCertificates) {
+        window.NanheCertificates.saveName(state.childName);
+        window.NanheCertificates.awardOnce({ ...pendingCertificate, name: state.childName });
+      }
+    }
     show("result");
     speakPair(ratio === 1 ? "زبردست! بہت خوب" : "شاباش! اچھی کوشش", ratio === 1 ? "Perfect! Well done." : "Well done! Good try.");
     burstConfetti();
@@ -4431,51 +4715,233 @@
     })();
   }
 
+  function startSchoolClass(classId) {
+    if (classPickMode === "new-child") {
+      createChildProfile(pendingChildName, classId);
+      return;
+    }
+    state.classId = classId;
+    state.track = "school";
+    classPickedThisOpen = true;
+    save();
+    renderHome();
+    show("home");
+  }
+
+  function startTrack(track) {
+    if (classPickMode === "new-child" && track === "school") return;
+    state.track = track;
+    if (track === "olevel") state.classId = state.classId || "class9";
+    if (track === "alevel") state.classId = state.classId || "class10";
+    classPickedThisOpen = true;
+    save();
+    renderHome();
+    show("home");
+  }
+
+  function classCard(c, i) {
+    return `<button class="class-card${c.id === state.classId && currentTrack() === "school" ? " current" : ""}" type="button" data-class="${c.id}">
+      <span class="step">${i + 1}</span>
+      <span class="emoji">${c.emoji}</span>
+      <span>
+        <h3>${c.en}</h3>
+        <p>${c.age}</p>
+      </span>
+    </button>`;
+  }
+
   function renderClassGrid() {
-    $("class-grid").innerHTML = CLASSES.map(
-      (c, i) => `<button class="class-card${c.id === state.classId ? " current" : ""}" type="button" data-class="${c.id}">
-        <span class="step">${i + 1}</span>
-        <span class="emoji">${c.emoji}</span>
-        <span>
-          <h3>${c.en}</h3>
-          <p>${c.age}</p>
-        </span>
-      </button>`
-    ).join("");
-    $("class-grid").querySelectorAll("[data-class]").forEach((btn) => {
+    const host = $("hub-body") || $("class-grid");
+    const q = hubQuery.trim().toLowerCase();
+    const matchesClass = (c) => !q || `${c.en} ${c.age} ${c.id}`.toLowerCase().includes(q);
+    const groups = [
+      { title: "Early years", ids: ["playgroup", "nursery", "kg"] },
+      { title: "Primary", ids: ["class1", "class2", "class3", "class4", "class5"] },
+      { title: "Middle", ids: ["class6", "class7", "class8"] },
+      { title: "Matric", ids: ["class9", "class10"] },
+    ];
+    const topicHits = q && window.NanheCatalog ? window.NanheCatalog.search(q).slice(0, 12) : [];
+    host.innerHTML = `
+      ${
+        classPickedThisOpen || state.classId
+          ? `<section class="hub-continue">
+              <h3>Continue</h3>
+              <button class="btn btn-leaf" type="button" id="btn-continue-last">Open ${escapeHtml(currentClass().en)}</button>
+            </section>`
+          : ""
+      }
+      ${groups
+        .map((group) => {
+          const cards = CLASSES.filter((c) => group.ids.includes(c.id) && matchesClass(c));
+          if (!cards.length) return "";
+          return `<section class="hub-section">
+            <h3>${group.title}</h3>
+            <div class="class-grid">${cards.map((c) => classCard(c, CLASSES.indexOf(c))).join("")}</div>
+          </section>`;
+        })
+        .join("")}
+      ${
+        !q || "o level cambridge".includes(q) || q.includes("o level") || q.includes("olevel")
+          ? `<section class="hub-section">
+              <h3>Cambridge O Level</h3>
+              <button class="track-card" type="button" data-track="olevel">
+                <span class="emoji">🎓</span>
+                <span><h3>O Level</h3><p>Maths 4024, Physics, Chemistry, Biology, Computer Science, English, Pakistan Studies, Islamiyat</p></span>
+              </button>
+            </section>`
+          : ""
+      }
+      ${
+        !q || "a level cambridge".includes(q) || q.includes("a level") || q.includes("alevel")
+          ? `<section class="hub-section">
+              <h3>Cambridge A Level</h3>
+              <button class="track-card" type="button" data-track="alevel">
+                <span class="emoji">🏛️</span>
+                <span><h3>A Level</h3><p>Mathematics, Physics, Chemistry, Biology, Computer Science</p></span>
+              </button>
+            </section>`
+          : ""
+      }
+      ${
+        !q || "computer course ai html css javascript cloud".includes(q) || q.includes("course") || q.includes("computer") || q.includes("ai")
+          ? `<section class="hub-section">
+              <h3>Free computer and AI courses</h3>
+              <button class="track-card" type="button" data-track="course">
+                <span class="emoji">💻</span>
+                <span><h3>Computer Courses</h3><p>C language, HTML, CSS, JavaScript, frontend, backend, databases, cloud and AI</p></span>
+              </button>
+            </section>`
+          : ""
+      }
+      ${
+        !q || q.includes("admission") || q.includes("class 2") || q.includes("class 5") || q.includes("sharjah")
+          ? `<section class="hub-section admission-pick">
+              <h3>Admission Test Prep</h3>
+              <p>Open Class 2 or Class 5 admission without changing class.</p>
+              <div class="admission-pick-grid">
+                <button class="btn btn-sun" type="button" data-admission="class2">Class 2 Admission</button>
+                <button class="btn btn-leaf" type="button" data-admission="class5">Class 5 Admission</button>
+              </div>
+            </section>`
+          : ""
+      }
+      ${
+        topicHits.length
+          ? `<section class="hub-section">
+              <h3>Matching topics</h3>
+              <div class="game-grid">${topicHits
+                .map(
+                  (item) => `<button class="game-card" type="button" data-topic="${item.id}" data-topic-track="${item.track}" data-topic-class="${item.classId}" style="--tint:${item.tint}">
+                    <span class="emoji">${item.emoji}</span>
+                    <h3>${escapeHtml(item.en)}</h3>
+                    <p>${escapeHtml(item.classId)}</p>
+                  </button>`
+                )
+                .join("")}</div>
+            </section>`
+          : ""
+      }
+      <section class="hub-section">
+        <h3>Certificates</h3>
+        <button class="btn btn-sun" id="btn-open-certs" type="button">View and download certificates</button>
+      </section>
+    `;
+    host.querySelectorAll("[data-class]").forEach((btn) => {
       btn.addEventListener("click", () => {
         beep("tap");
-        if (classPickMode === "new-child") {
-          createChildProfile(pendingChildName, btn.dataset.class);
-          return;
-        }
-        state.classId = btn.dataset.class;
-        classPickedThisOpen = true;
-        save();
-        renderHome();
-        show("home");
+        startSchoolClass(btn.dataset.class);
       });
     });
-    document.querySelectorAll("#admission-pick [data-admission]").forEach((btn) => {
-      btn.onclick = () => {
+    host.querySelectorAll("[data-track]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        beep("tap");
+        startTrack(btn.dataset.track);
+      });
+    });
+    host.querySelectorAll("[data-admission]").forEach((btn) => {
+      btn.addEventListener("click", () => {
         beep("tap");
         openAdmission(btn.dataset.admission);
-      };
+      });
     });
+    host.querySelectorAll("[data-topic]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        beep("tap");
+        const track = btn.dataset.topicTrack;
+        if (track === "school") {
+          state.classId = btn.dataset.topicClass;
+          state.track = "school";
+        } else {
+          state.track = track;
+        }
+        classPickedThisOpen = true;
+        save();
+        startGame(btn.dataset.topic);
+      });
+    });
+    $("btn-continue-last")?.addEventListener("click", () => {
+      beep("tap");
+      classPickedThisOpen = true;
+      renderHome();
+      show("home");
+    });
+    $("btn-open-certs")?.addEventListener("click", () => {
+      beep("tap");
+      pendingCertificate = null;
+      renderCertificate();
+      show("certificate");
+    });
+  }
+
+  function renderCertificate() {
+    const nameInput = $("cert-name");
+    const saved = state.childName || currentChild()?.name || "";
+    if (nameInput) nameInput.value = saved;
+    const preview = $("cert-preview");
+    const profileId = currentChild()?.id || "";
+    const list = (window.NanheCertificates?.list() || []).filter((item) => {
+      if (item.profileId) return item.profileId === profileId;
+      return !state.childName || item.name === state.childName;
+    });
+    const current = pendingCertificate;
+    const name = (nameInput?.value || saved || "").trim();
+    if (preview && current && name) {
+      window.NanheCertificates.preview(preview, { ...current, name, date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) });
+      preview.hidden = false;
+    } else if (preview) {
+      preview.hidden = true;
+    }
+    const downloadBtn = $("btn-cert-download");
+    if (downloadBtn) downloadBtn.hidden = !(current && name);
+    const box = $("cert-list");
+    if (box) {
+      box.innerHTML = list.length
+        ? list
+            .map(
+              (item) => `<article class="cert-item">
+                <div>
+                  <h3>${escapeHtml(item.topic)}</h3>
+                  <p>${escapeHtml(item.name)} · ${escapeHtml(item.track)} · ${escapeHtml(item.date)}</p>
+                </div>
+                <button class="btn btn-leaf" type="button" data-cert="${escapeHtml(item.id)}">Download</button>
+              </article>`
+            )
+            .join("")
+        : `<p class="hint">Score at least 80% on a topic quiz to earn a certificate for this child.</p>`;
+      box.querySelectorAll("[data-cert]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const record = list.find((item) => item.id === btn.dataset.cert);
+          if (record) window.NanheCertificates.download(record);
+        });
+      });
+    }
   }
 
   function renderHome() {
     const cls = currentClass();
-    const sess = loadSession();
     const childLabel = $("home-child-label");
-    if (childLabel) {
-      childLabel.textContent = state.childName
-        ? state.childName
-        : sess?.mode === "guest"
-          ? "Guest"
-          : "";
-    }
-    $("home-class-label").textContent = `${cls.en} · ${cls.age}`;
+    if (childLabel) childLabel.textContent = state.childName || "";
+    $("home-class-label").textContent = trackLabel();
     $("star-count").textContent = state.stars;
     updateSoundButtons();
     if (refreshDaily()) save();
@@ -4504,7 +4970,6 @@
       beep("tap");
       startGame(lesson.id);
     });
-    const idx = classIndex();
     const banner = $("admission-banner");
     if (banner) {
       const school = admissionData().SCHOOL || {};
@@ -4526,21 +4991,9 @@
         });
       });
     }
-    const askBanner = $("ask-banner");
-    if (askBanner) {
-      askBanner.innerHTML = `
-        <div class="admission-banner ask-banner">
-          <h3>Ask Islam</h3>
-          <p>For everyone. Ask any Islamic question and see ayat, hadith, and fatwa in the floating chat.</p>
-          <button class="btn btn-leaf" id="btn-ask-home" type="button">Open Ask Islam</button>
-        </div>`;
-      $("btn-ask-home")?.addEventListener("click", () => {
-        beep("tap");
-        openAskIslam("home");
-      });
-    }
+    const homeGames = unlockedGames();
     $("game-sections").innerHTML = GAME_GROUPS.map((group) => {
-      const games = GAMES.filter((g) => g.min <= idx && g.group === group.id);
+      const games = homeGames.filter((g) => g.group === group.id);
       if (!games.length) return "";
       return `<section class="game-section">
         <h3 class="section-title"><span dir="rtl">${group.ur}</span><span dir="ltr">${group.en}</span></h3>
@@ -4577,11 +5030,23 @@
     const track = admissionTrack() || { classEn: "", classUr: "" };
     const body = $("admission-body");
     if (!body) return;
+    const locked = currentTrack() === "admission";
     body.innerHTML = `
-      <div class="admission-switch">
-        <button class="btn btn-sun${admissionClassId === "class2" ? " active" : ""}" type="button" data-admission="class2">Class 2</button>
-        <button class="btn btn-leaf${admissionClassId === "class5" ? " active" : ""}" type="button" data-admission="class5">Class 5</button>
-      </div>
+      ${
+        locked
+          ? `<div class="admission-profile-bar">
+              <div>
+                <p class="eyebrow">${escapeHtml(state.childName || "Admission prep")}</p>
+                <h3>${escapeHtml(currentClass().en)}</h3>
+                <p>These topics stay with this profile.</p>
+              </div>
+              <button class="btn btn-sun" id="btn-switch-admission" type="button">Switch child</button>
+            </div>`
+          : `<div class="admission-switch">
+              <button class="btn btn-sun${admissionClassId === "class2" ? " active" : ""}" type="button" data-admission="class2">Class 2</button>
+              <button class="btn btn-leaf${admissionClassId === "class5" ? " active" : ""}" type="button" data-admission="class5">Class 5</button>
+            </div>`
+      }
       <div class="admission-hero">
         <h3>${track.classEn} Admission Test</h3>
         <p class="school-en">${school.nameEn || ""}</p>
@@ -4613,9 +5078,16 @@
         })
         .join("")}
     `;
+    $("btn-switch-admission")?.addEventListener("click", () => {
+      beep("tap");
+      save();
+      renderKids();
+      show("kids");
+    });
     body.querySelectorAll("[data-admission]").forEach((btn) => {
       btn.addEventListener("click", () => {
         beep("tap");
+        if (currentTrack() === "admission") return;
         openAdmission(btn.dataset.admission);
       });
     });
@@ -4631,7 +5103,7 @@
   function renderParent() {
     if (refreshDaily()) save();
     const cls = currentClass();
-    const rows = GAMES.filter((g) => g.min <= classIndex())
+    const rows = unlockedGames()
       .concat(allAdmissionGames())
       .map((g) => {
         const plays = state.plays[g.id] || 0;
@@ -4639,11 +5111,6 @@
         return `<li><b>${isUrduModule(g) ? g.ur : g.en}</b><span>${plays} plays · best ${best}</span></li>`;
       })
       .join("");
-    const sess = loadSession();
-    const accountLine =
-      sess?.mode === "user"
-        ? `<p>Account: <b>${sess.username}</b>${state.childName ? ` · Child: <b>${state.childName}</b>` : ""}</p>`
-        : `<p>You are playing as a guest. Progress is saved on this device only.</p>`;
     $("parent-card").innerHTML = `
       <div class="stat-row">
         <div class="stat"><b>${state.stars}</b><span>Total stars</span></div>
@@ -4651,11 +5118,14 @@
         <div class="stat"><b>${state.dailyStars || 0}</b><span>Stars today</span></div>
         <div class="stat"><b>${state.streak || 0}</b><span>Day streak</span></div>
       </div>
-      <h3>Account and progress</h3>
-      ${accountLine}
-      <p>Stars, class, and best scores save automatically.</p>
+      <h3>Child profile</h3>
+      <p>${state.childName ? `<b>${escapeHtml(state.childName)}</b> · ${escapeHtml(cls.en)}` : "No child selected."}</p>
+      <p>Profiles, class, stars, and best scores stay saved on this device after the app is closed.</p>
+      <h3>Ask Islam</h3>
+      <p>This parent section is for Islamic questions. It is not shown on the child screens.</p>
+      <button class="btn btn-leaf" id="btn-ask-parent" type="button">Open Ask Islam</button>
       <h3>About this game</h3>
-      <p>Nanhe Sitare is for Pakistani children from Playgroup to Class 5. Class 2 and Class 5 also have admission test prep for Pakistan Islamia Higher Secondary School, Sharjah. Those admission modules stay available from every class. Use Sound on or Sound off to control audio.</p>
+      <p>Nanhe Sitare covers Playgroup to Class 10, Cambridge O Level and A Level, computer and AI courses, and Class 2 and Class 5 admission prep. Each topic is taught first, then quizzed. A named certificate is issued after a topic quiz score of at least 80%. Use Sound on or Sound off to control audio.</p>
       <h3>Progress</h3>
       <ul>${rows}</ul>
       <h3>Needs practice</h3>
@@ -4668,18 +5138,14 @@
           .join(", ")
       }</p>
       <div class="auth-actions">
-        ${
-          sess?.mode === "user"
-            ? `<button class="btn btn-leaf" id="btn-switch-child" type="button">Switch child</button>
-               <button class="btn btn-sun" id="btn-logout" type="button">Log out</button>`
-            : `<button class="btn btn-leaf" id="btn-parent-login" type="button">Account</button>`
-        }
-        <button class="btn btn-coral" id="btn-reset" type="button">Reset progress</button>
+        <button class="btn btn-leaf" id="btn-switch-child" type="button">Switch child</button>
+        <button class="btn btn-sun" id="btn-add-child-parent" type="button">Add another child</button>
+        <button class="btn btn-coral" id="btn-reset" type="button">Reset this child progress</button>
       </div>
     `;
     $("btn-reset").addEventListener("click", () => {
-      if (confirm("Reset all progress?")) {
-        const keep = { classId: state.classId, lang: state.lang, sound: state.sound, childName: state.childName };
+      if (confirm("Reset progress for this child?")) {
+        const keep = { classId: state.classId, track: state.track, lang: state.lang, sound: state.sound, childName: state.childName };
         state = { ...defaultState(), ...keep };
         save();
         renderParent();
@@ -4690,10 +5156,13 @@
       renderKids();
       show("kids");
     });
-    $("btn-logout")?.addEventListener("click", logoutAccount);
-    $("btn-parent-login")?.addEventListener("click", () => {
-      renderAuth("welcome");
-      show("auth");
+    $("btn-add-child-parent")?.addEventListener("click", () => {
+      renderKids(true);
+      show("kids");
+    });
+    $("btn-ask-parent")?.addEventListener("click", () => {
+      beep("tap");
+      openAskIslam("parent");
     });
   }
 
@@ -4780,6 +5249,7 @@
         }
         pendingChildName = name;
         classPickMode = "new-child";
+        renderClassGrid();
         show("class");
       });
       return;
@@ -4799,28 +5269,127 @@
     $("btn-guest").addEventListener("click", startGuest);
   }
 
-  function renderKids() {
-    const user = currentUser();
+  function profileTrackLabel(child) {
+    if (child.track === "olevel") return "O Level";
+    if (child.track === "alevel") return "A Level";
+    if (child.track === "course") return "Computer Courses";
+    if (child.track === "admission") return child.classId === "class5" ? "Class 5 Admission" : "Class 2 Admission";
+    return classById(child.classId).en;
+  }
+
+  function profileEmoji(child) {
+    if (child.track === "admission") return child.classId === "class5" ? "🎓" : "📝";
+    if (child.track === "olevel") return "🎓";
+    if (child.track === "alevel") return "🏛️";
+    if (child.track === "course") return "💻";
+    return classById(child.classId).emoji;
+  }
+
+  function profileInitials(name) {
+    return String(name || "?")
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0] || "")
+      .join("")
+      .toUpperCase();
+  }
+
+  function renderProfileClasses() {
+    const host = $("profile-classes");
+    if (!host) return;
+    const groups = [
+      { title: "Early years", ids: ["playgroup", "nursery", "kg"] },
+      { title: "Primary", ids: ["class1", "class2", "class3", "class4", "class5"] },
+      { title: "Middle and matric", ids: ["class6", "class7", "class8", "class9", "class10"] },
+    ];
+    const chip = (id, emoji, label) =>
+      `<button class="class-chip${pendingProfileClass === id ? " selected" : ""}" type="button" data-profile-class="${id}">
+        <span>${emoji} ${label}</span>
+      </button>`;
+    host.innerHTML = `
+      ${groups
+        .map(
+          (group) => `<div class="chip-group">
+            <p class="chip-group-title">${group.title}</p>
+            <div class="class-chip-grid">${CLASSES.filter((cls) => group.ids.includes(cls.id))
+              .map((cls) => chip(cls.id, cls.emoji, cls.en))
+              .join("")}</div>
+          </div>`
+        )
+        .join("")}
+      <div class="chip-group admission-chip-group">
+        <p class="chip-group-title">Admission prep</p>
+        <div class="class-chip-grid">
+          ${chip("admission2", "📝", "Class 2 Admission")}
+          ${chip("admission5", "🎓", "Class 5 Admission")}
+        </div>
+      </div>
+    `;
+    host.querySelectorAll("[data-profile-class]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pendingProfileClass = btn.dataset.profileClass;
+        renderProfileClasses();
+      });
+    });
+  }
+
+  function showProfileForm(force) {
+    const form = $("profile-form");
     const grid = $("kid-grid");
-    if (!user) {
-      renderAuth("welcome");
-      show("auth");
-      return;
+    const addBtn = $("btn-add-child");
+    const hint = $("kids-hint");
+    const profiles = loadProfiles();
+    const adding = force || !profiles.length;
+    if (form) form.hidden = !adding;
+    if (grid) grid.hidden = adding && !profiles.length;
+    if (addBtn) addBtn.hidden = adding;
+    if (hint) hint.hidden = adding;
+    if ($("kids-title")) $("kids-title").textContent = adding ? "Add a child" : "Choose a child";
+    if ($("kids-hero-title")) $("kids-hero-title").textContent = adding ? "Add a child" : "Choose a child";
+    if (adding) {
+      pendingProfileClass = pendingProfileClass || "";
+      renderProfileClasses();
+      $("profile-name")?.focus();
     }
-    const children = user.children || [];
-    grid.innerHTML = children
+  }
+
+  function renderKids(adding = false) {
+    const profiles = loadProfiles();
+    const grid = $("kid-grid");
+    if (!grid) return;
+    grid.innerHTML = profiles
       .map((child) => {
-        const cls = CLASSES.find((item) => item.id === child.classId) || CLASSES[0];
-        return `<button class="kid-card" type="button" data-child="${child.id}">
-          <span class="emoji">${cls.emoji}</span>
-          <h3>${child.name}</h3>
-          <p>${cls.en} · ⭐ ${child.stars || 0}</p>
+        return `<button class="kid-card" type="button" data-child="${escapeHtml(child.id)}">
+          <span class="kid-avatar">${escapeHtml(profileInitials(child.name))}</span>
+          <span class="emoji">${profileEmoji(child)}</span>
+          <h3>${escapeHtml(child.name)}</h3>
+          <p>${escapeHtml(profileTrackLabel(child))} · ⭐ ${child.stars || 0}</p>
+          <span class="kid-open">Open topics</span>
         </button>`;
       })
       .join("");
     grid.querySelectorAll("[data-child]").forEach((btn) => {
       btn.addEventListener("click", () => selectChild(btn.dataset.child));
     });
+    showProfileForm(adding || !profiles.length);
+  }
+
+  function submitProfileForm(event) {
+    event.preventDefault();
+    const name = ($("profile-name")?.value || "").trim();
+    const error = $("profile-error");
+    if (name.length < 1) {
+      if (error) error.textContent = "Write the child name.";
+      $("profile-name")?.focus();
+      return;
+    }
+    if (!pendingProfileClass) {
+      if (error) error.textContent = "Choose a class or admission track.";
+      return;
+    }
+    if (error) error.textContent = "";
+    createChildProfile(name, pendingProfileClass);
   }
 
   function startGuest() {
@@ -4894,61 +5463,60 @@
   }
 
   function createChildProfile(name, classId) {
-    const sess = loadSession();
-    if (!sess || sess.mode !== "user") return;
-    const data = loadAccounts();
-    const user = data.users[sess.username];
-    if (!user) return;
-    const guest = loadGuest();
-    const importGuest = !(user.children || []).length && localStorage.getItem(STORE_KEY);
+    const profiles = loadProfiles();
+    const admission = classId === "admission2" || classId === "admission5";
+    const savedClassId = admission ? (classId === "admission5" ? "class5" : "class2") : classId;
     const child = {
       id: makeId(),
       name,
-      classId,
+      classId: savedClassId,
+      track: admission ? "admission" : "school",
       lang: "en",
-      sound: importGuest ? guest.sound : true,
-      stars: importGuest ? guest.stars || 0 : 0,
-      plays: importGuest ? guest.plays || {} : {},
-      best: importGuest ? guest.best || {} : {},
-      dailyDate: importGuest ? guest.dailyDate || "" : "",
-      dailyStars: importGuest ? guest.dailyStars || 0 : 0,
-      streak: importGuest ? guest.streak || 0 : 0,
-      lastPlayDate: importGuest ? guest.lastPlayDate || "" : "",
+      sound: true,
+      stars: 0,
+      plays: {},
+      best: {},
+      dailyDate: "",
+      dailyStars: 0,
+      streak: 0,
+      lastPlayDate: "",
     };
-    user.children = user.children || [];
-    user.children.push(child);
-    saveAccounts(data);
-    if (importGuest) localStorage.removeItem(STORE_KEY);
+    profiles.push(child);
+    saveProfiles(profiles);
     pendingChildName = "";
+    pendingProfileClass = "";
+    if ($("profile-name")) $("profile-name").value = "";
     classPickMode = "play";
-    selectChild(child.id, true);
-    if (importGuest) toast("Old progress was saved with this child.");
+    beep("ok");
+    selectChild(child.id);
+    toast(`${name} is saved in ${profileTrackLabel(child)}.`);
   }
 
   function askClass(from) {
     classPickMode = "play";
     classPickFrom = from || "splash";
     classPickedThisOpen = false;
+    hubQuery = "";
+    if ($("hub-search")) $("hub-search").value = "";
     renderClassGrid();
     show("class");
   }
 
-  function selectChild(childId, skipClassPick) {
-    const sess = loadSession();
-    if (!sess || sess.mode !== "user") return;
-    saveSession({ ...sess, childId });
-    const child = currentChild();
+  function selectChild(childId) {
+    const child = loadProfiles().find((item) => item.id === childId);
     if (!child) return;
+    save();
+    setActiveProfile(childId);
     state = childToState(child);
     applyLang();
+    classPickedThisOpen = true;
     beep("tap");
-    if (skipClassPick) {
-      classPickedThisOpen = true;
-      renderHome();
-      show("home");
+    if (currentTrack() === "admission") {
+      openAdmission(state.classId === "class5" ? "class5" : "class2");
       return;
     }
-    askClass("kids");
+    renderHome();
+    show("home");
   }
 
   function logoutAccount() {
@@ -4962,38 +5530,15 @@
   }
 
   function continueFromSplash() {
-    const sess = loadSession();
-    if (sess?.mode === "user") {
-      const user = currentUser();
-      if (!user) {
-        saveSession(null);
-        renderAuth("welcome");
-        show("auth");
-        return;
-      }
-      if (sess.childId && currentChild()) {
-        state = load();
-        applyLang();
-        askClass("splash");
-        return;
-      }
-      if ((user.children || []).length) {
-        renderKids();
-        show("kids");
-        return;
-      }
-      renderAuth("add-child");
-      show("auth");
+    loadProfiles();
+    const profiles = loadProfiles();
+    if (!profiles.length) {
+      renderKids(true);
+      show("kids");
       return;
     }
-    if (sess?.mode === "guest") {
-      state = loadGuest();
-      applyLang();
-      askClass("splash");
-      return;
-    }
-    renderAuth("welcome");
-    show("auth");
+    renderKids();
+    show("kids");
   }
 
   function addSparkles() {
@@ -5008,21 +5553,19 @@
   function goHome() {
     stopPoemMusic();
     speechSynthesis.cancel();
+    if (currentTrack() === "admission") {
+      openAdmission(state.classId === "class5" ? "class5" : "class2");
+      return;
+    }
     renderHome();
     show("home");
   }
 
   function goBackFromHome() {
     beep("tap");
-    if (currentUser()) {
-      renderKids();
-      show("kids");
-      return;
-    }
-    classPickMode = "play";
-    classPickFrom = "home";
-    renderClassGrid();
-    show("class");
+    save();
+    renderKids();
+    show("kids");
   }
 
   function goBackFromGame() {
@@ -5068,6 +5611,28 @@
       startPoemLearn(session.game);
       return;
     }
+    if (session.learn && session.learnKind === "topic") {
+      if (session.teachLang && (session.step || 0) > 0) {
+        renderTeachStep(session.step - 1);
+        return;
+      }
+      if (session.teachLang) {
+        session.teachLang = null;
+        renderTeachLang();
+        return;
+      }
+      if (session.fromAdmission) {
+        renderAdmission();
+        show("admission");
+        return;
+      }
+      goHome();
+      return;
+    }
+    if (session.fromLearn === "topic") {
+      startTopicLesson(session.game, session.teachLang);
+      return;
+    }
     if (session.fromAdmission) {
       renderAdmission();
       show("admission");
@@ -5081,50 +5646,71 @@
       beep("tap");
       continueFromSplash();
     });
-    $("btn-ask-splash")?.addEventListener("click", () => {
-      beep("tap");
-      openAskIslam("splash");
+    $("hub-search")?.addEventListener("input", (event) => {
+      hubQuery = event.target.value || "";
+      renderClassGrid();
     });
-    $("btn-ask-class")?.addEventListener("click", () => {
+    $("btn-certificate")?.addEventListener("click", () => {
       beep("tap");
-      openAskIslam("class");
+      renderCertificate();
+      show("certificate");
+    });
+    $("btn-cert-back")?.addEventListener("click", () => {
+      beep("tap");
+      if (pendingCertificate) show("result");
+      else if (currentChild()) {
+        goHome();
+      } else {
+        renderKids();
+        show("kids");
+      }
+    });
+    $("cert-name")?.addEventListener("input", () => renderCertificate());
+    $("btn-cert-download")?.addEventListener("click", () => {
+      const name = (state.childName || currentChild()?.name || $("cert-name")?.value || "").trim();
+      if (!name) {
+        toast("Save a child profile name before downloading a certificate.");
+        return;
+      }
+      if ($("cert-name")) $("cert-name").value = name;
+      if (!pendingCertificate) {
+        toast("Score at least 80% on a topic quiz to make a new certificate.");
+        return;
+      }
+      window.NanheCertificates.saveName(name);
+      const record = window.NanheCertificates.awardOnce({ ...pendingCertificate, name, profileId: currentChild()?.id || "" });
+      window.NanheCertificates.download(record);
+      toast("Certificate downloaded.");
+      renderCertificate();
     });
     $("btn-ask-back")?.addEventListener("click", () => {
       beep("tap");
-      if (askFrom === "home") {
-        renderHome();
-        show("home");
+      if (askFrom === "parent") {
+        renderParent();
+        show("parent");
         return;
       }
-      if (askFrom === "class") {
-        renderClassGrid();
-        show("class");
+      if (currentChild()) {
+        goHome();
         return;
       }
-      show("splash");
+      renderKids();
+      show("kids");
     });
     $("btn-back-splash").addEventListener("click", () => {
-      if (classPickMode === "new-child") {
-        const user = currentUser();
-        if (user && (user.children || []).length) {
-          renderKids();
-          show("kids");
-        } else {
-          renderAuth(user ? "add-child" : "signup");
-          show("auth");
-        }
-        return;
-      }
-      if (classPickFrom === "home") {
+      if (classPickFrom === "home" && currentChild()) {
         renderHome();
         show("home");
         return;
       }
-      show("splash");
+      renderKids();
+      show("kids");
     });
     $("btn-change-class").addEventListener("click", () => {
       classPickMode = "play";
       classPickFrom = "home";
+      hubQuery = "";
+      if ($("hub-search")) $("hub-search").value = "";
       renderClassGrid();
       show("class");
     });
@@ -5136,18 +5722,26 @@
       } else renderAuth("welcome");
     });
     $("btn-kids-back").addEventListener("click", () => {
-      if (currentChild() && classPickedThisOpen) {
-        renderHome();
-        show("home");
-      } else if (currentChild()) {
-        askClass("kids");
-      } else show("splash");
+      if (!$("profile-form")?.hidden && loadProfiles().length) {
+        renderKids();
+        return;
+      }
+      if (currentChild()) {
+        goHome();
+        return;
+      }
+      show("splash");
     });
     $("btn-add-child").addEventListener("click", () => {
-      renderAuth("add-child");
-      show("auth");
+      renderKids(true);
     });
-    $("btn-logout-kids").addEventListener("click", logoutAccount);
+    $("profile-form")?.addEventListener("submit", submitProfileForm);
+    $("btn-switch-home")?.addEventListener("click", () => {
+      beep("tap");
+      save();
+      renderKids();
+      show("kids");
+    });
     $("btn-quit").addEventListener("click", goBackFromGame);
     $("btn-home-back").addEventListener("click", goBackFromHome);
     $("btn-result-back").addEventListener("click", () => {
@@ -5160,6 +5754,12 @@
     });
     $("btn-admission-back").addEventListener("click", () => {
       beep("tap");
+      if (currentTrack() === "admission") {
+        save();
+        renderKids();
+        show("kids");
+        return;
+      }
       if (!classPickedThisOpen) {
         askClass(classPickFrom);
         return;
@@ -5173,7 +5773,9 @@
         playPoemSong(session.poem);
         return;
       }
-      if (session.listenUr || session.listenEn) {
+      if (session.learnKind === "topic" && session.teachLang) {
+        speakTeach(session.listenUr || session.listenEn, session.listenEn || session.listenUr);
+      } else if (session.listenUr || session.listenEn) {
         speakPair(session.listenUr || session.listenEn, session.listenEn || session.listenUr);
       } else if (session.questions && session.questions[session.index]) {
         speakPrompt(session.questions[session.index]);
@@ -5209,9 +5811,12 @@
       renderParent();
       show("parent");
     });
+    $("btn-parent-admission")?.addEventListener("click", () => {
+      renderParent();
+      show("parent");
+    });
     $("btn-parent-back").addEventListener("click", () => {
-      renderHome();
-      show("home");
+      goHome();
     });
     document.querySelectorAll(".chip[data-lang]").forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -5233,6 +5838,9 @@
     renderHome();
     bind();
     applyLang();
+    window.addEventListener("pagehide", () => save());
+    window.addEventListener("beforeunload", () => save());
+    continueFromSplash();
     if (window.speechSynthesis) {
       refreshVoices();
       speechSynthesis.addEventListener("voiceschanged", refreshVoices);
